@@ -27,7 +27,6 @@ jobs:
       actions: write  # to start the other workflow when it is due
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -66,12 +65,6 @@ jobs:
           git pull -q --rebase || true
           if uv run python -m sellputer.due scan; then gh workflow run daily.yml -f auto=true; fi
 
-      - uses: actions/configure-pages@v5
-        if: steps.commit.outputs.changed == 'true'
-      - uses: actions/upload-pages-artifact@v3
-        if: steps.commit.outputs.changed == 'true'
-        with:
-          path: site
-      - id: deploy
-        if: steps.commit.outputs.changed == 'true'
-        uses: actions/deploy-pages@v4
+      - name: Publish the site if the live one is behind
+        if: always()
+        uses: ./.github/actions/publish

@@ -182,6 +182,7 @@ def write_report(report: dict) -> None:
     (hist / f"{report['date']}.json").write_text(body)
     dates = sorted((p.stem for p in hist.glob("????-??-??.json")), reverse=True)
     (hist / "index.json").write_text(json.dumps(dates))
+    due.write_calendar(date.fromisoformat(report["date"]))
     log.info("wrote %s (%d candidates)", DATA / "latest.json", len(report["candidates"]))
 
 

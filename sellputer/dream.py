@@ -354,6 +354,7 @@ def main() -> None:
             + "\n".join(f"- [{s['kind']}] {s['change']}：{s['reason']}" for s in result["suggestions"])
             + "\n\n## 经验库\n\n" + render_memory(new_lessons) + "\n"
         )
+    due.write_calendar(now.date())
     SITE_DREAM.write_text(json.dumps({**status, **result, "lessons": new_lessons, "graded_tonight": len(new),
                                       "scoreboard": scoreboard(grades)}, ensure_ascii=False, indent=1))
     log.info("dream done: %d graded, %d lessons, %d suggestions, %s", len(new), len(new_lessons), len(result["suggestions"]), status)

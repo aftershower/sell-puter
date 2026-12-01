@@ -1,0 +1,30 @@
+name: publish
+description: >
+  Deploy site/ to GitHub Pages unless the live site already serves this exact version. Every run
+  calls this, even one that changed nothing, so a failed deploy or a code-only push is fixed by
+  the next run instead of leaving the site behind the repo.
+runs:
+  using: composite
+  steps:
+    - id: pages
+      uses: actions/configure-pages@v5
+
+    - id: check
+      shell: bash
+      env:
+        BASE: ${{ steps.pages.outputs.base_url }}
+      run: |
+        want=$(git rev-parse HEAD:site)  # hash of everything under site/ in the latest commit
+        live=$(curl -fsSL --max-time 20 "$BASE/version.txt?t=$(date +%s)" || true)
+        echo "site/ at $want, live site at ${live:-unknown}"
+        if [ "$want" = "$live" ]; then echo "deploy=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+        echo "$want" > site/version.txt
+        echo "deploy=true" >> "$GITHUB_OUTPUT"
+
+    - if: steps.check.outputs.deploy == 'true'
+      uses: actions/upload-pages-artifact@v3
+      with:
+        path: site
+
+    - if: steps.check.outputs.deploy == 'true'
+      uses: actions/deploy-pages@v4

@@ -37,6 +37,8 @@ GitHub 自带的定时任务对这个仓库很不可靠：实测延迟 6–10 �
 
 - 每个自动触发都由 `sellputer/due.py` 判断要不要干活：交易日、纽约时间 8:30 以后、当天还没扫过就扫描；早上没触发的话，傍晚的触发会用当天收盘价补扫，页面不会停在旧数据上。复盘则是"最近一个收盘的交易日还没复盘过"就跑。
 - 两个 workflow 的 GitHub 定时任务都排得很密，而且任何一个被 GitHub 真正触发时，都会顺手检查另一个是否该跑、该跑就启动它。
+- 每次运行（包括什么都没做的）最后都会对比线上网站和仓库里 `site/` 的版本（`site/version.txt`），不一致就重新发布。所以某次 Pages 发布失败、或者只推了代码改动，下一次运行会自动补上。
+- 页面顶部会提醒漏跑：交易日 11:00 以后当天还没扫描显示黄色提示，漏了整整一个交易日以上显示红色；复盘到第二天早上 9:00 还没跑也会提示。提示里有"手动运行"链接，打开后点右侧 **Run workflow** 就行。交易日历由每次运行写到 `site/data/calendar.json`。
 - 最可靠的还是外部定时服务调用 GitHub API（早上 9:05 准时扫描、晚上准时复盘）：
 
 1. 打开 [这个链接](https://github.com/settings/personal-access-tokens/new?name=sell-puter-cron&description=cron-job.org+triggers+daily+scan+and+nightly+review&target_name=aftershower&expires_in=366&actions=write)（已预填名称、一年有效期和 **Actions: Read and write** 权限），Repository access 手动选 **Only select repositories → `aftershower/sell-puter`**，然后 Generate token，复制下来。到期要换（cron-job.org 会开始报 401）。
