@@ -2,14 +2,15 @@ name: daily-scan
 
 on:
   schedule:
-    # GitHub's scheduled runs come hours late or not at all, so these are only a fallback; the main
-    # trigger is an external cron calling workflow_dispatch with auto=true (see README). Every
-    # automatic trigger is checked in sellputer.main: trading day, 9:00-15:30 New York, not yet scanned.
-    - cron: "7,37 13-19 * * 1-5"
+    # GitHub's scheduled runs come hours late or not at all for this repo, so there are many slots and
+    # every automatic trigger is checked in sellputer.due: trading day, after 8:30 New York, not yet
+    # scanned (a missed morning is made up later the same day on closing quotes). An external cron
+    # calling workflow_dispatch with auto=true is the dependable trigger (see README).
+    - cron: "7,37 * * * *"
   workflow_dispatch:
     inputs:
       auto:
-        description: "Automatic run: skip holidays, times outside 9:00-15:30 New York, and days already scanned"
+        description: "Automatic run: skip holidays, times before 8:30 New York, and days already scanned"
         type: boolean
         default: false
 
@@ -25,6 +26,7 @@ jobs:
       contents: write
       pages: write
       id-token: write
+      actions: write  # to start the other workflow when it is due
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -61,6 +63,16 @@ jobs:
             sleep $((i * 10))
           done
           exit 1
+
+      # GitHub drops or delays most scheduled runs for this repo, so whichever schedule gets through
+      # also starts the other job if it is due. Only scheduled runs do this, so runs never chain.
+      - name: Start the review if it is due
+        if: always() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git pull -q --rebase || true
+          if uv run python -m sellputer.due review; then gh workflow run dream.yml -f auto=true; fi
 
       - uses: actions/configure-pages@v5
         if: steps.commit.outputs.changed == 'true'

@@ -11,7 +11,7 @@ from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import ai, options, quality, tradingdays, universe
+from . import ai, due, options, quality, universe
 
 DATA = Path("site/data")
 log = logging.getLogger("sellputer")
@@ -24,16 +24,9 @@ def main() -> None:
     q, o, pg, a, workers = cfg["quality"], cfg["options"], cfg["page"], cfg["ai"], cfg["run"]["workers"]
     now = datetime.now(ZoneInfo("America/New_York"))
     # automatic triggers (GitHub cron, external cron) can land any time and several times a day
-    if os.environ.get("SELLPUTER_AUTO") == "true":
-        if not tradingdays.is_trading_day(now.date()):
-            log.info("%s is not a trading day; skipping", now.date())
-            return
-        if not (9, 0) <= (now.hour, now.minute) < (15, 30):
-            log.info("%s is outside the 9:00-15:30 scan window; skipping", now.strftime("%H:%M"))
-            return
-        if (DATA / "history" / f"{now.date()}.json").exists():
-            log.info("already scanned today; skipping")
-            return
+    if os.environ.get("SELLPUTER_AUTO") == "true" and (reason := due.scan_skip_reason(now)):
+        log.info("%s; skipping", reason)
+        return
 
     u = cfg["universe"]
     trending = universe.reddit_trending(u["reddit_top_n"], u["reddit_ignore"]) if u["reddit_top_n"] else []

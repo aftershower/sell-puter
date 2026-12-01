@@ -27,7 +27,7 @@ from zoneinfo import ZoneInfo
 import anthropic
 import pandas as pd
 
-from . import ai, review, tradingdays
+from . import ai, due, review, tradingdays
 
 MEMORY = Path("memory")
 LESSONS = MEMORY / "lessons.json"
@@ -37,7 +37,10 @@ SITE_DREAM = Path("site/data/dream.json")
 GRADES = ai.GRADES_FILE
 MAX_LESSONS = 15
 GRADE_CHUNK = 8
-REFLECT_RESERVE = 0.12  # keep this much of the budget for the reflection step
+# Measured 2026-11-30: a grading batch costs $0.13-0.42 (web search results are the big part) and the
+# reflection $0.37 at high effort. A batch starts only if one more batch and the reflection still fit.
+CHUNK_ESTIMATE = 0.25
+REFLECT_RESERVE = 0.25
 BENCH = ["SPY", "QQQ"]
 NOTE_KEYS = ("quality_grade", "quality_view", "risk_level", "summary", "risks", "news_digest",
              "catalysts", "option_view", "assignment_view", "sentiment")
@@ -224,7 +227,7 @@ def _grade(client, cfg: dict, budget: ai.Budget, items: list[dict]) -> tuple[lis
     tools = [{"type": "web_search_20260209", "name": "web_search", "max_uses": d["searches"]}] if d["searches"] else []
     grades, errors = [], []
     for i in range(0, len(items), GRADE_CHUNK):
-        if budget.left() < REFLECT_RESERVE:
+        if budget.left() < CHUNK_ESTIMATE + REFLECT_RESERVE:
             errors.append(f"预算用完，{len(items) - i} 条留到下次判卷")
             break
         chunk = items[i : i + GRADE_CHUNK]
@@ -275,8 +278,8 @@ def main() -> None:
     # review the latest trading day that has closed, whenever the trigger happens to land
     session = tradingdays.last_closed_session(now)
     previous = json.loads(SITE_DREAM.read_text()) if SITE_DREAM.exists() else {}
-    if os.environ.get("SELLPUTER_AUTO") == "true" and previous.get("date") == session.isoformat():
-        log.info("%s already reviewed; skipping", session)
+    if os.environ.get("SELLPUTER_AUTO") == "true" and (reason := due.review_skip_reason(now)):
+        log.info("%s; skipping", reason)
         return
 
     rv = review.build(session)
@@ -311,10 +314,14 @@ def main() -> None:
             })
         replaced = {(g["contract"], g["stage"]) for g in new}
         grades = [g for g in grades if (g["contract"], g["stage"]) not in replaced] + new
-        if new:
+        if new and budget.left() < 0.05:
+            errors.append("预算用完，今晚的判卷已保存，经验库没有更新")
+        elif new:
             tonight = {g["contract"] for g in new}
             past = [{k: g.get(k) for k in ("ticker", "date", "stage", "ai_risk", "verdict", "call", "wrong", "knowable")}
-                    for g in latest_grades(grades).values() if g["contract"] not in tonight][-60:]
+                    for g in latest_grades(grades).values() if g["contract"] not in tonight][-30:]
+            for g in past:
+                g["wrong"] = (g["wrong"] or "")[:150]
             payload = {
                 "new_grades": new,
                 "scoreboard": scoreboard(grades),
@@ -325,7 +332,7 @@ def main() -> None:
             try:
                 result, _ = ai.ask(client, cfg["ai"]["model"], budget, SYSTEM, SCHEMA,
                                    "今晚的判卷和复盘材料（JSON）：\n\n" + json.dumps(payload, ensure_ascii=False, default=str),
-                                   d["effort"], [])
+                                   d["effort"] if budget.left() >= REFLECT_RESERVE else "low", [])
             except Exception as e:
                 log.exception("reflection failed")
                 errors.append(f"反思失败：{e}")

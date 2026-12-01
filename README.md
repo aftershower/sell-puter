@@ -33,7 +33,11 @@
 
 ## 定时触发（重要）
 
-GitHub 自带的定时任务对这个仓库很不可靠：实测延迟 6–10 小时，或者干脆不触发。workflow 里的 cron 只当后备，主触发用外部定时服务调用 GitHub API：
+GitHub 自带的定时任务对这个仓库很不可靠：实测延迟 6–10 小时，或者干脆不触发。所以：
+
+- 每个自动触发都由 `sellputer/due.py` 判断要不要干活：交易日、纽约时间 8:30 以后、当天还没扫过就扫描；早上没触发的话，傍晚的触发会用当天收盘价补扫，页面不会停在旧数据上。复盘则是"最近一个收盘的交易日还没复盘过"就跑。
+- 两个 workflow 的 GitHub 定时任务都排得很密，而且任何一个被 GitHub 真正触发时，都会顺手检查另一个是否该跑、该跑就启动它。
+- 最可靠的还是外部定时服务调用 GitHub API（早上 9:05 准时扫描、晚上准时复盘）：
 
 1. 打开 [这个链接](https://github.com/settings/personal-access-tokens/new?name=sell-puter-cron&description=cron-job.org+triggers+daily+scan+and+nightly+review&target_name=aftershower&expires_in=366&actions=write)（已预填名称、一年有效期和 **Actions: Read and write** 权限），Repository access 手动选 **Only select repositories → `aftershower/sell-puter`**，然后 Generate token，复制下来。到期要换（cron-job.org 会开始报 401）。
 2. 在 [cron-job.org](https://cron-job.org)（免费）建两个任务（Create cronjob；请求方法、Headers、Body、时区在 Advanced 里），时区选 `America/New_York`，周一到周五：
@@ -63,6 +67,6 @@ python3 -m http.server 8765 --directory site         # 本地看页面
 ## 注意
 
 - 数据来自 Yahoo Finance（非官方接口），偶尔会限流。超过 30% 的期权链拉取失败时，这次运行会报错退出，不覆盖前一天的结果。
-- 自动触发不管什么时候到都是安全的：早上的扫描只在交易日纽约时间 9:00–15:30 运行，当天已有结果就跳过；复盘总是复盘"最近一个已收盘的交易日"，复盘过就跳过。所以多触发几次也不会重复花钱。
+- 自动触发不管什么时候到都是安全的：扫描只在交易日纽约时间 8:30 以后运行，当天已有结果就跳过；复盘总是复盘"最近一个已收盘的交易日"，复盘过就跳过。所以多触发几次也不会重复花钱。
 - Yahoo 的期权报价有约 15 分钟延迟，刚开盘那十几分钟给的还是盘前快照，大部分合约没有 bid。实测 9:45 之前全市场只有约 5% 的近价 put 有 bid，9:50 左右才恢复（大盘股会早几分钟看起来正常）。所以扫描前会从扫描池里均匀抽 20 只股票探测报价，至少 75% 有 bid 才开始，不然每分钟重试，最多等约一小时；等不到就不发布，页面保留上一次的结果。保险起见，开盘后如果扫出的候选数不到最近几天的 40%，还会每 5 分钟重扫一次，最晚到 10:45。
 - 仓库是 public，所以页面和数据都是公开的。

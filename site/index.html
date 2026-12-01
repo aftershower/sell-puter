@@ -136,7 +136,9 @@ function visibleRows() {
 function render() {
   const r = report;
   $("sub").textContent = `数据时间 ${r.generated_at.replace("T", " ")}（美东） · 无风险利率 ${pct(r.risk_free_rate, 2)}` +
-    (r.market_open ? " · 盘中实时（约 15 分钟延迟）" : " · 期权报价为上一收盘价（盘前期权不交易），Delta、OTM、权利金已按最新盘前价重新估算");
+    (r.market_open ? " · 盘中实时（约 15 分钟延迟）"
+      : +r.generated_at.slice(11, 13) >= 16 ? " · 收盘后补扫：早上没有触发，期权报价为当天收盘价，Delta、OTM、权利金已按最新盘后价重新估算"
+      : " · 期权报价为上一收盘价（盘前期权不交易），Delta、OTM、权利金已按最新盘前价重新估算");
   $("stats").innerHTML = [
     [r.stats.universe, "扫描股票"], [r.stats.quality_passed, "通过质地筛选"], [r.stats.candidates, "有合格合约"],
     ...(r.stats.reddit_trending ? [[r.stats.reddit_trending, "Reddit 热门"]] : []),

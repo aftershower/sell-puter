@@ -121,8 +121,8 @@ def price_stats(tickers: list[str]) -> dict[str, dict]:
 
 
 def latest_prices(tickers: list[str], today: date) -> dict[str, float]:
-    """Most recent pre-market trade today, from 5-minute bars. Older prints (e.g. Friday's
-    after-hours on a weekend) are thin and are ignored."""
+    """Most recent extended-hours trade today (pre-market, or after-hours for an evening scan), from
+    5-minute bars. Older prints (e.g. Friday's after-hours on a weekend) are thin and are ignored."""
     bars = yf.download(tickers, period="1d", interval="5m", prepost=True, auto_adjust=True, progress=False, threads=True)
     closes = bars["Close"] if not bars.empty else pd.DataFrame()
     out = {}
