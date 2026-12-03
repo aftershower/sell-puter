@@ -1,0 +1,21 @@
+name: check
+
+# Catches the kind of mistake that broke the review on 2026-12-02 (a local variable hiding a module)
+# at push time instead of hours later in a scheduled run.
+on:
+  push:
+    paths: ["sellputer/**", "pyproject.toml", "config.toml", ".github/workflows/check.yml"]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: uvx ruff@0.17.6 check --select F,E9 sellputer
+      - run: uv run python -c "import tomllib, sellputer.main, sellputer.dream, sellputer.deeptest, sellputer.mylist; tomllib.load(open('config.toml', 'rb'))"

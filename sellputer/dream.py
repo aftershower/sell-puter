@@ -153,38 +153,38 @@ SCHEMA = {
 def _due(recs: list[dict], latest: dict[str, dict], min_sessions: int) -> list[tuple[str, dict]]:
     """Picks with something to judge tonight: expired (final), first close below the strike (stress),
     or a few sessions old and never graded (mid). Expired first, then oldest."""
-    due = []
+    found = []
     for r in recs:
         if not r.get("ai_risk"):
             continue  # no note that day, nothing to grade
         g = latest.get(r["contract"])
         if r["status"] in ("expired_worthless", "assigned"):
             if not g or g["stage"] != "final":
-                due.append((0, "final", r))
+                found.append((0, "final", r))
         elif r.get("touched_strike"):
             if not g or g["stage"] == "mid":
-                due.append((1, "stress", r))
+                found.append((1, "stress", r))
         elif not g and r.get("sessions", 0) >= min_sessions:
-            due.append((2, "mid", r))
-    due.sort(key=lambda x: (x[0], x[2]["date"], x[2]["ticker"]))
-    return [(stage, r) for _, stage, r in due]
+            found.append((2, "mid", r))
+    found.sort(key=lambda x: (x[0], x[2]["date"], x[2]["ticker"]))
+    return [(stage, r) for _, stage, r in found]
 
 
-def _material(due: list[tuple[str, dict]], session: date, latest: dict[str, dict]) -> list[dict]:
+def _material(todo: list[tuple[str, dict]], session: date, latest: dict[str, dict]) -> list[dict]:
     """Everything the grader needs per pick: that day's note and data, what happened, and the alternatives."""
     days: dict[str, dict] = {}
-    for _, r in due:
+    for _, r in todo:
         if r["date"] not in days:
             rep = json.loads((review.HIST / f"{r['date']}.json").read_text())
             days[r["date"]] = {c["ticker"]: c for c in rep["candidates"]}
-    start = date.fromisoformat(min(r["date"] for _, r in due)) - timedelta(days=10)
-    cl = review.closes(sorted({r["ticker"] for _, r in due} | set(BENCH)), start.isoformat())
+    start = date.fromisoformat(min(r["date"] for _, r in todo)) - timedelta(days=10)
+    cl = review.closes(sorted({r["ticker"] for _, r in todo} | set(BENCH)), start.isoformat())
 
     def series(t: str) -> pd.Series:
         return cl[t].dropna() if t in cl else pd.Series(dtype=float)
 
     items = []
-    for stage, r in due:
+    for stage, r in todo:
         c = days[r["date"]][r["ticker"]]
         d0, end = date.fromisoformat(r["date"]), min(date.fromisoformat(r["expiry"]), session)
         path = series(r["ticker"])
@@ -286,8 +286,8 @@ def main() -> None:
     lessons = json.loads(LESSONS.read_text()) if LESSONS.exists() else []
     grades = json.loads(GRADES.read_text()) if GRADES.exists() else []
     d = cfg["dream"]
-    due = _due(rv["recs"], latest_grades(grades), d["grade_after_sessions"])[: d["grade_max"]]
-    log.info("due for grading: %s", [f"{r['ticker']} {r['date']} {stage}" for stage, r in due])
+    todo = _due(rv["recs"], latest_grades(grades), d["grade_after_sessions"])[: d["grade_max"]]
+    log.info("due for grading: %s", [f"{r['ticker']} {r['date']} {stage}" for stage, r in todo])
     # with nothing new to grade, keep the standing suggestions rather than blanking them
     result = {"review_summary": None, "lessons": lessons, "suggestions": previous.get("suggestions", [])}
     status = {"date": session.isoformat(), "generated_at": now.isoformat(timespec="minutes"), "error": None, "spend": None}
@@ -295,12 +295,12 @@ def main() -> None:
 
     if not (d["enabled"] and os.environ.get("ANTHROPIC_API_KEY")):
         status["error"] = "AI 未启用"
-    elif not due:
+    elif not todo:
         status["error"] = f"今晚没有需要判卷的推荐：没有到期的、新跌破行权价的，也没有持有满 {d['grade_after_sessions']} 个交易日还没判过的。"
     else:
         client, budget = anthropic.Anthropic(), ai.Budget(d["budget_usd"])
-        graded, errors = _grade(client, cfg, budget, _material(due, session, latest_grades(grades)))
-        recs = {r["contract"]: (stage, r) for stage, r in due}
+        graded, errors = _grade(client, cfg, budget, _material(todo, session, latest_grades(grades)))
+        recs = {r["contract"]: (stage, r) for stage, r in todo}
         for g in graded:
             stage, r = recs[g["contract"]]
             new.append({

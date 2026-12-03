@@ -51,6 +51,17 @@ GitHub 自带的定时任务对这个仓库很不可靠：实测延迟 6–10 �
 
 改了 AI 提示词想先看效果，可以在 Actions 里手动跑 `deep-dive-test`：用最近一次扫描的数据给一只股票重做深度分析（约 $0.1–0.2），勾上 save 会替换页面上那只股票的笔记。
 
+## 只分析自己的列表（最快，不经过 GitHub）
+
+```bash
+uv run python -m sellputer.mylist                 # config.toml 里的 watchlist
+uv run python -m sellputer.mylist TQQQ NBIS HOOD  # 或者临时指定
+```
+
+在本机直接取 Yahoo 行情，十几只股票不到一分钟，不花 AI 费用，也不发布。每个到期日对比"标准"（Delta 0.20–0.30）和"稳"（0.10–0.20）两档行权价，用这只股票过去两年的走势检验（按当前波动放大），再算整个列表在 QQQ 跌 5% / 10% 时的盈亏。历史检验不知道今天的新闻，也不保证将来。
+
+增减股票改 `watchlist`；不想持有跨过去的日期（财报日没确认、解禁日）写在 `risk_dates`。
+
 ## 改规则
 
 所有参数都在 [config.toml](config.toml)，改完 push 即可。

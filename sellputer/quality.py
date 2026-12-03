@@ -46,6 +46,12 @@ def _next_earnings(info: dict) -> tuple[str | None, bool]:
     return None, False
 
 
+def next_event(next_earnings: str | None, risk_date: str | None, today: date) -> str | None:
+    """Earliest date a contract should not be held through: the next report, or an event from config
+    `risk_dates` (a report date the sources disagree on, a lock-up expiry). Past dates are ignored."""
+    return min((d for d in (next_earnings, risk_date) if d and d >= today.isoformat()), default=None)
+
+
 def _fetch_one(ticker: str) -> dict | None:
     for attempt in range(3):
         try:
@@ -94,14 +100,15 @@ def fetch_fundamentals(tickers: list[str], max_age_days: int, workers: int) -> d
     return {t: cache[t] for t in tickers if t in cache}
 
 
-def price_stats(tickers: list[str]) -> dict[str, dict]:
+def price_stats(tickers: list[str], short_ok: frozenset[str] = frozenset()) -> dict[str, dict]:
+    """`short_ok` tickers (the watchlist) are kept even when newly listed."""
     closes = yf.download(tickers, period="1y", auto_adjust=True, progress=False, threads=True)["Close"]
     stats = {}
     for t in tickers:
         if t not in closes:
             continue
         s = closes[t].dropna()
-        if len(s) < 60:
+        if len(s) < (6 if t in short_ok else 60):
             continue
         rets = np.log(s).diff().dropna()
         price = float(s.iloc[-1])
@@ -112,7 +119,7 @@ def price_stats(tickers: list[str]) -> dict[str, dict]:
             "hv252": float(rets.std() * math.sqrt(252)),
             "drawdown_52w": float(1 - price / s.max()),
             "above_sma200": bool(len(s) >= 200 and price > s.tail(200).mean()),
-            "sma50": float(s.tail(50).mean()),
+            "sma50": float(s.tail(50).mean()) if len(s) >= 50 else None,
             "sma200": float(s.tail(200).mean()) if len(s) >= 200 else None,
             "low_52w": float(s.min()),
             "high_52w": float(s.max()),

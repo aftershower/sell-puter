@@ -6,7 +6,9 @@ extra_tickers = ["ASML", "TSM", "ARM", "MELI", "SHOP", "NVO", "SAP", "SONY", "TM
 # 永远不看的股票
 exclude_tickers = []
 # 自选：不受质地门槛和页面 IV / 年化下限限制，每天都扫描、都写 AI 笔记（优先深度分析），固定显示在页面最上面。可以放 ETF。
-watchlist = ["TQQQ"]
+watchlist = ["TQQQ", "SOXL", "SNXX", "NBIS", "NOW", "ANT", "CRCL", "HPE", "RDDT", "ORCL", "HOOD", "MXL", "RKLB", "ASTS", "CRDO", "AAOI", "COIN"]
+# 不想持有跨过去的日期（和财报一样处理，跨过的合约会标出来并默认隐藏）：财报日各家说法不一时填最早的，或解禁日。过期的自动忽略。
+risk_dates = { ORCL = "2026-12-09", ANT = "2026-12-15" }
 # 每天把 Reddit 股票版块过去 24 小时提及最多的前 N 只加进股票池（同样要过质地门槛）；0 = 不加
 reddit_top_n = 50
 # 每天再加上 Yahoo 的榜单：most_actives = 成交最活跃，day_losers = 当日跌幅榜（同样要过质地门槛）

@@ -34,13 +34,14 @@ def main() -> None:
     screens = universe.yahoo_screens(u["yahoo_screens"], u["yahoo_count"])
     core = universe.load_universe(u["extra_tickers"], u["exclude_tickers"])  # S&P 500 + the user's list
     watch = [t.upper() for t in u.get("watchlist", [])]  # always scanned and noted, ETFs allowed
+    risk_dates = u.get("risk_dates", {})
     tickers = sorted((set(core) | set(reddit) | set(screens) | set(watch)) - set(u["exclude_tickers"]))
     core = set(core)
     if limit := os.environ.get("SELLPUTER_LIMIT"):  # quick local test runs
         tickers = tickers[: int(limit)]
     log.info("universe: %d tickers", len(tickers))
 
-    prices = quality.price_stats(tickers)
+    prices = quality.price_stats(tickers, frozenset(watch))
     if len(prices) < 0.7 * len(tickers):
         raise SystemExit(f"only {len(prices)}/{len(tickers)} price histories came back; not writing a report")
     fundamentals = quality.fetch_fundamentals(list(prices), q["fundamentals_cache_days"], workers)
@@ -83,7 +84,7 @@ def main() -> None:
     o_watch = {**o, "min_iv": 0, "min_annualized": 0}  # show the watchlist whatever its IV
     scan = lambda t: options.scan_ticker(
         t, prices[t]["price"], date.fromisoformat(prices[t]["price_date"]), prices[t]["price_now"],
-        r, now.date(), fundamentals[t].get("next_earnings"), o_watch if t in watch else o,
+        r, now.date(), quality.next_event(fundamentals[t].get("next_earnings"), risk_dates.get(t), now.date()), o_watch if t in watch else o,
     )
     usual = _usual_count(now.date())
     while True:
