@@ -95,6 +95,14 @@ def fetch_fundamentals(tickers: list[str], max_age_days: int, workers: int) -> d
         for ticker, rec in zip(todo, pool.map(_fetch_one, todo)):
             if rec:
                 cache[ticker] = rec
+    # Yahoo's rate limit drops a run of names; without another try they silently leave the report
+    if missing := [t for t in todo if t not in cache]:
+        log.info("fundamentals: %d missing, trying them again", len(missing))
+        time.sleep(30)
+        with ThreadPoolExecutor(2) as pool:
+            cache |= {t: rec for t, rec in zip(missing, pool.map(_fetch_one, missing)) if rec}
+        if missing := [t for t in missing if t not in cache]:
+            log.warning("fundamentals still missing, left out of this report: %s", " ".join(missing))
     CACHE.parent.mkdir(exist_ok=True)
     CACHE.write_text(json.dumps(cache, indent=0))
     return {t: cache[t] for t in tickers if t in cache}
