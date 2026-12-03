@@ -26,5 +26,19 @@ runs:
       with:
         path: site
 
+    # GitHub may not list an artifact for a moment after accepting it, and deploy-pages gives up at once
     - if: steps.check.outputs.deploy == 'true'
+      shell: bash
+      run: sleep 8
+
+    - id: deploy
+      if: steps.check.outputs.deploy == 'true'
+      continue-on-error: true
+      uses: actions/deploy-pages@v4
+
+    - if: steps.check.outputs.deploy == 'true' && steps.deploy.outcome == 'failure'
+      shell: bash
+      run: sleep 45
+
+    - if: steps.check.outputs.deploy == 'true' && steps.deploy.outcome == 'failure'
       uses: actions/deploy-pages@v4
