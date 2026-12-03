@@ -8,7 +8,7 @@
 </head>
 <body>
 <main>
-  <nav class="nav"><a href="./">每日筛选</a><a href="review.html" class="on">复盘</a></nav>
+  <nav class="nav"><a href="./">每日筛选</a><a href="quick.html">快速分析</a><a href="review.html" class="on">复盘</a></nav>
   <h1>复盘</h1>
   <div class="sub" id="sub">加载中…</div>
   <div id="health"></div>
@@ -32,6 +32,7 @@
     未到期合约的盈亏是估算：用最新收盘价和卖出时的 IV 按 Black-Scholes 算出合约现值，再和收到的权利金相减。经验库由每晚的 AI 复盘自动维护，只影响第二天的 AI 分析；建议不会自动生效。本页不构成投资建议。
   </footer>
 </main>
+<script src="industry.js"></script>
 <script>
 const $ = (id) => document.getElementById(id);
 const pct = (x, d = 1) => x == null ? "–" : (x * 100).toFixed(d) + "%";
@@ -50,7 +51,7 @@ async function getJson(url) {
 
 const STAGE = { final: "到期终判", stress: "跌破检查", mid: "中期检查" };
 const ORDER = { "错": 0, "部分对": 1, "对": 2, "待定": 3 };
-let showAllGrades = false;
+let showAllGrades = false, IND = {};
 
 function renderGrades(grades, sb, night) {
   // one line per contract: its most recent grade
@@ -66,7 +67,7 @@ function renderGrades(grades, sb, night) {
     const isNew = g.graded_on === night ? ' <span class="tag rd">今晚</span>' : "";
     return `<div class="lesson">
       <div><span class="tag v-${esc(g.verdict)}">分析 ${esc(g.verdict)}</span> <span class="tag c-${esc(g.call)}">建议 ${esc(g.call)}</span>
-        <span class="tk">${esc(g.ticker)}</span> <span class="small">${g.date.slice(5)} 推荐 · ${g.expiry.slice(5)} 到期 $${g.strike}P · 当天评${esc(g.ai_risk ?? "–")}风险 · ${STAGE[g.stage] ?? esc(g.stage)}</span>${pnl}${isNew}</div>
+        <span class="tk">${esc(g.ticker)}</span>${IND[g.ticker] ? ` <span class="tag ind">${esc(IND[g.ticker])}</span>` : ""} <span class="small">${g.date.slice(5)} 推荐 · ${g.expiry.slice(5)} 到期 $${g.strike}P · 当天评${esc(g.ai_risk ?? "–")}风险 · ${STAGE[g.stage] ?? esc(g.stage)}</span>${pnl}${isNew}</div>
       <div><b>当时说：</b>${esc(g.claim)}</div>
       <div><b>后来：</b>${esc(g.outcome)}</div>
       ${g.right && g.right !== "无" ? `<div class="small"><b class="pos">✓</b> ${esc(g.right)}</div>` : ""}
@@ -94,6 +95,7 @@ function render(rv, dr, grades) {
     (dr?.error ? `<p class="small">${esc(dr.error)}</p>` : "") +
     (!dr?.review_summary && !dr?.error ? `<p class="small">还没有复盘。推荐到期、跌破行权价或持有几个交易日后，这里才会有内容。</p>` : "");
 
+  IND = Object.fromEntries((rv?.recs || []).map((r) => [r.ticker, industryZh(r)]));
   renderGrades(grades || [], dr?.scoreboard, dr?.date);
 
   const va = rv?.vs_alt || {};
@@ -124,7 +126,7 @@ function render(rv, dr, grades) {
     const [label, cls] = STATUS[r.status] || [r.status, ""];
     const pnl = r.pnl ?? r.pnl_est;
     const cells = [
-      r.date.slice(5), `<span class="tk">${esc(r.ticker)}</span> <span class="small">${esc(r.source)}</span>`,
+      r.date.slice(5), `<span class="tk">${esc(r.ticker)}</span>${industryZh(r) ? ` <span class="tag ind">${esc(industryZh(r))}</span>` : ""} <span class="small">${esc(r.source)}</span>`,
       `${r.expiry.slice(5)} 到期 · $${r.strike}${r.thin ? ' <span class="tag r-高">缓冲薄</span>' : ""}`, `$${r.premium.toFixed(2)} <span class="small">年化 ${pct(r.annualized, 0)}</span>`,
       r.ai_risk ? `<span class="tag g-${esc(r.ai_grade)}">${esc(r.ai_grade)}</span> <span class="tag r-${esc(r.ai_risk)}">${esc(r.ai_risk)}</span>` : "–",
       `<span class="${cls}">${label}</span>${r.touched_strike && r.status !== "assigned" ? ' <span class="tag earn">曾触及</span>' : ""}`,

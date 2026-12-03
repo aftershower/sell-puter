@@ -65,13 +65,16 @@ delta_max = 0.30
 max_dte = 42
 max_collateral = 40_000
 hide_earnings = true
+# "低PE高IV"：每天扫全市场（约 1600 只美股，不限于标普和上面的名单），前瞻 PE 不高于、一个月左右到期的平值 IV 不低于这两个数的加进股票池，
+# 页面上的"低PE高IV"按钮用同样的条件（IV 看一个月内到期的合约）。亏损公司（PE 为负）不算。min_hv20 以下的股票太平静，不去查期权。
+low_pe = { max_forward_pe = 20, min_iv = 0.80, max_dte = 30, min_market_cap = 2_000_000_000, min_price = 10, min_volume = 500_000, min_hv20 = 0.45, min_put_oi = 500, max_atm_spread = 0.30 }
 thin_buffer_sd = 0.6                # AI 评高风险、且行权价距现价不到这么多个标准差时，页面标"缓冲薄"，并给出同到期低一档作对照
 
 [ai]
 enabled = true                      # 没有 ANTHROPIC_API_KEY 时自动跳过
 model = "claude-sonnet-5-5"
 daily_budget_usd = 1.8              # 早上扫描的 AI 花费上限（按官方单价估算），到了就停；晚上复盘另算
-top_n = 30                          # 最多给 N 只写笔记（先挑符合 [page] 默认条件的，再按年化）
+top_n = 40                          # 最多给 N 只写笔记（先挑符合 [page] 默认条件的，再按年化）
 deep_n = 10                         # 先给全部 top_n 写简要笔记，再给前 N 只做深度分析（联网搜索 + 读原文），预算不够时自动减少
 deep_effort = "medium"              # high 实测每只 $0.13–0.5，medium 能多覆盖几只
 deep_searches = 3                   # 每只深度分析最多搜索次数（$0.01/次）

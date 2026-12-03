@@ -11,7 +11,7 @@ from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import ai, due, options, quality, universe
+from . import ai, due, market, options, quality, universe
 
 DATA = Path("site/data")
 log = logging.getLogger("sellputer")
@@ -32,6 +32,13 @@ def main() -> None:
     trending = universe.reddit_trending(u["reddit_top_n"], u["reddit_ignore"]) if u["reddit_top_n"] else []
     reddit = {r["ticker"]: r for r in trending}
     screens = universe.yahoo_screens(u["yahoo_screens"], u["yahoo_count"])
+    try:  # whole-market names that are cheap on forward earnings with rich premiums; the scan goes on without them
+        low_pe = market.low_pe_high_iv(pg["low_pe"], workers)
+    except Exception:
+        log.exception("whole-market low PE screen failed")
+        low_pe = {}
+    for t in low_pe:
+        screens.setdefault(t, []).append("low_pe")
     core = universe.load_universe(u["extra_tickers"], u["exclude_tickers"])  # S&P 500 + the user's list
     watch = [t.upper() for t in u.get("watchlist", [])]  # always scanned and noted, ETFs allowed
     risk_dates = u.get("risk_dates", {})
@@ -51,7 +58,8 @@ def main() -> None:
     passed = []
     status = {}  # per-ticker outcome, reported for the Reddit list
     for t, f in fundamentals.items():
-        reason = None if t in watch else quality.quality_check(f, prices[t], q, core=t in core)
+        q_t = {**q, "min_market_cap": pg["low_pe"]["min_market_cap"]} if t in low_pe else q  # still has to be profitable
+        reason = None if t in watch else quality.quality_check(f, prices[t], q_t, core=t in core)
         status[t] = reason or "passed"
         if reason:
             rejected[reason] += 1
@@ -132,7 +140,7 @@ def main() -> None:
         try:
             # page defaults first, so what the user sees on open has notes
             ranked = sorted(candidates, key=lambda c: (
-                not c["watch"], not any(options.matches_page(k, options.page_for(c, pg)) for k in c["contracts"])))
+                not c["watch"], not options.is_low_pe(c, pg), not any(options.matches_page(k, options.page_for(c, pg)) for k in c["contracts"])))
             notes, ai_status["spend"] = ai.notes(ranked[: a["top_n"]], a, pg)
             for c in candidates:
                 c["ai"] = notes.get(c["ticker"])

@@ -27,6 +27,8 @@ def _source(c: dict) -> str:
         return "自选"
     if c.get("reddit"):
         return "Reddit"
+    if "low_pe" in (c.get("screens") or []):
+        return "低PE高IV"
     if c.get("screens"):
         return "Yahoo 榜单"
     return "S&P 500 / 额外名单"
@@ -52,6 +54,8 @@ def load_recs() -> list[dict]:
             recs.append({
                 "date": rep["date"],
                 "ticker": c["ticker"],
+                "industry": c.get("industry"),
+                "not_equity": c.get("not_equity", False),
                 "contract": k["contract"],
                 "expiry": k["expiry"],
                 "dte": k["dte"],

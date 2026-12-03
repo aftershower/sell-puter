@@ -262,6 +262,17 @@ def scoreboard(grades: list[dict]) -> dict:
             "by_risk": {k: tally([g for g in latest if g.get("ai_risk") == k]) for k in ("低", "中", "高")}}
 
 
+def _bad_reflection(result: dict, lessons: list[dict]) -> str | None:
+    """Why this reflection must not replace the lessons, or None. On 2026-12-02 the model returned half a
+    sentence with empty lists, which is valid against the schema and wiped 15 lessons."""
+    summary = result["review_summary"].strip()
+    if len(summary) < 100 or summary.endswith(("…", "...")):
+        return "总结没有写完"
+    if len(result["lessons"]) < len(lessons) / 2:  # outdated ones are marked 已推翻, not dropped in bulk
+        return f"经验从 {len(lessons)} 条变成 {len(result['lessons'])} 条"
+    return None
+
+
 def render_memory(lessons: list[dict]) -> str:
     live = [l for l in lessons if l["status"] != "已推翻"]
     if not live:
@@ -330,9 +341,14 @@ def main() -> None:
                 "lessons": lessons,
             }
             try:
-                result, _ = ai.ask(client, cfg["ai"]["model"], budget, SYSTEM, SCHEMA,
+                answer, _ = ai.ask(client, cfg["ai"]["model"], budget, SYSTEM, SCHEMA,
                                    "今晚的判卷和复盘材料（JSON）：\n\n" + json.dumps(payload, ensure_ascii=False, default=str),
                                    d["effort"] if budget.left() >= REFLECT_RESERVE else "low", [])
+                if bad := _bad_reflection(answer, lessons):
+                    log.warning("reflection rejected: %s", bad)
+                    errors.append(f"今晚的反思不可用（{bad}），经验库和建议保持不变")
+                else:
+                    result = answer
             except Exception as e:
                 log.exception("reflection failed")
                 errors.append(f"反思失败：{e}")

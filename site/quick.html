@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sell Put 快速分析</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <nav class="nav"><a href="./">每日筛选</a><a href="quick.html" class="on">快速分析</a><a href="review.html">复盘</a></nav>
+  <h1>快速分析</h1>
+  <div class="sub" id="sub">加载中…</div>
+  <div class="controls" style="margin-top:14px">
+    <label>看 <select id="which"><option value="mine">我的列表</option><option value="low_pe">全市场 低PE高IV</option></select></label>
+    <label>行权价 <select id="band"><option value="稳">稳（Delta 0.10–0.20）</option><option value="标准">标准（Delta 0.20–0.30）</option></select></label>
+    <label>到期 <select id="expiry"></select></label>
+    <label><input type="checkbox" id="clean"> 只看没有提醒的</label>
+  </div>
+  <div id="note" class="small" style="margin-bottom:10px"></div>
+  <table class="cards">
+    <thead><tr id="head"></tr></thead>
+    <tbody id="body"></tbody>
+  </table>
+  <div class="card" id="stress" style="margin-top:14px"></div>
+  <footer>
+    历史检验：拿这只股票过去两年的走势，去掉平均涨幅、再按当前波动放大，看同样距离的行权价持有同样多个交易日会怎样。"历史平均"和"最差 5%"是占用现金的百分比。它不知道今天的新闻，也不保证将来。
+    近期波动 = 近 20 天和近一年实际波动的折中。权利金 = 中间价 − ¼ 价差。前瞻 PE 低往往说明市场不相信盈利预测（周期顶点、一次性收益、客户集中），不等于便宜；持有大量加密货币的公司，PE 没有参考意义。
+    数据来自 Yahoo Finance，期权报价约有 15 分钟延迟，下单前以券商报价为准。本页是按规则算出来的数据，不构成投资建议。
+  </footer>
+</main>
+<script src="industry.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const pct = (x, d = 1) => x == null ? "–" : (x * 100).toFixed(d) + "%";
+const spct = (x, d = 1) => x == null ? "–" : (x > 0 ? "+" : "") + pct(x, d);
+const usd = (x, d = 2) => x == null ? "–" : (x < 0 ? "-$" : "$") + Math.abs(x).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+const big = (x) => x == null ? "–" : x >= 1e12 ? "$" + (x / 1e12).toFixed(1) + "T" : "$" + (x / 1e9).toFixed(x < 1e10 ? 1 : 0) + "B";
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const sign = (x) => x > 0 ? "pos" : x < 0 ? "neg" : "";
+const COLS = ["股票", "现价 / 今日", "前瞻PE / 市值", "行权价 / 距离", "权利金", "占用现金", "收益", "盈亏平衡", "IV / 近期波动", "历史被行权", "历史平均", "最差 5%", "提醒"];
+let data = null;
+
+const report = () => data[$("which").value];
+
+function fillExpiries() {
+  const n = {};
+  for (const s of report()?.stocks || []) for (const k of s.contracts) (n[k.expiry] ??= { dte: k.dte, t: new Set() }).t.add(s.ticker);
+  const all = Object.entries(n).sort();
+  const most = Math.max(0, ...all.map(([, v]) => v.t.size));
+  // monthly expiries cover the most tickers; start on the nearest one that covers nearly as many as any
+  const pick = all.find(([, v]) => v.t.size >= 0.9 * most)?.[0];
+  const keep = $("expiry").value;
+  $("expiry").innerHTML = all.map(([e, v]) => `<option value="${e}">${e.slice(5)}（${v.dte} 天，${v.t.size} 只）</option>`).join("");
+  $("expiry").value = n[keep] ? keep : pick;
+}
+
+function row(s, k) {
+  const h = k?.history;
+  const tags = k ? k.flags.map((f) => `<span class="tag earn">${esc(f)}</span>`).join(" ") || '<span class="tag r-低">都通过</span>' : "";
+  const none = '<span class="small">这个到期日没有合适的合约</span>';
+  const cells = [
+    `<span class="tk">${esc(s.ticker)}</span>${industryZh({ industry: s.industry, not_equity: s.is_fund }) ? ` <span class="tag ind">${esc(industryZh({ industry: s.industry, not_equity: s.is_fund }))}</span>` : ""}<span class="nm">${esc(s.name)}</span>`,
+    `${usd(s.price)} <span class="small ${sign(s.day)}">${spct(s.day)}</span>`,
+    `${s.forward_pe > 0 ? s.forward_pe.toFixed(1) : "–"} <span class="small">${big(s.market_cap)}</span>`,
+    ...(k ? [
+      `${usd(k.strike, k.strike % 1 ? 2 : 0)} <span class="small">${pct(k.otm_pct)}</span>`,
+      usd(k.premium), usd(k.collateral, 0), `<span class="ann">${pct(k.return)}</span>`, usd(k.breakeven),
+      `${pct(k.iv, 0)} <span class="small">/ ${pct(s.vol_now, 0)}</span>`,
+      pct(h?.assigned_now, 0), `<span class="${sign(h?.avg_now)}">${spct(h?.avg_now)}</span>`, h ? `<span class="neg">${spct(h.worst_5pct, 0)}</span>` : "–", `<span class="flags">${tags}</span>`,
+    ] : ["–", "–", "–", "–", "–", `– <span class="small">/ ${pct(s.vol_now, 0)}</span>`, "–", "–", "–", none]),
+  ];
+  return `<tr class="row still">${cells.map((v, i) => `<td data-label="${COLS[i]}"><span>${v}</span></td>`).join("")}</tr>`;
+}
+
+function render() {
+  const r = report(), band = $("band").value, expiry = $("expiry").value, lp = data.low_pe_params;
+  $("note").textContent = $("which").value === "mine" ? "config.toml 里的自选列表。"
+    : `全部美股里筛：前瞻 PE 在 0–${lp.max_forward_pe} 之间，一个月左右到期的平值 IV ≥ ${pct(lp.min_iv, 0)}，市值 ≥ ${big(lp.min_market_cap)}，期权有人交易。`;
+  $("head").innerHTML = COLS.map((c) => `<th>${c}</th>`).join("");
+  const rows = (r?.stocks || []).map((s) => ({ s, k: s.contracts.find((k) => k.expiry === expiry && k.band === band) }))
+    .filter(({ k }) => !$("clean").checked || (k && !k.flags.length))
+    .sort((a, b) => !a.k - !b.k || (a.k?.flags.length ?? 9) - (b.k?.flags.length ?? 9) || (b.k?.history?.avg_now ?? -9) - (a.k?.history?.avg_now ?? -9));
+  $("body").innerHTML = rows.map(({ s, k }) => row(s, k)).join("") || `<tr><td colspan="${COLS.length}" class="empty">${r ? "没有符合的合约，换个到期日或行权价档位看看" : "今天全市场没有符合条件的股票"}</td></tr>`;
+  const st = r?.stress.find((x) => x.band === band), w = st?.worst_10_sessions;
+  $("stress").innerHTML = st && w ? `<h3>如果每只各卖一张（${band}，约两周到期，不含跨财报/事件的）</h3>
+    <div class="small">${Object.keys(st.contracts).length} 张，占用现金 ${usd(st.cash, 0)}，股票之间会一起跌，按各自对 QQQ 的敏感度估算到期盈亏。</div>
+    <div class="scroll"><table class="mini" style="margin-top:8px"><thead><tr><th>QQQ 不跌</th><th>QQQ 跌 5%</th><th>QQQ 跌 10%</th><th>过去一年最差的 10 个交易日（到 ${w.ended.slice(5)}）</th></tr></thead>
+    <tbody><tr>${[st["QQQ +0%"].total, st["QQQ -5%"].total, st["QQQ -10%"].total, w.total].map((x) => `<td class="${sign(x)}">${usd(x, 0)}</td>`).join("")}</tr></tbody></table></div>` : "";
+}
+
+$("which").addEventListener("change", () => { fillExpiries(); render(); });
+["band", "expiry", "clean"].forEach((id) => $(id).addEventListener("change", render));
+
+(async () => {
+  try {
+    const res = await fetch("data/quick.json", { cache: "no-store" });
+    if (!res.ok) throw new Error(res.status);
+    data = await res.json();
+    const run = location.hostname.endsWith(".github.io") ? `https://github.com/${location.hostname.split(".")[0]}/${location.pathname.split("/")[1]}/actions/workflows/quick.yml` : "#";
+    const hours = (Date.now() - Date.parse(data.generated_at)) / 36e5;
+    $("sub").innerHTML = `数据时间 ${esc(data.generated_at.slice(0, 16).replace("T", " "))}（美东，${hours < 1 ? Math.max(0, Math.round(hours * 60)) + " 分钟" : Math.round(hours) + " 小时"}前） · 不用 AI · <a href="${run}" target="_blank" rel="noopener">马上更新</a>（打开后点右侧 Run workflow，约几分钟）`;
+    fillExpiries();
+    render();
+  } catch (e) { $("sub").textContent = "还没有数据，或加载失败：" + e; }
+})();
+</script>
+</body>
+</html>

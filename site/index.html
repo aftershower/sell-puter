@@ -8,7 +8,7 @@
 </head>
 <body>
 <main>
-  <nav class="nav"><a href="./" class="on">每日筛选</a><a href="review.html">复盘</a></nav>
+  <nav class="nav"><a href="./" class="on">每日筛选</a><a href="quick.html">快速分析</a><a href="review.html">复盘</a></nav>
   <h1>Sell Put 每日筛选</h1>
   <div class="sub" id="sub">加载中…</div>
   <div id="health"></div>
@@ -21,9 +21,11 @@
     <label>|Delta| <input type="number" id="dMin" class="num" step="0.01" min="0" max="1">–<input type="number" id="dMax" class="num" step="0.01" min="0" max="1"></label>
     <label>DTE ≤ <input type="number" id="maxDte" class="num" step="1" min="0"></label>
     <label>一手担保 ≤ $<input type="number" id="maxCol" class="num wide" step="1000" min="0"></label>
+    <label>前瞻PE ≤ <input type="number" id="maxPe" class="num" step="1" min="0" placeholder="不限"></label>
+    <button id="lowPe" type="button">低PE高IV</button>
     <button id="reset" type="button">恢复默认</button>
     <label>行业 <select id="sector"><option value="">全部</option></select></label>
-    <label>来源 <select id="source"><option value="">全部</option><option value="reddit">Reddit 热门</option><option value="screens">Yahoo 榜单</option><option value="core">S&amp;P 500 / 额外名单</option></select></label>
+    <label>来源 <select id="source"><option value="">全部</option><option value="reddit">Reddit 热门</option><option value="screens">Yahoo 榜单</option><option value="low_pe">低PE高IV（全市场）</option><option value="core">S&amp;P 500 / 额外名单</option></select></label>
     <label>AI 风险 <select id="risk"><option value="">全部</option><option>低</option><option>中</option><option>高</option></select></label>
   </div>
   <div id="notice"></div>
@@ -34,6 +36,7 @@
   <section id="reddit"></section>
   <footer id="foot"></footer>
 </main>
+<script src="industry.js"></script>
 <script>
 const COLS = [
   { key: "ticker", label: "股票" },
@@ -74,7 +77,7 @@ async function load(date) {
   render();
 }
 
-const FILTER_IDS = ["minIv", "minAnn", "dMin", "dMax", "maxDte", "maxCol"];
+const FILTER_IDS = ["minIv", "minAnn", "dMin", "dMax", "maxDte", "maxCol", "maxPe"];
 const STORE_KEY = "sellputer.filters";
 
 function pageDefaults() {
@@ -83,8 +86,11 @@ function pageDefaults() {
     minIv: Math.round((p.min_iv ?? o.min_iv ?? 0) * 100), minAnn: Math.round((p.min_annualized ?? o.min_annualized) * 100),
     dMin: p.delta_min ?? o.delta_min, dMax: p.delta_max ?? o.delta_max, maxDte: p.max_dte ?? o.max_dte,
     maxCol: p.max_collateral ?? o.max_collateral ?? 1e9, hideEarn: p.hide_earnings ?? true,
+    maxPe: "",  // blank = no limit
   };
 }
+
+const lowPe = () => ({ max_forward_pe: 20, min_iv: 0.8, max_dte: 30, ...report.params.page?.low_pe });
 
 function readFilters() {
   const f = Object.fromEntries(FILTER_IDS.map((id) => [id, $(id).value === "" ? NaN : +$(id).value]));
@@ -111,7 +117,9 @@ function visibleRows() {
   const f = readFilters(), sector = $("sector").value, risk = $("risk").value, source = $("source").value;
   const rows = [], pins = [], watch = new Set(report.params.watchlist || []);
   for (const c of report.candidates) {
-    const pinned = watch.has(c.ticker);
+    // a PE limit asks for exactly the matching names, so the watchlist is filtered like the rest
+    if (f.maxPe !== "" && !(c.forward_pe > 0 && c.forward_pe <= f.maxPe)) continue;
+    const pinned = watch.has(c.ticker) && f.maxPe === "";
     // the watchlist ignores the IV and yield floors: it is always shown, pinned on top
     const contracts = c.contracts
       .filter((k) => (pinned || (k.annualized >= f.minAnn / 100 && k.iv >= f.minIv / 100)) && -k.delta >= f.dMin && -k.delta <= f.dMax &&
@@ -123,6 +131,7 @@ function visibleRows() {
     if (risk && c.ai?.risk_level !== risk) continue;
     if (source === "reddit" && !c.reddit) continue;
     if (source === "screens" && !c.screens?.length) continue;
+    if (source === "low_pe" && !c.screens?.includes("low_pe")) continue;
     if (source === "core" && !c.core) continue;
     rows.push({ c, k: contracts[0], others: contracts.slice(1) });
   }
@@ -151,7 +160,7 @@ function render() {
   if (r.ai.error) notes.push("AI 风险笔记今天生成失败：" + esc(r.ai.error));
   const sp = r.ai.spend;
   const shownPins = new Set(visibleRows().filter((x) => x.pinned).map((x) => x.c.ticker));
-  const missing = (r.params.watchlist || []).filter((t) => !shownPins.has(t));
+  const missing = readFilters().maxPe !== "" ? [] : (r.params.watchlist || []).filter((t) => !shownPins.has(t));
   if (missing.length) notes.push(`自选 ${missing.map(esc).join("、")} 在当前 Delta / 到期 / 担保金条件下没有合约${r.candidates.some((c) => missing.includes(c.ticker)) ? "，放宽这几项就能看到" : "（今天没扫到它的期权数据）"}。`);
   $("notice").innerHTML = notes.map((n) => `<div class="notice">${n}</div>`).join("");
 
@@ -185,7 +194,7 @@ function earnCell(c, k) {
   return k.crosses_earnings ? `<span class="tag earn"${tip}>${d} 跨期</span>` : `<span${tip}>${d}</span>`;
 }
 
-const SCREEN_LABEL = { most_actives: "成交最活跃", day_losers: "跌幅榜", day_gainers: "涨幅榜" };
+const SCREEN_LABEL = { most_actives: "成交最活跃", day_losers: "跌幅榜", day_gainers: "涨幅榜", low_pe: "低PE高IV" };
 
 const WHY = {
   candidate: "入选", no_contract: "无合格合约", chain_failed: "数据失败", data_failed: "数据失败", not_equity: "ETF/非个股",
@@ -203,7 +212,7 @@ function redditHtml(list) {
 function rowHtml({ c, k, others, pinned }) {
   const ai = c.ai;
   const cells = [
-    `<span class="tk">${esc(c.ticker)}</span>${pinned ? '<span class="tag pin">自选</span>' : ""}${c.reddit ? `<span class="tag rd">Reddit #${c.reddit.rank}</span>` : ""}${(c.screens || []).map((x) => `<span class="tag rd">${SCREEN_LABEL[x] || esc(x)}</span>`).join("")}<span class="nm">${esc(c.name)} · ${esc(c.sector || "")}</span>`,
+    `<span class="tk">${esc(c.ticker)}</span>${industryZh(c) ? ` <span class="tag ind">${esc(industryZh(c))}</span>` : ""}${pinned ? '<span class="tag pin">自选</span>' : ""}${c.reddit ? `<span class="tag rd">Reddit #${c.reddit.rank}</span>` : ""}${(c.screens || []).map((x) => `<span class="tag rd">${SCREEN_LABEL[x] || esc(x)}</span>`).join("")}<span class="nm">${esc(c.name)} </span>${c.forward_pe > 0 ? `<span class="nm">前瞻PE ${c.forward_pe.toFixed(1)}</span>` : ""}`,
     priceCell(c),
     `${k.expiry.slice(5)} <span class="small">${k.dte}天</span>`,
     `${usd(k.strike, k.strike % 1 ? 1 : 0)} <span class="small">${pct(k.otm_pct)}</span>`,
@@ -278,6 +287,11 @@ $("body").addEventListener("click", (e) => {
 });
 ["sector", "risk", "source"].forEach((id) => $(id).addEventListener("change", render));
 ["hideEarn", ...FILTER_IDS].forEach((id) => $(id).addEventListener("input", () => { saveFilters(); render(); }));
+$("lowPe").addEventListener("click", () => {
+  const p = lowPe();
+  setFilters({ ...pageDefaults(), maxPe: p.max_forward_pe, minIv: Math.round(p.min_iv * 100), maxDte: p.max_dte });
+  saveFilters(); render();
+});
 $("reset").addEventListener("click", () => { setFilters(pageDefaults()); saveFilters(); render(); });
 $("date").addEventListener("change", (e) => load(e.target.value || null));
 

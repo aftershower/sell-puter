@@ -1,0 +1,49 @@
+name: quick-analysis
+
+# The user's list plus the whole-market low PE / high IV screen, with live quotes and no AI, for
+# site/quick.html. Takes a few minutes, costs nothing, and does not depend on the daily scan.
+on:
+  schedule:
+    - cron: "12,42 15-20 * * 1-5"  # GitHub runs few of these; each one that lands refreshes the page
+  workflow_dispatch:
+
+concurrency:
+  group: quick  # not the shared group: a waiting run there would be cancelled by this one
+  cancel-in-progress: false
+
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+
+      - name: Analyze
+        run: uv run python -m sellputer.mylist --publish
+
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data/quick.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "quick analysis $(TZ=America/New_York date '+%F %H:%M')"
+          for i in 1 2 3; do
+            if git pull --rebase && git push; then exit 0; fi
+            sleep $((i * 10))
+          done
+          exit 1
+
+      - name: Publish the site if the live one is behind
+        if: always()
+        uses: ./.github/actions/publish

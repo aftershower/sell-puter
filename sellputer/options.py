@@ -205,6 +205,13 @@ def page_for(cand: dict, pg: dict) -> dict:
     return {**pg, "min_iv": 0, "min_annualized": 0} if cand.get("watch") else pg
 
 
+def is_low_pe(cand: dict, pg: dict) -> bool:
+    """Cheap on forward earnings yet with rich premiums within a month, earnings not in between."""
+    lp, pe = pg["low_pe"], cand.get("forward_pe")
+    return bool(pe and 0 < pe <= lp["max_forward_pe"]) and any(
+        k["iv"] >= lp["min_iv"] and k["dte"] <= lp["max_dte"] and not k["crosses_earnings"] for k in cand["contracts"])
+
+
 def matches_page(k: dict, pg: dict) -> bool:
     return (
         k["iv"] >= pg["min_iv"]
