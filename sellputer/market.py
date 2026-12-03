@@ -80,7 +80,14 @@ def low_pe_high_iv(lp: dict, workers: int) -> dict[str, dict]:
     r, today = options.risk_free_rate(), datetime.now(options.NY).date()
     with ThreadPoolExecutor(workers) as pool:
         got = dict(zip(moving, pool.map(lambda t: month_iv(t, today, r), moving)))
-    failed = [t for t, v in got.items() if v and v.get("failed")]
+    if failed := [t for t, v in got.items() if v and v.get("failed")]:
+        # usually Yahoo's rate limit, which hits a run of names at once; left alone, they vanish from the list
+        log.warning("market: %d of %d chains failed, trying them again", len(failed), len(moving))
+        time.sleep(30)
+        with ThreadPoolExecutor(2) as pool:
+            got |= zip(failed, pool.map(lambda t: month_iv(t, today, r), failed))
+        failed = [t for t in failed if got[t] and got[t].get("failed")]
+        log.warning("market: %d still missing: %s", len(failed), " ".join(failed))
     out = {}
     for t, v in got.items():
         # with a wide market the mid, and so the IV, is a guess
