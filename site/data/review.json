@@ -1,12 +1,12 @@
 {
- "as_of": "2026-12-03",
+ "as_of": "2026-12-04",
  "overall": {
-  "n": 205,
+  "n": 209,
   "closed": 72,
   "win_rate": 0.792,
   "assigned_rate": 0.347,
   "avg_return": 0.0104,
-  "touched_rate": 0.322,
+  "touched_rate": 0.316,
   "open_below_strike": 4
  },
  "buckets": {
@@ -23,7 +23,7 @@
    },
    {
     "key": "无笔记",
-    "n": 29,
+    "n": 30,
     "closed": 1,
     "win_rate": 1.0,
     "assigned_rate": 0.0,
@@ -33,12 +33,12 @@
    },
    {
     "key": "高",
-    "n": 160,
+    "n": 163,
     "closed": 59,
     "win_rate": 0.797,
     "assigned_rate": 0.356,
     "avg_return": 0.012,
-    "touched_rate": 0.344,
+    "touched_rate": 0.337,
     "open_below_strike": 4
    }
   ],
@@ -55,27 +55,27 @@
    },
    {
     "key": "B",
-    "n": 99,
+    "n": 100,
     "closed": 40,
     "win_rate": 0.825,
     "assigned_rate": 0.325,
     "avg_return": 0.0133,
-    "touched_rate": 0.404,
+    "touched_rate": 0.4,
     "open_below_strike": 2
    },
    {
     "key": "C",
-    "n": 44,
+    "n": 46,
     "closed": 14,
     "win_rate": 0.786,
     "assigned_rate": 0.214,
     "avg_return": 0.0138,
-    "touched_rate": 0.318,
+    "touched_rate": 0.304,
     "open_below_strike": 2
    },
    {
     "key": "无笔记",
-    "n": 29,
+    "n": 30,
     "closed": 1,
     "win_rate": 1.0,
     "assigned_rate": 0.0,
@@ -87,12 +87,12 @@
   "来源": [
    {
     "key": "Reddit",
-    "n": 47,
+    "n": 50,
     "closed": 19,
     "win_rate": 0.789,
     "assigned_rate": 0.316,
     "avg_return": 0.0112,
-    "touched_rate": 0.34,
+    "touched_rate": 0.32,
     "open_below_strike": 0
    },
    {
@@ -107,12 +107,12 @@
    },
    {
     "key": "Yahoo 榜单",
-    "n": 29,
+    "n": 30,
     "closed": 13,
     "win_rate": 0.846,
     "assigned_rate": 0.231,
     "avg_return": 0.0185,
-    "touched_rate": 0.414,
+    "touched_rate": 0.4,
     "open_below_strike": 1
    },
    {
@@ -129,12 +129,12 @@
   "IV": [
    {
     "key": "60–80%",
-    "n": 115,
+    "n": 116,
     "closed": 36,
     "win_rate": 0.722,
     "assigned_rate": 0.444,
     "avg_return": 0.002,
-    "touched_rate": 0.339,
+    "touched_rate": 0.336,
     "open_below_strike": 3
    },
    {
@@ -159,24 +159,24 @@
    },
    {
     "key": "≥100%",
-    "n": 30,
+    "n": 33,
     "closed": 15,
     "win_rate": 0.867,
     "assigned_rate": 0.2,
     "avg_return": 0.0243,
-    "touched_rate": 0.3,
+    "touched_rate": 0.273,
     "open_below_strike": 0
    }
   ],
   "DTE": [
    {
     "key": "15–28 天",
-    "n": 54,
+    "n": 55,
     "closed": 0,
     "win_rate": null,
     "assigned_rate": null,
     "avg_return": null,
-    "touched_rate": 0.148,
+    "touched_rate": 0.145,
     "open_below_strike": 3
    },
    {
@@ -191,24 +191,24 @@
    },
    {
     "key": "≤14 天",
-    "n": 135,
+    "n": 138,
     "closed": 72,
     "win_rate": 0.792,
     "assigned_rate": 0.347,
     "avg_return": 0.0104,
-    "touched_rate": 0.363,
+    "touched_rate": 0.355,
     "open_below_strike": 1
    }
   ],
   "|Delta|": [
    {
     "key": ">0.25",
-    "n": 150,
+    "n": 154,
     "closed": 52,
     "win_rate": 0.788,
     "assigned_rate": 0.385,
     "avg_return": 0.0112,
-    "touched_rate": 0.307,
+    "touched_rate": 0.299,
     "open_below_strike": 2
    },
    {
@@ -225,12 +225,12 @@
   "缓冲 σ": [
    {
     "key": "<0.6σ",
-    "n": 163,
+    "n": 167,
     "closed": 55,
     "win_rate": 0.8,
     "assigned_rate": 0.382,
     "avg_return": 0.0117,
-    "touched_rate": 0.319,
+    "touched_rate": 0.311,
     "open_below_strike": 2
    },
    {
@@ -247,24 +247,24 @@
   "跨财报": [
    {
     "key": "否",
-    "n": 205,
+    "n": 209,
     "closed": 72,
     "win_rate": 0.792,
     "assigned_rate": 0.347,
     "avg_return": 0.0104,
-    "touched_rate": 0.322,
+    "touched_rate": 0.316,
     "open_below_strike": 4
    }
   ],
   "盘前跳空": [
    {
     "key": "±3% 内",
-    "n": 203,
+    "n": 207,
     "closed": 72,
     "win_rate": 0.792,
     "assigned_rate": 0.347,
     "avg_return": 0.0104,
-    "touched_rate": 0.325,
+    "touched_rate": 0.319,
     "open_below_strike": 4
    },
    {
@@ -281,22 +281,22 @@
  },
  "vs_alt": {
   "全部": {
-   "n": 142,
+   "n": 146,
    "closed": 53,
    "touched": 46,
    "alt_touched": 38,
-   "pnl": 20780.61,
-   "alt_pnl": 19197.91,
-   "alt_better": 53
+   "pnl": 23843.05,
+   "alt_pnl": 21777.06,
+   "alt_better": 50
   },
   "高风险且缓冲薄": {
-   "n": 111,
+   "n": 114,
    "closed": 38,
    "touched": 35,
    "alt_touched": 28,
-   "pnl": 17974.94,
-   "alt_pnl": 16585.03,
-   "alt_better": 43
+   "pnl": 20517.11,
+   "alt_pnl": 18752.09,
+   "alt_better": 40
   }
  },
  "recs": [
@@ -337,7 +337,7 @@
     "buffer_sd": 0.64,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -111.59
+    "pnl": -78.86
    },
    "sessions": 1,
    "last_close": 205.54,
@@ -346,7 +346,7 @@
    "move": -0.0199,
    "worst_move": -0.0199,
    "status": "otm",
-   "pnl_est": -136.92
+   "pnl_est": -101.62
   },
   {
    "date": "2026-12-03",
@@ -385,7 +385,7 @@
     "buffer_sd": 0.72,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -44.58
+    "pnl": -19.72
    },
    "sessions": 1,
    "last_close": 192.28,
@@ -394,7 +394,7 @@
    "move": -0.0086,
    "worst_move": -0.0086,
    "status": "otm",
-   "pnl_est": -56.07
+   "pnl_est": -27.87
   },
   {
    "date": "2026-12-03",
@@ -433,7 +433,7 @@
     "buffer_sd": 0.63,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -6.88
+    "pnl": 7.76
    },
    "sessions": 1,
    "last_close": 53.67,
@@ -442,7 +442,7 @@
    "move": -0.0035,
    "worst_move": -0.0035,
    "status": "otm",
-   "pnl_est": -4.11
+   "pnl_est": 10.79
   },
   {
    "date": "2026-12-03",
@@ -476,7 +476,55 @@
    "move": -0.0084,
    "worst_move": -0.0084,
    "status": "otm",
-   "pnl_est": -112.84
+   "pnl_est": -74.4
+  },
+  {
+   "date": "2026-12-03",
+   "ticker": "TEAM",
+   "industry": "Software - Application",
+   "not_equity": false,
+   "contract": "TEAM261218P00130000",
+   "expiry": "2026-12-18",
+   "dte": 15,
+   "strike": 130.0,
+   "premium": 3.275,
+   "breakeven": 126.72,
+   "collateral": 13000,
+   "iv": 0.6179,
+   "delta": -0.2893,
+   "annualized": 0.613,
+   "crosses_earnings": false,
+   "price_at_rec": 137.9550018310547,
+   "gap": 0.0,
+   "source": "Yahoo 榜单",
+   "ai_risk": null,
+   "ai_grade": null,
+   "ai_deep": false,
+   "buffer_sd": 0.46,
+   "thin": false,
+   "alt": {
+    "contract": "TEAM261218P00125000",
+    "expiry": "2026-12-18",
+    "strike": 125.0,
+    "premium": 2.1,
+    "breakeven": 122.9,
+    "collateral": 12500,
+    "iv": 0.6496,
+    "delta": -0.2026,
+    "annualized": 0.4088,
+    "buffer_sd": 0.72,
+    "status": "otm",
+    "touched_strike": false,
+    "pnl": 77.45
+   },
+   "sessions": 1,
+   "last_close": 142.33,
+   "min_close": 142.33,
+   "touched_strike": false,
+   "move": 0.0317,
+   "worst_move": 0.0317,
+   "status": "otm",
+   "pnl_est": 116.22
   },
   {
    "date": "2026-12-03",
@@ -515,7 +563,7 @@
     "buffer_sd": 0.51,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -5.85
+    "pnl": 20.7
    },
    "sessions": 1,
    "last_close": 47.62,
@@ -524,7 +572,55 @@
    "move": -0.0027,
    "worst_move": -0.0027,
    "status": "otm",
-   "pnl_est": -7.22
+   "pnl_est": 21.06
+  },
+  {
+   "date": "2026-12-03",
+   "ticker": "SNDK",
+   "industry": "Computer Hardware",
+   "not_equity": false,
+   "contract": "SNDK261211P00092500",
+   "expiry": "2026-12-11",
+   "dte": 8,
+   "strike": 92.5,
+   "premium": 3.65,
+   "breakeven": 88.85,
+   "collateral": 9250,
+   "iv": 1.2152,
+   "delta": -0.2951,
+   "annualized": 1.8003,
+   "crosses_earnings": false,
+   "price_at_rec": 100.02999877929688,
+   "gap": 0.0,
+   "source": "Reddit",
+   "ai_risk": "高",
+   "ai_grade": "B",
+   "ai_deep": false,
+   "buffer_sd": 0.43,
+   "thin": true,
+   "alt": {
+    "contract": "SNDK261211P00090000",
+    "expiry": "2026-12-11",
+    "strike": 90.0,
+    "premium": 2.763,
+    "breakeven": 87.24,
+    "collateral": 9000,
+    "iv": 1.2055,
+    "delta": -0.2436,
+    "annualized": 1.4004,
+    "buffer_sd": 0.57,
+    "status": "otm",
+    "touched_strike": false,
+    "pnl": 50.21
+   },
+   "sessions": 1,
+   "last_close": 101.12,
+   "min_close": 101.12,
+   "touched_strike": false,
+   "move": 0.0109,
+   "worst_move": 0.0109,
+   "status": "otm",
+   "pnl_est": 60.5
   },
   {
    "date": "2026-12-03",
@@ -563,7 +659,7 @@
     "buffer_sd": 0.62,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -9.67
+    "pnl": -2.27
    },
    "sessions": 1,
    "last_close": 25.93,
@@ -572,7 +668,7 @@
    "move": -0.0152,
    "worst_move": -0.0152,
    "status": "otm",
-   "pnl_est": -11.98
+   "pnl_est": -4.24
   },
   {
    "date": "2026-12-03",
@@ -606,7 +702,7 @@
    "move": -0.0047,
    "worst_move": -0.0047,
    "status": "otm",
-   "pnl_est": -20.09
+   "pnl_est": 9.48
   },
   {
    "date": "2026-12-03",
@@ -645,7 +741,7 @@
     "buffer_sd": 0.68,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -7.71
+    "pnl": 7.15
    },
    "sessions": 1,
    "last_close": 60.13,
@@ -654,7 +750,7 @@
    "move": -0.0024,
    "worst_move": -0.0024,
    "status": "otm",
-   "pnl_est": -9.58
+   "pnl_est": 6.29
   },
   {
    "date": "2026-12-03",
@@ -688,7 +784,7 @@
    "move": 0.0123,
    "worst_move": 0.0123,
    "status": "otm",
-   "pnl_est": 18.25
+   "pnl_est": 39.68
   },
   {
    "date": "2026-12-03",
@@ -727,7 +823,7 @@
     "buffer_sd": 0.63,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 1.83
+    "pnl": 11.77
    },
    "sessions": 1,
    "last_close": 71.55,
@@ -736,7 +832,7 @@
    "move": 0.0022,
    "worst_move": 0.0022,
    "status": "otm",
-   "pnl_est": -1.43
+   "pnl_est": 9.54
   },
   {
    "date": "2026-12-03",
@@ -770,7 +866,7 @@
    "move": -0.0386,
    "worst_move": -0.0386,
    "status": "otm",
-   "pnl_est": -281.38
+   "pnl_est": -240.53
   },
   {
    "date": "2026-12-03",
@@ -809,7 +905,7 @@
     "buffer_sd": 0.6,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 12.07
+    "pnl": 41.22
    },
    "sessions": 1,
    "last_close": 150.57,
@@ -818,7 +914,7 @@
    "move": 0.0015,
    "worst_move": 0.0015,
    "status": "otm",
-   "pnl_est": 14.37
+   "pnl_est": 45.79
   },
   {
    "date": "2026-12-03",
@@ -857,7 +953,7 @@
     "buffer_sd": 0.68,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 28.48
+    "pnl": 40.6
    },
    "sessions": 1,
    "last_close": 87.75,
@@ -866,7 +962,7 @@
    "move": 0.0199,
    "worst_move": 0.0199,
    "status": "otm",
-   "pnl_est": 34.29
+   "pnl_est": 47.77
   },
   {
    "date": "2026-12-03",
@@ -905,7 +1001,7 @@
     "buffer_sd": 0.7,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 32.43
+    "pnl": 64.7
    },
    "sessions": 1,
    "last_close": 114.85,
@@ -914,7 +1010,7 @@
    "move": 0.015,
    "worst_move": 0.015,
    "status": "otm",
-   "pnl_est": 38.54
+   "pnl_est": 75.65
   },
   {
    "date": "2026-12-03",
@@ -953,7 +1049,7 @@
     "buffer_sd": 0.67,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -59.85
+    "pnl": -18.87
    },
    "sessions": 1,
    "last_close": 161.45,
@@ -962,7 +1058,7 @@
    "move": -0.0178,
    "worst_move": -0.0178,
    "status": "otm",
-   "pnl_est": -74.63
+   "pnl_est": -30.07
   },
   {
    "date": "2026-12-03",
@@ -996,7 +1092,7 @@
    "move": -0.0167,
    "worst_move": -0.0167,
    "status": "otm",
-   "pnl_est": -125.91
+   "pnl_est": -67.98
   },
   {
    "date": "2026-12-03",
@@ -1035,7 +1131,7 @@
     "buffer_sd": 0.82,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 12.29
+    "pnl": 18.59
    },
    "sessions": 1,
    "last_close": 66.84,
@@ -1044,7 +1140,7 @@
    "move": 0.0147,
    "worst_move": 0.0147,
    "status": "otm",
-   "pnl_est": 19.25
+   "pnl_est": 27.11
   },
   {
    "date": "2026-12-03",
@@ -1083,7 +1179,7 @@
     "buffer_sd": 0.65,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -39.18
+    "pnl": 12.33
    },
    "sessions": 1,
    "last_close": 210.94,
@@ -1092,7 +1188,7 @@
    "move": -0.0078,
    "worst_move": -0.0078,
    "status": "otm",
-   "pnl_est": -46.33
+   "pnl_est": 11.22
   },
   {
    "date": "2026-12-03",
@@ -1126,7 +1222,7 @@
    "move": -0.0113,
    "worst_move": -0.0113,
    "status": "otm",
-   "pnl_est": -37.29
+   "pnl_est": -14.18
   },
   {
    "date": "2026-12-03",
@@ -1160,7 +1256,7 @@
    "move": 0.035,
    "worst_move": 0.035,
    "status": "otm",
-   "pnl_est": 20.85
+   "pnl_est": 29.68
   },
   {
    "date": "2026-12-03",
@@ -1199,7 +1295,7 @@
     "buffer_sd": 0.67,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 1.16
+    "pnl": 14.86
    },
    "sessions": 1,
    "last_close": 63.06,
@@ -1208,7 +1304,7 @@
    "move": -0.0005,
    "worst_move": -0.0005,
    "status": "otm",
-   "pnl_est": 2.25
+   "pnl_est": 17.32
   },
   {
    "date": "2026-12-03",
@@ -1247,7 +1343,7 @@
     "buffer_sd": 0.66,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -3.47
+    "pnl": 6.79
    },
    "sessions": 1,
    "last_close": 48.01,
@@ -1256,7 +1352,7 @@
    "move": -0.0031,
    "worst_move": -0.0031,
    "status": "otm",
-   "pnl_est": -3.8
+   "pnl_est": 7.19
   },
   {
    "date": "2026-12-03",
@@ -1295,7 +1391,7 @@
     "buffer_sd": 0.59,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -3.91
+    "pnl": 14.21
    },
    "sessions": 1,
    "last_close": 73.2,
@@ -1304,7 +1400,7 @@
    "move": -0.0026,
    "worst_move": -0.0026,
    "status": "otm",
-   "pnl_est": -5.19
+   "pnl_est": 13.54
   },
   {
    "date": "2026-12-03",
@@ -1343,7 +1439,7 @@
     "buffer_sd": 0.81,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -35.94
+    "pnl": -11.07
    },
    "sessions": 1,
    "last_close": 119.63,
@@ -1352,7 +1448,7 @@
    "move": -0.0143,
    "worst_move": -0.0143,
    "status": "otm",
-   "pnl_est": -55.94
+   "pnl_est": -25.21
   },
   {
    "date": "2026-12-03",
@@ -1391,7 +1487,7 @@
     "buffer_sd": 0.67,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -113.81
+    "pnl": -23.31
    },
    "sessions": 1,
    "last_close": 376.18,
@@ -1400,7 +1496,7 @@
    "move": -0.0163,
    "worst_move": -0.0163,
    "status": "otm",
-   "pnl_est": -156.78
+   "pnl_est": -52.85
   },
   {
    "date": "2026-12-03",
@@ -1434,7 +1530,7 @@
    "move": -0.0283,
    "worst_move": -0.0283,
    "status": "otm",
-   "pnl_est": -150.34
+   "pnl_est": -119.41
   },
   {
    "date": "2026-12-03",
@@ -1473,7 +1569,7 @@
     "buffer_sd": 0.69,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -23.4
+    "pnl": -9.25
    },
    "sessions": 1,
    "last_close": 71.04,
@@ -1482,7 +1578,7 @@
    "move": -0.0114,
    "worst_move": -0.0114,
    "status": "otm",
-   "pnl_est": -27.0
+   "pnl_est": -11.76
   },
   {
    "date": "2026-12-03",
@@ -1521,7 +1617,7 @@
     "buffer_sd": 0.64,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -11.0
+    "pnl": 25.3
    },
    "sessions": 1,
    "last_close": 271.62,
@@ -1530,7 +1626,7 @@
    "move": -0.0024,
    "worst_move": -0.0024,
    "status": "otm",
-   "pnl_est": -4.42
+   "pnl_est": 36.44
   },
   {
    "date": "2026-12-03",
@@ -1569,7 +1665,7 @@
     "buffer_sd": 0.73,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -25.34
+    "pnl": 9.2
    },
    "sessions": 1,
    "last_close": 113.55,
@@ -1578,7 +1674,7 @@
    "move": -0.0095,
    "worst_move": -0.0095,
    "status": "otm",
-   "pnl_est": -34.61
+   "pnl_est": 7.49
   },
   {
    "date": "2026-12-03",
@@ -1617,7 +1713,7 @@
     "buffer_sd": 0.62,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -36.69
+    "pnl": -21.74
    },
    "sessions": 1,
    "last_close": 45.61,
@@ -1626,7 +1722,7 @@
    "move": -0.0264,
    "worst_move": -0.0264,
    "status": "otm",
-   "pnl_est": -38.09
+   "pnl_est": -22.89
   },
   {
    "date": "2026-12-03",
@@ -1665,7 +1761,7 @@
     "buffer_sd": 0.67,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -73.84
+    "pnl": -42.19
    },
    "sessions": 1,
    "last_close": 97.38,
@@ -1674,7 +1770,7 @@
    "move": -0.03,
    "worst_move": -0.03,
    "status": "otm",
-   "pnl_est": -94.18
+   "pnl_est": -60.26
   },
   {
    "date": "2026-12-03",
@@ -1713,7 +1809,7 @@
     "buffer_sd": 0.65,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -86.71
+    "pnl": -36.25
    },
    "sessions": 1,
    "last_close": 270.04,
@@ -1722,7 +1818,7 @@
    "move": -0.0137,
    "worst_move": -0.0137,
    "status": "otm",
-   "pnl_est": -136.47
+   "pnl_est": -76.92
   },
   {
    "date": "2026-12-03",
@@ -1761,7 +1857,7 @@
     "buffer_sd": 0.61,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -92.31
+    "pnl": -23.37
    },
    "sessions": 1,
    "last_close": 227.18,
@@ -1770,7 +1866,7 @@
    "move": -0.0165,
    "worst_move": -0.0165,
    "status": "otm",
-   "pnl_est": -111.78
+   "pnl_est": -37.51
   },
   {
    "date": "2026-12-03",
@@ -1809,7 +1905,7 @@
     "buffer_sd": 0.6,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -6.33
+    "pnl": 3.79
    },
    "sessions": 1,
    "last_close": 30.39,
@@ -1818,7 +1914,7 @@
    "move": -0.0067,
    "worst_move": -0.0067,
    "status": "otm",
-   "pnl_est": -7.31
+   "pnl_est": 3.41
   },
   {
    "date": "2026-12-03",
@@ -1857,7 +1953,7 @@
     "buffer_sd": 0.59,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -107.1
+    "pnl": -50.6
    },
    "sessions": 1,
    "last_close": 179.63,
@@ -1866,7 +1962,7 @@
    "move": -0.0257,
    "worst_move": -0.0257,
    "status": "otm",
-   "pnl_est": -115.64
+   "pnl_est": -56.35
   },
   {
    "date": "2026-12-03",
@@ -1900,7 +1996,7 @@
    "move": 0.0186,
    "worst_move": 0.0186,
    "status": "otm",
-   "pnl_est": 152.07
+   "pnl_est": 230.89
   },
   {
    "date": "2026-12-03",
@@ -1939,7 +2035,7 @@
     "buffer_sd": 0.72,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -24.52
+    "pnl": 10.52
    },
    "sessions": 1,
    "last_close": 121.04,
@@ -1948,7 +2044,7 @@
    "move": -0.0074,
    "worst_move": -0.0074,
    "status": "otm",
-   "pnl_est": -23.69
+   "pnl_est": 13.3
   },
   {
    "date": "2026-12-03",
@@ -1982,7 +2078,7 @@
    "move": 0.0036,
    "worst_move": 0.0036,
    "status": "otm",
-   "pnl_est": -1.91
+   "pnl_est": 7.19
   },
   {
    "date": "2026-12-03",
@@ -2021,7 +2117,7 @@
     "buffer_sd": 0.6,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -39.23
+    "pnl": -21.62
    },
    "sessions": 1,
    "last_close": 43.73,
@@ -2030,7 +2126,7 @@
    "move": -0.0341,
    "worst_move": -0.0341,
    "status": "otm",
-   "pnl_est": -45.59
+   "pnl_est": -26.06
   },
   {
    "date": "2026-12-02",
@@ -2064,7 +2160,7 @@
    "move": -0.0077,
    "worst_move": -0.0275,
    "status": "otm",
-   "pnl_est": 5.52
+   "pnl_est": 80.62
   },
   {
    "date": "2026-12-02",
@@ -2103,7 +2199,7 @@
     "buffer_sd": 0.58,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 42.76
+    "pnl": 53.18
    },
    "sessions": 2,
    "last_close": 53.67,
@@ -2112,7 +2208,7 @@
    "move": 0.0284,
    "worst_move": 0.0015,
    "status": "otm",
-   "pnl_est": 49.69
+   "pnl_est": 61.2
   },
   {
    "date": "2026-12-02",
@@ -2146,7 +2242,55 @@
    "move": 0.0458,
    "worst_move": -0.0113,
    "status": "otm",
-   "pnl_est": 253.9
+   "pnl_est": 297.03
+  },
+  {
+   "date": "2026-12-02",
+   "ticker": "SNDK",
+   "industry": "Computer Hardware",
+   "not_equity": false,
+   "contract": "SNDK261211P00081250",
+   "expiry": "2026-12-11",
+   "dte": 9,
+   "strike": 81.25,
+   "premium": 3.15,
+   "breakeven": 78.1,
+   "collateral": 8125,
+   "iv": 1.1172,
+   "delta": -0.2985,
+   "annualized": 1.5723,
+   "crosses_earnings": false,
+   "price_at_rec": 87.76000213623047,
+   "gap": 0.0,
+   "source": "Reddit",
+   "ai_risk": "高",
+   "ai_grade": "C",
+   "ai_deep": true,
+   "buffer_sd": 0.42,
+   "thin": true,
+   "alt": {
+    "contract": "SNDK261211P00078750",
+    "expiry": "2026-12-11",
+    "strike": 78.75,
+    "premium": 2.35,
+    "breakeven": 76.4,
+    "collateral": 7875,
+    "iv": 1.1226,
+    "delta": -0.2406,
+    "annualized": 1.2102,
+    "buffer_sd": 0.58,
+    "status": "otm",
+    "touched_strike": false,
+    "pnl": 203.83
+   },
+   "sessions": 2,
+   "last_close": 101.12,
+   "min_close": 90.07,
+   "touched_strike": false,
+   "move": 0.1522,
+   "worst_move": 0.0263,
+   "status": "otm",
+   "pnl_est": 265.82
   },
   {
    "date": "2026-12-02",
@@ -2185,7 +2329,7 @@
     "buffer_sd": 0.69,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 13.45
+    "pnl": 18.6
    },
    "sessions": 2,
    "last_close": 25.93,
@@ -2194,7 +2338,7 @@
    "move": 0.0169,
    "worst_move": 0.0031,
    "status": "otm",
-   "pnl_est": 15.06
+   "pnl_est": 21.06
   },
   {
    "date": "2026-12-02",
@@ -2228,7 +2372,7 @@
    "move": 0.0054,
    "worst_move": 0.0013,
    "status": "otm",
-   "pnl_est": 21.02
+   "pnl_est": 36.19
   },
   {
    "date": "2026-12-02",
@@ -2267,7 +2411,7 @@
     "buffer_sd": 0.73,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 551.61
+    "pnl": 559.63
    },
    "sessions": 2,
    "last_close": 461.91,
@@ -2276,7 +2420,7 @@
    "move": 0.1636,
    "worst_move": 0.0192,
    "status": "otm",
-   "pnl_est": 717.36
+   "pnl_est": 728.4
   },
   {
    "date": "2026-12-02",
@@ -2310,7 +2454,7 @@
    "move": 0.085,
    "worst_move": 0.015,
    "status": "otm",
-   "pnl_est": 166.01
+   "pnl_est": 177.98
   },
   {
    "date": "2026-12-02",
@@ -2349,7 +2493,7 @@
     "buffer_sd": 0.66,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 40.96
+    "pnl": 58.6
    },
    "sessions": 2,
    "last_close": 107.69,
@@ -2358,7 +2502,7 @@
    "move": 0.0095,
    "worst_move": 0.0048,
    "status": "otm",
-   "pnl_est": 50.71
+   "pnl_est": 71.24
   },
   {
    "date": "2026-12-02",
@@ -2392,7 +2536,7 @@
    "move": 0.0156,
    "worst_move": -0.0098,
    "status": "otm",
-   "pnl_est": 29.24
+   "pnl_est": 38.32
   },
   {
    "date": "2026-12-02",
@@ -2431,7 +2575,7 @@
     "buffer_sd": 0.83,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 208.01
+    "pnl": 219.98
    },
    "sessions": 2,
    "last_close": 232.17,
@@ -2440,7 +2584,7 @@
    "move": 0.0943,
    "worst_move": -0.0086,
    "status": "otm",
-   "pnl_est": 273.24
+   "pnl_est": 288.59
   },
   {
    "date": "2026-12-02",
@@ -2479,7 +2623,7 @@
     "buffer_sd": 0.67,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 7.78
+    "pnl": 41.14
    },
    "sessions": 2,
    "last_close": 150.57,
@@ -2488,7 +2632,7 @@
    "move": -0.0063,
    "worst_move": -0.0063,
    "status": "otm",
-   "pnl_est": 4.41
+   "pnl_est": 42.8
   },
   {
    "date": "2026-12-02",
@@ -2527,7 +2671,7 @@
     "buffer_sd": 0.58,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 219.72
+    "pnl": 238.57
    },
    "sessions": 2,
    "last_close": 114.85,
@@ -2536,7 +2680,7 @@
    "move": 0.1282,
    "worst_move": 0.0051,
    "status": "otm",
-   "pnl_est": 277.11
+   "pnl_est": 301.27
   },
   {
    "date": "2026-12-02",
@@ -2575,7 +2719,7 @@
     "buffer_sd": 0.79,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 145.11
+    "pnl": 160.5
    },
    "sessions": 2,
    "last_close": 161.45,
@@ -2584,7 +2728,7 @@
    "move": 0.0713,
    "worst_move": 0.0214,
    "status": "otm",
-   "pnl_est": 222.4
+   "pnl_est": 246.19
   },
   {
    "date": "2026-12-02",
@@ -2623,7 +2767,7 @@
     "buffer_sd": 0.7,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -107.49
+    "pnl": -63.38
    },
    "sessions": 2,
    "last_close": 245.96,
@@ -2632,7 +2776,7 @@
    "move": -0.0263,
    "worst_move": -0.0263,
    "status": "otm",
-   "pnl_est": -152.08
+   "pnl_est": -101.8
   },
   {
    "date": "2026-12-02",
@@ -2666,7 +2810,7 @@
    "move": 0.077,
    "worst_move": -0.0037,
    "status": "otm",
-   "pnl_est": 84.93
+   "pnl_est": 90.07
   },
   {
    "date": "2026-12-02",
@@ -2705,7 +2849,7 @@
     "buffer_sd": 0.83,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 152.24
+    "pnl": 170.95
    },
    "sessions": 2,
    "last_close": 210.94,
@@ -2714,7 +2858,7 @@
    "move": 0.0563,
    "worst_move": -0.003,
    "status": "otm",
-   "pnl_est": 212.97
+   "pnl_est": 239.08
   },
   {
    "date": "2026-12-02",
@@ -2753,7 +2897,7 @@
     "buffer_sd": 0.69,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 54.75
+    "pnl": 62.72
    },
    "sessions": 2,
    "last_close": 63.06,
@@ -2762,7 +2906,7 @@
    "move": 0.0487,
    "worst_move": 0.0061,
    "status": "otm",
-   "pnl_est": 67.38
+   "pnl_est": 76.91
   },
   {
    "date": "2026-12-02",
@@ -2801,7 +2945,7 @@
     "buffer_sd": 0.62,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -42.41
+    "pnl": -25.02
    },
    "sessions": 2,
    "last_close": 73.2,
@@ -2810,7 +2954,7 @@
    "move": -0.0276,
    "worst_move": -0.0276,
    "status": "otm",
-   "pnl_est": -50.79
+   "pnl_est": -32.31
   },
   {
    "date": "2026-12-02",
@@ -2849,7 +2993,7 @@
     "buffer_sd": 0.81,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 63.63
+    "pnl": 79.1
    },
    "sessions": 2,
    "last_close": 119.63,
@@ -2858,7 +3002,7 @@
    "move": 0.0292,
    "worst_move": -0.0044,
    "status": "otm",
-   "pnl_est": 104.99
+   "pnl_est": 127.67
   },
   {
    "date": "2026-12-02",
@@ -2892,7 +3036,7 @@
    "move": 0.0192,
    "worst_move": 0.0053,
    "status": "otm",
-   "pnl_est": 34.18
+   "pnl_est": 45.33
   },
   {
    "date": "2026-12-02",
@@ -2931,7 +3075,7 @@
     "buffer_sd": 0.72,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 372.55
+    "pnl": 411.84
    },
    "sessions": 2,
    "last_close": 376.18,
@@ -2940,7 +3084,7 @@
    "move": 0.0687,
    "worst_move": 0.0147,
    "status": "otm",
-   "pnl_est": 518.04
+   "pnl_est": 571.44
   },
   {
    "date": "2026-12-02",
@@ -2974,7 +3118,7 @@
    "move": 0.0409,
    "worst_move": 0.027,
    "status": "otm",
-   "pnl_est": 142.42
+   "pnl_est": 166.98
   },
   {
    "date": "2026-12-02",
@@ -3013,7 +3157,7 @@
     "buffer_sd": 0.83,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 235.99
+    "pnl": 237.66
    },
    "sessions": 2,
    "last_close": 271.62,
@@ -3022,7 +3166,7 @@
    "move": 0.1816,
    "worst_move": 0.0408,
    "status": "otm",
-   "pnl_est": 339.68
+   "pnl_est": 342.52
   },
   {
    "date": "2026-12-02",
@@ -3061,7 +3205,7 @@
     "buffer_sd": 0.6,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 80.16
+    "pnl": 99.59
    },
    "sessions": 2,
    "last_close": 113.55,
@@ -3070,7 +3214,7 @@
    "move": 0.0357,
    "worst_move": 0.0308,
    "status": "otm",
-   "pnl_est": 106.79
+   "pnl_est": 129.25
   },
   {
    "date": "2026-12-02",
@@ -3109,7 +3253,7 @@
     "buffer_sd": 0.74,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 206.6
+    "pnl": 240.67
    },
    "sessions": 2,
    "last_close": 270.04,
@@ -3118,7 +3262,7 @@
    "move": 0.0453,
    "worst_move": 0.0089,
    "status": "otm",
-   "pnl_est": 271.58
+   "pnl_est": 312.86
   },
   {
    "date": "2026-12-02",
@@ -3157,7 +3301,7 @@
     "buffer_sd": 0.68,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 106.59
+    "pnl": 161.94
    },
    "sessions": 2,
    "last_close": 227.18,
@@ -3166,7 +3310,7 @@
    "move": 0.012,
    "worst_move": 0.0058,
    "status": "otm",
-   "pnl_est": 125.83
+   "pnl_est": 189.49
   },
   {
    "date": "2026-12-02",
@@ -3200,7 +3344,7 @@
    "move": 0.049,
    "worst_move": 0.0327,
    "status": "otm",
-   "pnl_est": 283.18
+   "pnl_est": 315.16
   },
   {
    "date": "2026-12-02",
@@ -3239,7 +3383,7 @@
     "buffer_sd": 0.67,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 112.19
+    "pnl": 135.57
    },
    "sessions": 2,
    "last_close": 179.63,
@@ -3248,7 +3392,7 @@
    "move": 0.0267,
    "worst_move": -0.0065,
    "status": "otm",
-   "pnl_est": 155.37
+   "pnl_est": 184.99
   },
   {
    "date": "2026-12-02",
@@ -3287,7 +3431,7 @@
     "buffer_sd": 0.58,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -666.6
+    "pnl": -599.06
    },
    "sessions": 2,
    "last_close": 400.83,
@@ -3296,7 +3440,7 @@
    "move": -0.0543,
    "worst_move": -0.0543,
    "status": "otm",
-   "pnl_est": -739.9
+   "pnl_est": -671.81
   },
   {
    "date": "2026-12-02",
@@ -3335,7 +3479,7 @@
     "buffer_sd": 0.63,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 111.79
+    "pnl": 133.04
    },
    "sessions": 2,
    "last_close": 201.15,
@@ -3344,7 +3488,7 @@
    "move": 0.0251,
    "worst_move": 0.0135,
    "status": "otm",
-   "pnl_est": 149.26
+   "pnl_est": 174.68
   },
   {
    "date": "2026-12-02",
@@ -3383,7 +3527,7 @@
     "buffer_sd": 0.66,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 222.26
+    "pnl": 260.46
    },
    "sessions": 2,
    "last_close": 344.08,
@@ -3392,7 +3536,7 @@
    "move": 0.0322,
    "worst_move": -0.0064,
    "status": "otm",
-   "pnl_est": 301.1
+   "pnl_est": 346.98
   },
   {
    "date": "2026-12-02",
@@ -3426,7 +3570,7 @@
    "move": 0.1051,
    "worst_move": 0.0545,
    "status": "otm",
-   "pnl_est": 396.03
+   "pnl_est": 433.27
   },
   {
    "date": "2026-12-01",
@@ -3465,7 +3609,7 @@
     "buffer_sd": 0.6,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -43.82
+    "pnl": 13.83
    },
    "sessions": 3,
    "last_close": 329.78,
@@ -3474,7 +3618,7 @@
    "move": -0.017,
    "worst_move": -0.0366,
    "status": "otm",
-   "pnl_est": -80.4
+   "pnl_est": -16.21
   },
   {
    "date": "2026-12-01",
@@ -3513,7 +3657,7 @@
     "buffer_sd": 0.88,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 95.65
+    "pnl": 121.06
    },
    "sessions": 3,
    "last_close": 205.54,
@@ -3522,7 +3666,7 @@
    "move": 0.0172,
    "worst_move": 0.0029,
    "status": "otm",
-   "pnl_est": 125.96
+   "pnl_est": 158.78
   },
   {
    "date": "2026-12-01",
@@ -3556,7 +3700,7 @@
    "move": 0.0045,
    "worst_move": 0.0021,
    "status": "otm",
-   "pnl_est": 46.93
+   "pnl_est": 69.06
   },
   {
    "date": "2026-12-01",
@@ -3595,7 +3739,7 @@
     "buffer_sd": 0.61,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 26.79
+    "pnl": 35.31
    },
    "sessions": 3,
    "last_close": 53.67,
@@ -3604,7 +3748,55 @@
    "move": 0.0121,
    "worst_move": -0.0143,
    "status": "otm",
-   "pnl_est": 31.75
+   "pnl_est": 41.52
+  },
+  {
+   "date": "2026-12-01",
+   "ticker": "SNDK",
+   "industry": "Computer Hardware",
+   "not_equity": false,
+   "contract": "SNDK261211P00085000",
+   "expiry": "2026-12-11",
+   "dte": 10,
+   "strike": 85.0,
+   "premium": 3.417,
+   "breakeven": 81.58,
+   "collateral": 8500,
+   "iv": 1.1477,
+   "delta": -0.2847,
+   "annualized": 1.4673,
+   "crosses_earnings": false,
+   "price_at_rec": 92.9011,
+   "gap": -0.010321750487189751,
+   "source": "Reddit",
+   "ai_risk": "高",
+   "ai_grade": "C",
+   "ai_deep": true,
+   "buffer_sd": 0.45,
+   "thin": true,
+   "alt": {
+    "contract": "SNDK261211P00083000",
+    "expiry": "2026-12-11",
+    "strike": 83.0,
+    "premium": 2.779,
+    "breakeven": 80.22,
+    "collateral": 8300,
+    "iv": 1.1519,
+    "delta": -0.2443,
+    "annualized": 1.2219,
+    "buffer_sd": 0.56,
+    "status": "otm",
+    "touched_strike": false,
+    "pnl": 203.03
+   },
+   "sessions": 3,
+   "last_close": 101.12,
+   "min_close": 90.07,
+   "touched_strike": false,
+   "move": 0.0885,
+   "worst_move": -0.0305,
+   "status": "otm",
+   "pnl_est": 240.32
   },
   {
    "date": "2026-12-01",
@@ -3643,7 +3835,7 @@
     "buffer_sd": 0.62,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 12.3
+    "pnl": 16.49
    },
    "sessions": 3,
    "last_close": 25.93,
@@ -3652,7 +3844,7 @@
    "move": 0.0138,
    "worst_move": 0.0001,
    "status": "otm",
-   "pnl_est": 14.75
+   "pnl_est": 19.68
   },
   {
    "date": "2026-12-01",
@@ -3686,7 +3878,7 @@
    "move": 0.0159,
    "worst_move": -0.022,
    "status": "otm",
-   "pnl_est": 57.8
+   "pnl_est": 70.95
   },
   {
    "date": "2026-12-01",
@@ -3725,7 +3917,7 @@
     "buffer_sd": 0.63,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 4.54
+    "pnl": 27.0
    },
    "sessions": 3,
    "last_close": 107.69,
@@ -3734,7 +3926,7 @@
    "move": -0.0128,
    "worst_move": -0.0173,
    "status": "otm",
-   "pnl_est": 0.14
+   "pnl_est": 25.04
   },
   {
    "date": "2026-12-01",
@@ -3773,7 +3965,7 @@
     "buffer_sd": 0.61,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -124.6
+    "pnl": -89.34
    },
    "sessions": 3,
    "last_close": 150.57,
@@ -3782,7 +3974,7 @@
    "move": -0.0387,
    "worst_move": -0.0387,
    "status": "otm",
-   "pnl_est": -150.06
+   "pnl_est": -113.45
   },
   {
    "date": "2026-12-01",
@@ -3816,7 +4008,7 @@
    "move": -0.0182,
    "worst_move": -0.061,
    "status": "otm",
-   "pnl_est": -52.92
+   "pnl_est": -21.03
   },
   {
    "date": "2026-12-01",
@@ -3855,7 +4047,7 @@
     "buffer_sd": 0.6,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -52.72
+    "pnl": -34.24
    },
    "sessions": 3,
    "last_close": 87.75,
@@ -3864,7 +4056,7 @@
    "move": -0.0309,
    "worst_move": -0.0309,
    "status": "otm",
-   "pnl_est": -62.91
+   "pnl_est": -43.78
   },
   {
    "date": "2026-12-01",
@@ -3903,7 +4095,7 @@
     "buffer_sd": 0.6,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 217.41
+    "pnl": 235.52
    },
    "sessions": 3,
    "last_close": 114.85,
@@ -3912,7 +4104,7 @@
    "move": 0.1127,
    "worst_move": -0.0087,
    "status": "otm",
-   "pnl_est": 291.45
+   "pnl_est": 315.94
   },
   {
    "date": "2026-12-01",
@@ -3951,7 +4143,7 @@
     "buffer_sd": 0.84,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 160.36
+    "pnl": 175.02
    },
    "sessions": 3,
    "last_close": 161.45,
@@ -3960,7 +4152,7 @@
    "move": 0.0779,
    "worst_move": 0.026,
    "status": "otm",
-   "pnl_est": 231.45
+   "pnl_est": 253.15
   },
   {
    "date": "2026-12-01",
@@ -3994,7 +4186,7 @@
    "move": 0.0291,
    "worst_move": -0.002,
    "status": "otm",
-   "pnl_est": 244.28
+   "pnl_est": 297.48
   },
   {
    "date": "2026-12-01",
@@ -4033,7 +4225,7 @@
     "buffer_sd": 0.63,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 149.45
+    "pnl": 187.68
    },
    "sessions": 3,
    "last_close": 210.94,
@@ -4042,7 +4234,7 @@
    "move": 0.02,
    "worst_move": -0.0372,
    "status": "otm",
-   "pnl_est": 186.2
+   "pnl_est": 231.96
   },
   {
    "date": "2026-12-01",
@@ -4076,7 +4268,7 @@
    "move": -0.003,
    "worst_move": -0.0503,
    "status": "otm",
-   "pnl_est": 14.69
+   "pnl_est": 38.49
   },
   {
    "date": "2026-12-01",
@@ -4115,7 +4307,7 @@
     "buffer_sd": 0.65,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 40.41
+    "pnl": 51.45
    },
    "sessions": 3,
    "last_close": 63.06,
@@ -4124,7 +4316,7 @@
    "move": 0.0159,
    "worst_move": -0.0253,
    "status": "otm",
-   "pnl_est": 47.28
+   "pnl_est": 59.92
   },
   {
    "date": "2026-12-01",
@@ -4163,7 +4355,7 @@
     "buffer_sd": 0.78,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 30.98
+    "pnl": 35.23
    },
    "sessions": 3,
    "last_close": 48.01,
@@ -4172,7 +4364,7 @@
    "move": 0.0353,
    "worst_move": -0.0052,
    "status": "otm",
-   "pnl_est": 43.27
+   "pnl_est": 48.84
   },
   {
    "date": "2026-12-01",
@@ -4211,7 +4403,7 @@
     "buffer_sd": 0.66,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 7.56
+    "pnl": 23.12
    },
    "sessions": 3,
    "last_close": 73.2,
@@ -4220,7 +4412,7 @@
    "move": -0.0108,
    "worst_move": -0.0108,
    "status": "otm",
-   "pnl_est": 5.09
+   "pnl_est": 23.01
   },
   {
    "date": "2026-12-01",
@@ -4259,7 +4451,7 @@
     "buffer_sd": 0.69,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 54.79
+    "pnl": 69.46
    },
    "sessions": 3,
    "last_close": 119.63,
@@ -4268,7 +4460,7 @@
    "move": 0.0155,
    "worst_move": -0.0176,
    "status": "otm",
-   "pnl_est": 70.68
+   "pnl_est": 89.65
   },
   {
    "date": "2026-12-01",
@@ -4307,7 +4499,7 @@
     "buffer_sd": 0.61,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 501.09
+    "pnl": 537.6
    },
    "sessions": 3,
    "last_close": 376.18,
@@ -4316,7 +4508,7 @@
    "move": 0.0717,
    "worst_move": 0.0057,
    "status": "otm",
-   "pnl_est": 639.34
+   "pnl_est": 684.05
   },
   {
    "date": "2026-12-01",
@@ -4350,7 +4542,7 @@
    "move": 0.0644,
    "worst_move": 0.0328,
    "status": "otm",
-   "pnl_est": 257.61
+   "pnl_est": 276.83
   },
   {
    "date": "2026-12-01",
@@ -4389,7 +4581,7 @@
     "buffer_sd": 0.65,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -28.75
+    "pnl": -14.29
    },
    "sessions": 3,
    "last_close": 71.04,
@@ -4398,7 +4590,7 @@
    "move": -0.026,
    "worst_move": -0.026,
    "status": "otm",
-   "pnl_est": -37.59
+   "pnl_est": -22.46
   },
   {
    "date": "2026-12-01",
@@ -4437,7 +4629,7 @@
     "buffer_sd": 0.63,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 426.19
+    "pnl": 431.87
    },
    "sessions": 3,
    "last_close": 271.62,
@@ -4446,7 +4638,7 @@
    "move": 0.1797,
    "worst_move": 0.0118,
    "status": "otm",
-   "pnl_est": 542.92
+   "pnl_est": 550.4
   },
   {
    "date": "2026-12-01",
@@ -4480,7 +4672,7 @@
    "move": 0.0363,
    "worst_move": 0.0314,
    "status": "otm",
-   "pnl_est": 131.76
+   "pnl_est": 158.82
   },
   {
    "date": "2026-12-01",
@@ -4514,7 +4706,7 @@
    "move": -0.1113,
    "worst_move": -0.1113,
    "status": "below_breakeven",
-   "pnl_est": -410.22
+   "pnl_est": -381.45
   },
   {
    "date": "2026-12-01",
@@ -4553,7 +4745,7 @@
     "buffer_sd": 0.64,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 176.6
+    "pnl": 219.97
    },
    "sessions": 3,
    "last_close": 270.04,
@@ -4562,7 +4754,7 @@
    "move": 0.0228,
    "worst_move": -0.0128,
    "status": "otm",
-   "pnl_est": 213.75
+   "pnl_est": 266.32
   },
   {
    "date": "2026-12-01",
@@ -4601,7 +4793,7 @@
     "buffer_sd": 0.63,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 63.03
+    "pnl": 126.78
    },
    "sessions": 3,
    "last_close": 227.18,
@@ -4610,7 +4802,7 @@
    "move": -0.0092,
    "worst_move": -0.0153,
    "status": "otm",
-   "pnl_est": 63.76
+   "pnl_est": 134.79
   },
   {
    "date": "2026-12-01",
@@ -4649,7 +4841,7 @@
     "buffer_sd": 0.6,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 53.25
+    "pnl": 81.71
    },
    "sessions": 3,
    "last_close": 179.63,
@@ -4658,7 +4850,7 @@
    "move": 0.0042,
    "worst_move": -0.0283,
    "status": "otm",
-   "pnl_est": 55.71
+   "pnl_est": 86.4
   },
   {
    "date": "2026-12-01",
@@ -4692,7 +4884,7 @@
    "move": 0.0395,
    "worst_move": 0.0114,
    "status": "otm",
-   "pnl_est": 172.74
+   "pnl_est": 195.24
   },
   {
    "date": "2026-12-01",
@@ -4731,7 +4923,7 @@
     "buffer_sd": 0.77,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 404.86
+    "pnl": 434.71
    },
    "sessions": 3,
    "last_close": 490.43,
@@ -4740,7 +4932,7 @@
    "move": 0.0599,
    "worst_move": -0.0107,
    "status": "otm",
-   "pnl_est": 491.45
+   "pnl_est": 525.49
   },
   {
    "date": "2026-12-01",
@@ -4779,7 +4971,7 @@
     "buffer_sd": 0.61,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 73.47
+    "pnl": 122.28
    },
    "sessions": 3,
    "last_close": 344.08,
@@ -4788,7 +4980,7 @@
    "move": -0.0018,
    "worst_move": -0.039,
    "status": "otm",
-   "pnl_est": 80.99
+   "pnl_est": 135.06
   },
   {
    "date": "2026-11-20",
@@ -5379,7 +5571,7 @@
    "move": 0.1627,
    "worst_move": -0.0467,
    "status": "otm",
-   "pnl_est": 570.2
+   "pnl_est": 574.85
   },
   {
    "date": "2026-11-20",
@@ -5762,7 +5954,7 @@
    "move": 0.1574,
    "worst_move": -0.0433,
    "status": "otm",
-   "pnl_est": 218.89
+   "pnl_est": 222.86
   },
   {
    "date": "2026-11-20",
@@ -5796,7 +5988,7 @@
    "move": 0.164,
    "worst_move": -0.0386,
    "status": "otm",
-   "pnl_est": 567.28
+   "pnl_est": 572.43
   },
   {
    "date": "2026-11-20",
@@ -6047,7 +6239,7 @@
    "move": 0.2896,
    "worst_move": -0.0508,
    "status": "otm",
-   "pnl_est": 123.05
+   "pnl_est": 123.72
   },
   {
    "date": "2026-11-20",
@@ -7092,7 +7284,7 @@
     "buffer_sd": 0.54,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 762.74
+    "pnl": 772.1
    },
    "sessions": 12,
    "last_close": 245.96,
@@ -7101,7 +7293,7 @@
    "move": 0.1763,
    "worst_move": -0.0674,
    "status": "otm",
-   "pnl_est": 880.7
+   "pnl_est": 892.41
   },
   {
    "date": "2026-11-17",
@@ -7170,7 +7362,7 @@
    "move": 0.3681,
    "worst_move": -0.1817,
    "status": "otm",
-   "pnl_est": 112.69
+   "pnl_est": 112.91
   },
   {
    "date": "2026-11-17",
@@ -7342,7 +7534,7 @@
     "buffer_sd": 0.5,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 905.39
+    "pnl": 910.27
    },
    "sessions": 12,
    "last_close": 270.04,
@@ -7351,7 +7543,7 @@
    "move": 0.2949,
    "worst_move": -0.1023,
    "status": "otm",
-   "pnl_est": 1068.88
+   "pnl_est": 1075.67
   },
   {
    "date": "2026-11-17",
@@ -7523,7 +7715,7 @@
     "buffer_sd": 0.67,
     "status": "otm",
     "touched_strike": true,
-    "pnl": 358.51
+    "pnl": 367.71
    },
    "sessions": 12,
    "last_close": 201.15,
@@ -7532,7 +7724,7 @@
    "move": 0.0674,
    "worst_move": -0.1298,
    "status": "otm",
-   "pnl_est": 517.93
+   "pnl_est": 533.3
   },
   {
    "date": "2026-11-17",
@@ -7606,7 +7798,7 @@
     "buffer_sd": 0.58,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 945.07
+    "pnl": 957.05
    },
    "sessions": 13,
    "last_close": 329.78,
@@ -7615,7 +7807,7 @@
    "move": 0.1732,
    "worst_move": -0.0711,
    "status": "otm",
-   "pnl_est": 1217.8
+   "pnl_est": 1236.0
   },
   {
    "date": "2026-11-16",
@@ -7738,7 +7930,7 @@
     "buffer_sd": 0.8,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 240.15
+    "pnl": 243.08
    },
    "sessions": 13,
    "last_close": 140.42,
@@ -7747,7 +7939,7 @@
    "move": 0.1347,
    "worst_move": -0.1631,
    "status": "otm",
-   "pnl_est": 451.13
+   "pnl_est": 459.41
   },
   {
    "date": "2026-11-16",
@@ -7865,7 +8057,7 @@
    "move": 0.0698,
    "worst_move": -0.0903,
    "status": "otm",
-   "pnl_est": 242.82
+   "pnl_est": 248.69
   },
   {
    "date": "2026-11-16",
@@ -7948,7 +8140,7 @@
    "move": 0.0444,
    "worst_move": -0.112,
    "status": "otm",
-   "pnl_est": 139.2
+   "pnl_est": 144.23
   },
   {
    "date": "2026-11-16",
@@ -8302,7 +8494,7 @@
     "buffer_sd": 0.5,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 962.81
+    "pnl": 968.21
    },
    "sessions": 13,
    "last_close": 270.04,
@@ -8311,7 +8503,7 @@
    "move": 0.3175,
    "worst_move": -0.0866,
    "status": "otm",
-   "pnl_est": 1120.8
+   "pnl_est": 1128.17
   },
   {
    "date": "2026-11-16",
@@ -8531,7 +8723,7 @@
     "buffer_sd": 0.52,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 1051.05
+    "pnl": 1069.28
    },
    "sessions": 13,
    "last_close": 329.78,
@@ -8540,7 +8732,7 @@
    "move": 0.1154,
    "worst_move": -0.1168,
    "status": "otm",
-   "pnl_est": 1271.65
+   "pnl_est": 1296.43
   },
   {
    "date": "2026-11-15",
@@ -8579,7 +8771,7 @@
     "buffer_sd": 0.53,
     "status": "otm",
     "touched_strike": true,
-    "pnl": 461.07
+    "pnl": 482.61
    },
    "sessions": 13,
    "last_close": 205.54,
@@ -8588,7 +8780,7 @@
    "move": 0.0172,
    "worst_move": -0.1773,
    "status": "otm",
-   "pnl_est": 517.7
+   "pnl_est": 543.29
   },
   {
    "date": "2026-11-15",
@@ -8662,7 +8854,7 @@
     "buffer_sd": 0.71,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 139.66
+    "pnl": 148.17
    },
    "sessions": 13,
    "last_close": 97.57,
@@ -8671,7 +8863,7 @@
    "move": -0.0089,
    "worst_move": -0.1333,
    "status": "otm",
-   "pnl_est": 172.91
+   "pnl_est": 185.37
   },
   {
    "date": "2026-11-15",
@@ -8836,7 +9028,7 @@
    "move": 0.1011,
    "worst_move": -0.127,
    "status": "otm",
-   "pnl_est": 897.61
+   "pnl_est": 918.45
   },
   {
    "date": "2026-11-15",
@@ -8920,187 +9112,6 @@
    "worst_move": -0.2825,
    "status": "otm",
    "pnl_est": 85.3
-  },
-  {
-   "date": "2026-11-15",
-   "ticker": "INTC",
-   "industry": "Semiconductors",
-   "not_equity": false,
-   "contract": "INTC261127P00056000",
-   "expiry": "2026-11-27",
-   "dte": 12,
-   "strike": 56.0,
-   "premium": 1.555,
-   "breakeven": 54.45,
-   "collateral": 5600,
-   "iv": 0.6875,
-   "delta": -0.2806,
-   "annualized": 0.8446,
-   "crosses_earnings": false,
-   "price_at_rec": 59.65999984741211,
-   "gap": 0.0,
-   "source": "Reddit",
-   "ai_risk": "高",
-   "ai_grade": "C",
-   "ai_deep": true,
-   "buffer_sd": 0.49,
-   "thin": true,
-   "alt": {
-    "contract": "INTC261127P00055000",
-    "expiry": "2026-11-27",
-    "strike": 55.0,
-    "premium": 1.263,
-    "breakeven": 53.74,
-    "collateral": 5500,
-    "iv": 0.6928,
-    "delta": -0.2355,
-    "annualized": 0.6982,
-    "buffer_sd": 0.62,
-    "status": "expired_worthless",
-    "touched_strike": true,
-    "pnl": 126.3
-   },
-   "sessions": 9,
-   "last_close": 57.4,
-   "min_close": 51.28,
-   "touched_strike": true,
-   "move": -0.0379,
-   "worst_move": -0.1405,
-   "status": "expired_worthless",
-   "pnl": 155.5,
-   "return": 0.0278
-  },
-  {
-   "date": "2026-11-15",
-   "ticker": "HOOD",
-   "industry": "Capital Markets",
-   "not_equity": false,
-   "contract": "HOOD261204P00072000",
-   "expiry": "2026-12-04",
-   "dte": 19,
-   "strike": 72.0,
-   "premium": 2.242,
-   "breakeven": 69.76,
-   "collateral": 7200,
-   "iv": 0.6649,
-   "delta": -0.2723,
-   "annualized": 0.5983,
-   "crosses_earnings": false,
-   "price_at_rec": 77.86000061035156,
-   "gap": 0.0,
-   "source": "Reddit",
-   "ai_risk": "高",
-   "ai_grade": "B",
-   "ai_deep": true,
-   "buffer_sd": 0.5,
-   "thin": true,
-   "alt": {
-    "contract": "HOOD261204P00070000",
-    "expiry": "2026-12-04",
-    "strike": 70.0,
-    "premium": 1.65,
-    "breakeven": 68.35,
-    "collateral": 7000,
-    "iv": 0.6598,
-    "delta": -0.2129,
-    "annualized": 0.4528,
-    "buffer_sd": 0.67,
-    "status": "otm",
-    "touched_strike": true,
-    "pnl": 153.69
-   },
-   "sessions": 13,
-   "last_close": 73.2,
-   "min_close": 62.17,
-   "touched_strike": true,
-   "move": -0.0599,
-   "worst_move": -0.2015,
-   "status": "otm",
-   "pnl_est": 172.5
-  },
-  {
-   "date": "2026-11-15",
-   "ticker": "GLW",
-   "industry": "Electronic Components",
-   "not_equity": false,
-   "contract": "GLW261127P00105000",
-   "expiry": "2026-11-27",
-   "dte": 12,
-   "strike": 105.0,
-   "premium": 2.252,
-   "breakeven": 102.75,
-   "collateral": 10500,
-   "iv": 0.6853,
-   "delta": -0.2295,
-   "annualized": 0.6525,
-   "crosses_earnings": false,
-   "price_at_rec": 114.08000183105469,
-   "gap": 0.0,
-   "source": "S&P 500 / 额外名单",
-   "ai_risk": "中",
-   "ai_grade": "B",
-   "ai_deep": false,
-   "buffer_sd": 0.64,
-   "thin": false,
-   "alt": null,
-   "sessions": 9,
-   "last_close": 105.08,
-   "min_close": 94.38,
-   "touched_strike": true,
-   "move": -0.0789,
-   "worst_move": -0.1727,
-   "status": "expired_worthless",
-   "pnl": 225.2,
-   "return": 0.0214
-  },
-  {
-   "date": "2026-11-15",
-   "ticker": "CRWD",
-   "industry": "Software - Infrastructure",
-   "not_equity": false,
-   "contract": "CRWD261127P00210000",
-   "expiry": "2026-11-27",
-   "dte": 12,
-   "strike": 210.0,
-   "premium": 4.412,
-   "breakeven": 205.59,
-   "collateral": 21000,
-   "iv": 0.652,
-   "delta": -0.2375,
-   "annualized": 0.6391,
-   "crosses_earnings": false,
-   "price_at_rec": 226.61000061035156,
-   "gap": 0.0,
-   "source": "S&P 500 / 额外名单",
-   "ai_risk": "中",
-   "ai_grade": "A",
-   "ai_deep": true,
-   "buffer_sd": 0.62,
-   "thin": false,
-   "alt": {
-    "contract": "CRWD261127P00205000",
-    "expiry": "2026-11-27",
-    "strike": 205.0,
-    "premium": 3.375,
-    "breakeven": 201.62,
-    "collateral": 20500,
-    "iv": 0.6668,
-    "delta": -0.1839,
-    "annualized": 0.5008,
-    "buffer_sd": 0.79,
-    "status": "expired_worthless",
-    "touched_strike": false,
-    "pnl": 337.5
-   },
-   "sessions": 9,
-   "last_close": 217.2,
-   "min_close": 208.97,
-   "touched_strike": true,
-   "move": -0.0415,
-   "worst_move": -0.0778,
-   "status": "expired_worthless",
-   "pnl": 441.2,
-   "return": 0.021
   }
  ]
 }
