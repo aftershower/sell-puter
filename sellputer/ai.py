@@ -39,7 +39,7 @@ BASE = """你是一个期权卖方的研究助手。用户用规则筛出了准�
 - 如果盘前/盘后价格相对昨收有明显涨跌（premarket_change），先解释原因；查不到时要明确说明。
 - 到期前可能让股价跌破盈亏平衡点的具体风险：财报、监管/诉讼、产品或客户事件、宏观敏感度、行业逆风等。没有证据的不要编造。
 - 风险等级（低/中/高）只衡量"到期前大幅下跌、被行权后继续亏损"的可能性。
-- best_contract 是页面默认显示的合约，lower_strike_alternative 是同一到期日低一档的行权价（没有就是 null）。best_contract 的缓冲不足 0.6 个标准差时，在期权视角或小结里用一句话对比两者的缓冲和年化，说清取舍。
+- best_contract 是页面默认显示的合约，lower_strike_alternative 是同一到期日低一档的行权价（没有就是 null）。best_contract 已由系统算好 strike_buffer_sd（IV 口径）、buffer_hv_sd（HV 口径）、tail_loss_ratio（到期跌 1σ HV 时亏损是权利金的几倍）和 safety_flags，请直接引用这些系统数字，不要自行重算。缓冲不足 0.6σ（或 HV 口径不足 0.5σ）时，在期权视角或小结里用一句话对比低一档的缓冲和年化，说清取舍。
 - user_watchlist 为真表示这是用户自己常做的标的，不论 IV 高低都会显示，笔记要写得更细。
 - is_etf 为真时（例如 TQQQ 这类杠杆 ETF）：没有财报和公司基本面，不要编造。质地评级改看跟踪的指数和产品结构：标的指数的质量、杠杆倍数、每日再平衡带来的波动损耗、被行权后长期持有的风险。到期前的风险看标的指数的宏观事件（FOMC、CPI、非农、权重股财报）和大盘趋势；3 倍杠杆 ETF 在指数单日大跌时会跌约 3 倍，缓冲要按这个看。
 - previous_calls 是之前给这只股票写的笔记事后的判卷结果（分析对不对、建议好不好、错在哪）。如果有，上次判断错或漏掉的地方这次要专门检查，并在相应字段里简单提一句。
@@ -209,20 +209,29 @@ def _brief(cand: dict, news_n: int, pg: dict) -> dict:
         "last_close": round(cand["price"], 2),
         "price_now": round(S, 2),
         "premarket_change": round(cand["gap"], 4),
-        "technicals": {k: round(cand[k], 2) for k in ("sma50", "sma200", "low_52w", "high_52w") if cand.get(k) is not None},
+        "technicals": {
+            **{k: round(cand[k], 2) for k in ("sma50", "sma200", "low_52w", "high_52w") if cand.get(k) is not None},
+            **{k: round(cand[k], 4) for k in ("ret_3d", "vs_sma50") if cand.get(k) is not None},
+        },
         "drawdown_from_52w_high": round(cand["drawdown_52w"], 3),
         "hv20": round(cand["hv20"], 3),
         "next_earnings": cand.get("next_earnings"),
         "next_earnings_is_estimate": cand.get("earnings_estimated", False),
+        "earnings_conflict": bool(cand.get("earnings_conflict", False)),
         "fundamentals": {k: cand.get(k) for k in ("market_cap", "roe", "profit_margin", "fcf", "debt_to_equity", "forward_pe")},
         "best_contract": {
             **{k: best[k] for k in ("expiry", "dte", "strike", "collateral", "premium", "iv", "delta", "breakeven", "annualized", "crosses_earnings")},
             "expected_move_1sd": round(move, 2),
-            "strike_buffer_sd": round((S - best["strike"]) / move, 2) if move else None,
+            "strike_buffer_sd": best.get("buffer_sd", round((S - best["strike"]) / move, 2) if move else None),
+            "buffer_hv_sd": best.get("buffer_hv_sd"),
+            "tail_loss_ratio": best.get("tail_loss_ratio"),
+            "safety_flags": best.get("safety_flags", []),
+            "safety_score": best.get("safety_score"),
         },
         "lower_strike_alternative": {
             **{k: alt[k] for k in ("strike", "premium", "delta", "breakeven", "annualized")},
             "strike_buffer_sd": alt.get("buffer_sd"),
+            "buffer_hv_sd": alt.get("buffer_hv_sd"),
         } if alt else None,
         "yahoo_news": _yahoo_news(cand["ticker"], news_n),
         "google_news": _google_news(cand["ticker"], news_n),

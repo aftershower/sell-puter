@@ -54,6 +54,13 @@ def main() -> None:
     fundamentals = quality.fetch_fundamentals(list(prices), q["fundamentals_cache_days"], workers)
     if len(fundamentals) < 0.7 * len(prices):
         raise SystemExit(f"only {len(fundamentals)}/{len(prices)} fundamentals came back; not writing a report")
+    # Reuse fresh forward_pe / market_cap from the whole-market screener when cached fundamentals lack it
+    for t, lp_row in low_pe.items():
+        if t in fundamentals:
+            if fundamentals[t].get("forward_pe") is None and lp_row.get("forward_pe") is not None:
+                fundamentals[t]["forward_pe"] = lp_row["forward_pe"]
+            if fundamentals[t].get("market_cap") is None and lp_row.get("market_cap") is not None:
+                fundamentals[t]["market_cap"] = lp_row["market_cap"]
     rejected = Counter()
     passed = []
     status = {}  # per-ticker outcome, reported for the Reddit list
@@ -75,7 +82,12 @@ def main() -> None:
         log.info("option quotes not usable yet; waiting a minute")
         time.sleep(60)
     else:
-        raise SystemExit("option quotes never became usable; keeping the previous page")
+        msg = "option quotes never became usable; keeping the previous page"
+        if os.environ.get("SELLPUTER_AUTO") == "true":
+            print(f"::warning::{msg}")
+            log.warning("%s (scheduled run; will retry on next trigger)", msg)
+            return
+        raise SystemExit(msg)
 
     # Options only trade 9:30-16:00 ET. Outside that, chain quotes are from the last close while
     # the stock may already be moving pre-market, so reprice off the latest pre/post-market trade.
@@ -130,6 +142,8 @@ def main() -> None:
         if c.get("not_equity"):  # funds have no earnings, so "unknown" would be misleading
             for k in c["contracts"]:
                 k["earnings_unknown"] = False
+        for k in c["contracts"]:
+            options.enrich_contract_safety(c, k)
     for t, c in chains.items():
         status[t] = "candidate" if c else "no_contract" if c is not None else "chain_failed"
     candidates.sort(key=lambda c: c["contracts"][0]["annualized"], reverse=True)
@@ -144,6 +158,9 @@ def main() -> None:
             notes, ai_status["spend"] = ai.notes(ranked[: a["top_n"]], a, pg)
             for c in candidates:
                 c["ai"] = notes.get(c["ticker"])
+                ai_risk = c["ai"].get("risk_level") if c.get("ai") else None
+                for k in c["contracts"]:
+                    options.enrich_contract_safety(c, k, ai_risk=ai_risk)
         except Exception as e:
             log.exception("AI step failed")
             ai_status["error"] = str(e)

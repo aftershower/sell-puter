@@ -273,6 +273,20 @@ def _bad_reflection(result: dict, lessons: list[dict]) -> str | None:
     return None
 
 
+def _reflect_with_retry(
+    client, model: str, budget: ai.Budget, payload: dict, effort: str, lessons: list[dict]
+) -> tuple[dict, str | None]:
+    """Run reflection, retrying once at medium effort if the first response is truncated/invalid."""
+    prompt = "今晚的判卷和复盘材料（JSON）：\n\n" + json.dumps(payload, ensure_ascii=False, default=str)
+    answer, _ = ai.ask(client, model, budget, SYSTEM, SCHEMA, prompt, effort, [])
+    bad = _bad_reflection(answer, lessons)
+    if bad and effort == "high" and budget.left() >= 0.08:
+        log.warning("reflection rejected (%s); retrying once at medium effort", bad)
+        answer, _ = ai.ask(client, model, budget, SYSTEM, SCHEMA, prompt, "medium", [])
+        bad = _bad_reflection(answer, lessons)
+    return answer, bad
+
+
 def render_memory(lessons: list[dict]) -> str:
     live = [l for l in lessons if l["status"] != "已推翻"]
     if not live:
@@ -341,10 +355,9 @@ def main() -> None:
                 "lessons": lessons,
             }
             try:
-                answer, _ = ai.ask(client, cfg["ai"]["model"], budget, SYSTEM, SCHEMA,
-                                   "今晚的判卷和复盘材料（JSON）：\n\n" + json.dumps(payload, ensure_ascii=False, default=str),
-                                   d["effort"] if budget.left() >= REFLECT_RESERVE else "low", [])
-                if bad := _bad_reflection(answer, lessons):
+                eff = d["effort"] if budget.left() >= REFLECT_RESERVE else "low"
+                answer, bad = _reflect_with_retry(client, cfg["ai"]["model"], budget, payload, eff, lessons)
+                if bad:
                     log.warning("reflection rejected: %s", bad)
                     errors.append(f"今晚的反思不可用（{bad}），经验库和建议保持不变")
                 else:

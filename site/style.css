@@ -19,7 +19,11 @@ h1 { font-size: 22px; margin: 0 0 4px; }
 .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; }
 .stat b { display: block; font-size: 18px; font-variant-numeric: tabular-nums; }
 .stat span { color: var(--muted); font-size: 12px; }
-.controls { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; }
+.controls { display: flex; flex-direction: column; gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; }
+.ctrl-row { display: flex; gap: 10px 12px; flex-wrap: wrap; align-items: center; }
+.ctrl-secondary { padding-top: 8px; border-top: 1px solid var(--border); }
+.ctrl-presets { display: inline-flex; gap: 6px; margin-left: auto; flex-wrap: wrap; }
+.btn-accent { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); font-weight: 600; }
 .controls label { display: flex; gap: 6px; align-items: center; color: var(--muted); font-size: 13px; }
 input.num { width: 58px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 3px 6px; font: inherit; }
 input.num.wide { width: 84px; }
@@ -112,4 +116,9 @@ details.card > summary h3 { display: inline; }
 .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
 .flags { display: inline-flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; max-width: 260px; white-space: normal; }
 .sub a { color: var(--accent); }
+.subcell { display: block; color: var(--muted); font-size: 12px; margin-top: 1px; }
+.pe-val { font-weight: 700; font-size: 14px; }
+.flags-row { display: flex; flex-wrap: wrap; gap: 3px; justify-content: flex-end; margin-top: 3px; max-width: 170px; margin-left: auto; white-space: normal; }
+.fl-bad { background: var(--bad-soft); color: var(--bad); font-size: 11px; padding: 0 6px; }
+.fl-warn { background: var(--warn-soft); color: var(--warn); font-size: 11px; padding: 0 6px; }
 tr.row.still { cursor: default; }

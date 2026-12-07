@@ -40,6 +40,12 @@ def review_skip_reason(now: datetime) -> str | None:
     return None
 
 
+def quick_skip_reason(now: datetime) -> str | None:
+    if not tradingdays.is_trading_day(now.date()):
+        return f"{now.date()} is not a trading day"
+    return None
+
+
 def write_calendar(today: date) -> None:
     """Trading days for the page, which warns when a scan or review is missing (site/health.js)."""
     days = [d.isoformat() for d in tradingdays.sessions_from(today - timedelta(days=90))]
@@ -47,7 +53,7 @@ def write_calendar(today: date) -> None:
 
 
 if __name__ == "__main__":
-    check = {"scan": scan_skip_reason, "review": review_skip_reason}[sys.argv[1]]
+    check = {"scan": scan_skip_reason, "review": review_skip_reason, "quick": quick_skip_reason}[sys.argv[1]]
     reason = check(datetime.now(NY))
     print(f"{sys.argv[1]}: {reason or 'due'}")
     sys.exit(1 if reason else 0)

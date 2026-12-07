@@ -8,6 +8,7 @@ volatility comes from each cheap stock's own option chain.
 import json
 import logging
 import math
+import random
 import time
 import tomllib
 from concurrent.futures import ThreadPoolExecutor
@@ -17,7 +18,7 @@ from pathlib import Path
 import numpy as np
 import yfinance as yf
 
-from . import options
+from . import options, quality
 
 OUT = Path("cache/market.json")
 EXCHANGES = ["NMS", "NYQ", "NGM", "NCM", "ASE"]
@@ -65,15 +66,15 @@ def month_iv(t: str, today: date, r: float) -> dict | None:
                     "put_oi": int(puts.openInterest.fillna(0).sum())}
         except Exception as e:
             log.debug("month iv %s failed: %s", t, e)
-            time.sleep(3)
+            time.sleep(3 + random.uniform(0, 1.5))
     return {"failed": True}
 
 
 def low_pe_high_iv(lp: dict, workers: int) -> dict[str, dict]:
     """{ticker: {forward_pe, iv, expiry, ...}} for stocks meeting both limits."""
     cheap = cheap_stocks(lp)
-    closes = yf.download(sorted(cheap), period="3mo", auto_adjust=True, progress=False)["Close"]
-    hv = np.log(closes).diff().tail(20).std() * math.sqrt(252)
+    closes = quality.download_closes(sorted(cheap), period="3mo", auto_adjust=True)
+    hv = np.log(closes).diff().tail(20).std() * math.sqrt(252) if not closes.empty else {}
     # an option chain per stock is the slow part; a stock this calm does not carry an 80% IV
     moving = [t for t in cheap if hv.get(t, 0) >= lp["min_hv20"]]
     log.info("market: %d with forward PE under %s, %d of them moving enough to check", len(cheap), lp["max_forward_pe"], len(moving))

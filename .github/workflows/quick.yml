@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: quick  # not the shared group: a waiting run there would be cancelled by this one
+  group: sellputer  # shared with daily.yml and dream.yml to prevent git push and Pages deploy races
   cancel-in-progress: false
 
 jobs:
@@ -28,15 +28,38 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Check if trading day
+        id: gate
+        env:
+          SELLPUTER_AUTO: ${{ github.event_name == 'schedule' }}
+        run: |
+          echo "ny_date=$(TZ=America/New_York date +%F)" >> "$GITHUB_OUTPUT"
+          if [ "$SELLPUTER_AUTO" != "true" ] || uv run python -m sellputer.due quick; then
+            echo "run_quick=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run_quick=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.gate.outputs.run_quick == 'true'
+        uses: actions/cache@v4
+        with:
+          path: cache
+          key: sellputer-cache-v1-${{ steps.gate.outputs.ny_date }}
+          restore-keys: sellputer-cache-v1-
+
       - name: Analyze
+        if: steps.gate.outputs.run_quick == 'true'
+        env:
+          SELLPUTER_AUTO: ${{ github.event_name == 'schedule' }}
         run: uv run python -m sellputer.mylist --publish
 
       - name: Commit results
+        if: steps.gate.outputs.run_quick == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add site/data/quick.json
-          if git diff --cached --quiet; then exit 0; fi
+          if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           git commit -m "quick analysis $(TZ=America/New_York date '+%F %H:%M')"
           for i in 1 2 3; do
             if git pull --rebase && git push; then exit 0; fi
@@ -45,5 +68,5 @@ jobs:
           exit 1
 
       - name: Publish the site if the live one is behind
-        if: always()
+        if: always() && steps.gate.outputs.run_quick == 'true'
         uses: ./.github/actions/publish

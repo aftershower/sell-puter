@@ -16,6 +16,7 @@ Then it stresses the whole list at once, because these names fall together.
 
 import json
 import logging
+import os
 import sys
 import tomllib
 from datetime import date, datetime
@@ -59,9 +60,18 @@ def history_check(closes: pd.Series, sessions: int, strike_ratio: float, premium
     }
 
 
-def analyze(t: str, closes: pd.Series, qqq: pd.Series, r: float, today: date, o: dict, risk_date: str | None) -> dict:
+def analyze(
+    t: str,
+    closes: pd.Series,
+    qqq: pd.Series,
+    r: float,
+    today: date,
+    o: dict,
+    risk_date: str | None,
+    fundamental: dict | None = None,
+) -> dict:
     tk = yf.Ticker(t)
-    f = quality._fetch_one(t) or {}
+    f = fundamental if fundamental is not None else (quality._fetch_one(t) or {})
     event = quality.next_event(f.get("next_earnings"), risk_date, today)
     spot = float(tk.fast_info["last_price"])
     prev = float(closes.iloc[-1])  # official close; fast_info's previous_close includes after-hours trades
@@ -149,13 +159,29 @@ def stress(stocks: list[dict], band: str, closes: pd.DataFrame) -> dict:
 def build(tickers: list[str], cfg: dict) -> dict:
     u, o = cfg["universe"], cfg["options"]
     now = datetime.now(options.NY)
-    closes = yf.download(sorted({*tickers, "QQQ"}), period="2y", auto_adjust=True, progress=False)["Close"]
+    closes = quality.download_closes(sorted({*tickers, "QQQ"}), period="2y", auto_adjust=True)
     closes = closes[[d.date() < now.date() for d in closes.index]]  # finished sessions only
+    fundamentals = quality.fetch_fundamentals(
+        tickers,
+        cfg["quality"]["fundamentals_cache_days"],
+        cfg["run"]["workers"],
+    )
     r = options.risk_free_rate()
     stocks, failed = [], {}
     for t in tickers:  # one bad ticker must not lose the rest
         try:
-            stocks.append(analyze(t, closes[t].dropna(), closes["QQQ"].dropna(), r, now.date(), o, u.get("risk_dates", {}).get(t)))
+            stocks.append(
+                analyze(
+                    t,
+                    closes[t].dropna(),
+                    closes["QQQ"].dropna(),
+                    r,
+                    now.date(),
+                    o,
+                    u.get("risk_dates", {}).get(t),
+                    fundamentals.get(t),
+                )
+            )
         except Exception as e:
             failed[t] = f"{type(e).__name__}: {e}"
     rets = np.log(closes[[s["ticker"] for s in stocks if s["history_days"] >= MIN_HISTORY]]).diff().tail(250)
@@ -180,7 +206,12 @@ def publish(cfg: dict) -> None:
     mine = build([t.upper() for t in cfg["universe"]["watchlist"]], cfg)
     usable = sum(1 for s in mine["stocks"] if s["contracts"])
     if usable < 0.5 * len(cfg["universe"]["watchlist"]):
-        raise SystemExit(f"only {usable} of the watchlist have quoted puts; keeping the previous page")
+        msg = f"only {usable} of the watchlist have quoted puts; keeping the previous page"
+        if os.environ.get("SELLPUTER_AUTO") == "true":
+            print(f"::warning::{msg}")
+            log.warning("%s (scheduled run; exiting cleanly)", msg)
+            return
+        raise SystemExit(msg)
     lp = cfg["page"]["low_pe"]
     found = market.low_pe_high_iv(lp, cfg["run"]["workers"])
     low_pe = build(sorted(found, key=lambda t: -found[t]["iv"]), cfg) if found else None

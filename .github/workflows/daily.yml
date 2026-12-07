@@ -15,7 +15,7 @@ on:
         default: false
 
 concurrency:
-  group: sellputer  # shared with dream.yml so the two never push at once
+  group: sellputer  # shared with dream.yml and quick.yml so workflows never race on push/Pages deploy
   cancel-in-progress: false
 
 jobs:
@@ -36,13 +36,27 @@ jobs:
         with:
           python-version: "3.12"
 
-      - uses: actions/cache@v4
+      - name: Check if scan is due
+        id: gate
+        env:
+          SELLPUTER_AUTO: ${{ github.event_name == 'schedule' || inputs.auto == true }}
+        run: |
+          echo "ny_date=$(TZ=America/New_York date +%F)" >> "$GITHUB_OUTPUT"
+          if [ "$SELLPUTER_AUTO" != "true" ] || uv run python -m sellputer.due scan; then
+            echo "run_scan=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run_scan=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.gate.outputs.run_scan == 'true'
+        uses: actions/cache@v4
         with:
           path: cache
-          key: sellputer-cache-${{ github.run_id }}
-          restore-keys: sellputer-cache-
+          key: sellputer-cache-v1-${{ steps.gate.outputs.ny_date }}
+          restore-keys: sellputer-cache-v1-
 
       - name: Scan
+        if: steps.gate.outputs.run_scan == 'true'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SELLPUTER_AUTO: ${{ github.event_name == 'schedule' || inputs.auto == true }}
@@ -50,6 +64,7 @@ jobs:
 
       - name: Commit results
         id: commit
+        if: steps.gate.outputs.run_scan == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

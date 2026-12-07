@@ -13,7 +13,7 @@ on:
         default: false
 
 concurrency:
-  group: sellputer  # shared with daily.yml so the two never push at once
+  group: sellputer  # shared with daily.yml and quick.yml so workflows never race on push/Pages deploy
   cancel-in-progress: false
 
 jobs:
@@ -34,7 +34,19 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Check if review is due
+        id: gate
+        env:
+          SELLPUTER_AUTO: ${{ github.event_name == 'schedule' || inputs.auto == true }}
+        run: |
+          if [ "$SELLPUTER_AUTO" != "true" ] || uv run python -m sellputer.due review; then
+            echo "run_review=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run_review=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Review and update memory
+        if: steps.gate.outputs.run_review == 'true'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SELLPUTER_AUTO: ${{ github.event_name == 'schedule' || inputs.auto == true }}
@@ -42,13 +54,16 @@ jobs:
 
       - name: Commit results
         id: commit
+        if: steps.gate.outputs.run_review == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add site/data memory
           if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           echo "changed=true" >> "$GITHUB_OUTPUT"
-          git commit -m "review $(python3 -c 'import json; print(json.load(open("site/data/dream.json"))["date"])')"
+          review_date=$(python3 -c 'import json; print(json.load(open("site/data/dream.json")).get("date", ""))' 2>/dev/null || true)
+          review_date=${review_date:-$(TZ=America/New_York date +%F)}
+          git commit -m "review $review_date"
           for i in 1 2 3; do
             if git pull --rebase && git push; then exit 0; fi
             sleep $((i * 10))

@@ -2,6 +2,7 @@
 
 import logging
 import math
+import random
 import time
 from datetime import date, datetime
 from zoneinfo import ZoneInfo
@@ -65,17 +66,23 @@ def quotes_ready(tickers: list[str], min_dte: int, min_quoted: float = 0.75) -> 
     sample = tickers[:: max(1, len(tickers) // 20)][:20]
     total = quoted = 0
     for t in sample:
-        try:
-            tk = yf.Ticker(t)
-            s = float(tk.fast_info["last_price"])
-            exps = [e for e in tk.options if (date.fromisoformat(e) - datetime.now(NY).date()).days >= min_dte]
-            puts = tk.option_chain(exps[0]).puts
-        except Exception as e:
-            log.debug("quote probe %s failed: %s", t, e)
+        for attempt in range(2):
+            try:
+                tk = yf.Ticker(t)
+                s = float(tk.fast_info["last_price"])
+                exps = [e for e in tk.options if (date.fromisoformat(e) - datetime.now(NY).date()).days >= min_dte]
+                puts = tk.option_chain(exps[0]).puts
+                break
+            except Exception as e:
+                log.debug("quote probe %s attempt %d failed: %s", t, attempt, e)
+                if attempt == 0:
+                    time.sleep(1.5 + random.uniform(0, 1.0))
+        else:
             continue
         near = puts[(puts.strike > s * 0.95) & (puts.strike < s)]
         total += len(near)
         quoted += int((near.bid > 0).sum())
+        time.sleep(random.uniform(0.05, 0.15))
     log.info("quote probe: %d/%d near-the-money puts across %d tickers have a bid", quoted, total, len(sample))
     return total > 0 and quoted / total >= min_quoted
 
@@ -109,7 +116,7 @@ def scan_ticker(
         except Exception as e:
             log.debug("chain %s attempt %d failed: %s", ticker, attempt, e)
             if attempt < 2:
-                time.sleep(5 * 2**attempt)
+                time.sleep(5 * 2**attempt + random.uniform(0, 2.0))
     log.warning("chain %s failed after retries", ticker)
     return None
 
@@ -221,3 +228,75 @@ def matches_page(k: dict, pg: dict) -> bool:
         and k["collateral"] <= pg["max_collateral"]
         and not (pg["hide_earnings"] and k["crosses_earnings"])
     )
+
+
+def compute_safety_flags(cand: dict, contract: dict) -> list[str]:
+    """Mechanical put-selling risk flags derived directly from stock + contract numbers."""
+    flags: list[str] = []
+    buf_iv = contract.get("buffer_sd")
+    buf_hv = contract.get("buffer_hv_sd")
+    if (buf_hv is not None and buf_hv < 0.5) or (buf_iv is not None and buf_iv < 0.6):
+        flags.append("缓冲薄")
+    hv20 = cand.get("hv20")
+    iv = contract.get("iv")
+    if hv20 and iv and hv20 > iv * 1.15:
+        flags.append("HV>IV")
+    ret_3d = cand.get("ret_3d")
+    vs_sma50 = cand.get("vs_sma50")
+    if (ret_3d is not None and ret_3d >= 0.08) or (vs_sma50 is not None and vs_sma50 >= 0.30):
+        flags.append("急涨")
+    fpe = cand.get("forward_pe")
+    if not cand.get("not_equity") and fpe is not None and fpe > 80:
+        flags.append("高PE")
+    if not cand.get("not_equity") and (cand.get("earnings_conflict") or contract.get("earnings_unknown")):
+        flags.append("财报存疑")
+    return flags
+
+
+def compute_safety_score(cand: dict, contract: dict, flags: list[str], ai_risk: str | None = None) -> int:
+    """Deterministic 0-100 put-selling safety score (higher = safer) for sorting."""
+    bufs = [b for b in (contract.get("buffer_sd"), contract.get("buffer_hv_sd")) if b is not None]
+    eff_buf = min(bufs) if bufs else 0.5
+    score = 50.0 + (eff_buf - 0.6) * 35.0
+    hv20, iv = cand.get("hv20"), contract.get("iv")
+    if hv20 and iv and hv20 > 0:
+        ratio = iv / hv20
+        score += max(-15.0, min(12.0, (ratio - 1.0) * 20.0))
+    tail = contract.get("tail_loss_ratio")
+    if tail is not None:
+        score -= max(0.0, (tail - 1.5) * 4.0)
+    penalties = {"缓冲薄": 12, "HV>IV": 10, "急涨": 10, "高PE": 8, "财报存疑": 8}
+    score -= sum(penalties.get(f, 5) for f in flags)
+    if contract.get("crosses_earnings"):
+        score -= 12
+    if ai_risk == "低":
+        score += 8
+    elif ai_risk == "高":
+        score -= 10
+    return int(round(max(0.0, min(100.0, score))))
+
+
+def enrich_contract_safety(cand: dict, contract: dict, ai_risk: str | None = None) -> dict:
+    """Attach HV-based buffer, -1sd HV tail-loss multiple, mechanical flags, and safety score."""
+    s_now = cand.get("price_now") or cand.get("price")
+    hv20 = cand.get("hv20")
+    strike = contract.get("strike")
+    dte = contract.get("dte") or 0
+    premium = contract.get("premium") or 0
+    if s_now and hv20 and hv20 > 0 and strike is not None and dte > 0:
+        sqrt_t = math.sqrt(dte / 365)
+        denom = s_now * hv20 * sqrt_t
+        contract["buffer_hv_sd"] = round((s_now - strike) / denom, 2) if denom > 0 else None
+        if premium > 0:
+            price_minus_1sd = s_now * math.exp(-hv20 * sqrt_t)
+            loss_per_share = max(0.0, strike - price_minus_1sd)
+            contract["tail_loss_ratio"] = round(loss_per_share / premium, 1)
+        else:
+            contract["tail_loss_ratio"] = None
+    else:
+        contract["buffer_hv_sd"] = None
+        contract["tail_loss_ratio"] = None
+    flags = compute_safety_flags(cand, contract)
+    contract["safety_flags"] = flags
+    contract["safety_score"] = compute_safety_score(cand, contract, flags, ai_risk=ai_risk)
+    return contract
