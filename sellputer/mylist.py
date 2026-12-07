@@ -161,9 +161,10 @@ def build(tickers: list[str], cfg: dict) -> dict:
     now = datetime.now(options.NY)
     closes = quality.download_closes(sorted({*tickers, "QQQ"}), period="2y", auto_adjust=True)
     closes = closes[[d.date() < now.date() for d in closes.index]]  # finished sessions only
+    # a day at most, so a newly announced earnings date reaches the page; the scan keeps a week
     fundamentals = quality.fetch_fundamentals(
         tickers,
-        cfg["quality"]["fundamentals_cache_days"],
+        min(1, cfg["quality"]["fundamentals_cache_days"]),
         cfg["run"]["workers"],
     )
     r = options.risk_free_rate()

@@ -51,7 +51,7 @@ def _to_date(val) -> date | None:
 
 
 def _calendar_earnings_dates(calendar) -> list[date]:
-    if not calendar:
+    if calendar is None:
         return []
     raw = None
     if isinstance(calendar, dict):
@@ -118,10 +118,11 @@ def _fetch_one(ticker: str) -> dict | None:
             if kind == "EQUITY":
                 rec = {k: info.get(src) for k, src in INFO_FIELDS.items()}
                 try:
-                    cal = tk.calendar
-                except Exception:
-                    cal = None
-                rec["next_earnings"], rec["earnings_estimated"], rec["earnings_conflict"] = _merge_earnings_dates(info, cal)
+                    merged = _merge_earnings_dates(info, tk.calendar)
+                except Exception as e:  # an odd calendar must not drop the stock
+                    log.debug("calendar %s unusable: %s", ticker, e)
+                    merged = _merge_earnings_dates(info, None)
+                rec["next_earnings"], rec["earnings_estimated"], rec["earnings_conflict"] = merged
             else:  # ETFs etc.: no company fundamentals; kept for the watchlist, rejected elsewhere
                 rec = {"not_equity": True, "name": info.get("longName") or info.get("shortName"), "sector": kind}
                 rec["next_earnings"], rec["earnings_estimated"], rec["earnings_conflict"] = None, False, False

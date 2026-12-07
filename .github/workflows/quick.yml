@@ -33,7 +33,6 @@ jobs:
         env:
           SELLPUTER_AUTO: ${{ github.event_name == 'schedule' }}
         run: |
-          echo "ny_date=$(TZ=America/New_York date +%F)" >> "$GITHUB_OUTPUT"
           if [ "$SELLPUTER_AUTO" != "true" ] || uv run python -m sellputer.due quick; then
             echo "run_quick=true" >> "$GITHUB_OUTPUT"
           else
@@ -44,7 +43,9 @@ jobs:
         uses: actions/cache@v4
         with:
           path: cache
-          key: sellputer-cache-v1-${{ steps.gate.outputs.ny_date }}
+          # one key per run: a per-day key is saved only by the day's first job, so a later scan's
+          # fundamentals would be thrown away. Restore takes the newest cache with this prefix.
+          key: sellputer-cache-v1-${{ github.run_id }}
           restore-keys: sellputer-cache-v1-
 
       - name: Analyze

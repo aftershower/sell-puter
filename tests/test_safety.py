@@ -142,6 +142,16 @@ class EarningsCrossCheckTest(unittest.TestCase):
         self.assertTrue(est)
         self.assertFalse(conflict)
 
+    def test_merge_earnings_dates_accepts_dataframe_and_empty_calendars(self):
+        import pandas as pd
+
+        now = datetime(2026, 12, 6, 12, 0, tzinfo=timezone.utc)
+        info = {}
+        frame = pd.DataFrame({0: [pd.Timestamp("2026-12-15")]}, index=["Earnings Date"])
+        self.assertEqual(quality._merge_earnings_dates(info, frame, now=now), ("2026-12-15", False, False))
+        self.assertEqual(quality._merge_earnings_dates(info, pd.DataFrame(), now=now), (None, False, False))
+        self.assertEqual(quality._merge_earnings_dates(info, {}, now=now), (None, False, False))
+
 
 if __name__ == "__main__":
     unittest.main()
