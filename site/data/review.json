@@ -1,13 +1,13 @@
 {
- "as_of": "2026-12-28",
+ "as_of": "2026-12-29",
  "overall": {
-  "n": 724,
+  "n": 736,
   "closed": 478,
   "win_rate": 0.835,
   "assigned_rate": 0.218,
   "avg_return": 0.0142,
-  "touched_rate": 0.359,
-  "open_below_strike": 10
+  "touched_rate": 0.368,
+  "open_below_strike": 20
  },
  "buckets": {
   "AI 风险": [
@@ -33,13 +33,13 @@
    },
    {
     "key": "高",
-    "n": 585,
+    "n": 597,
     "closed": 384,
     "win_rate": 0.812,
     "assigned_rate": 0.245,
     "avg_return": 0.0137,
-    "touched_rate": 0.364,
-    "open_below_strike": 10
+    "touched_rate": 0.375,
+    "open_below_strike": 20
    }
   ],
   "AI 质地": [
@@ -50,28 +50,28 @@
     "win_rate": 0.795,
     "assigned_rate": 0.329,
     "avg_return": 0.007,
-    "touched_rate": 0.441,
-    "open_below_strike": 0
+    "touched_rate": 0.452,
+    "open_below_strike": 1
    },
    {
     "key": "B",
-    "n": 310,
+    "n": 317,
     "closed": 198,
     "win_rate": 0.833,
     "assigned_rate": 0.227,
     "avg_return": 0.0146,
-    "touched_rate": 0.348,
-    "open_below_strike": 2
+    "touched_rate": 0.369,
+    "open_below_strike": 12
    },
    {
     "key": "C",
-    "n": 198,
+    "n": 203,
     "closed": 129,
     "win_rate": 0.791,
     "assigned_rate": 0.225,
     "avg_return": 0.0156,
-    "touched_rate": 0.379,
-    "open_below_strike": 8
+    "touched_rate": 0.374,
+    "open_below_strike": 7
    },
    {
     "key": "无笔记",
@@ -87,32 +87,32 @@
   "来源": [
    {
     "key": "Reddit",
-    "n": 109,
+    "n": 110,
     "closed": 94,
     "win_rate": 0.734,
     "assigned_rate": 0.309,
     "avg_return": 0.0086,
-    "touched_rate": 0.486,
+    "touched_rate": 0.482,
     "open_below_strike": 0
    },
    {
     "key": "S&P 500 / 额外名单",
-    "n": 304,
+    "n": 306,
     "closed": 217,
     "win_rate": 0.857,
     "assigned_rate": 0.207,
     "avg_return": 0.0125,
-    "touched_rate": 0.395,
-    "open_below_strike": 2
+    "touched_rate": 0.399,
+    "open_below_strike": 4
    },
    {
     "key": "Yahoo 榜单",
-    "n": 72,
+    "n": 74,
     "closed": 48,
     "win_rate": 0.854,
     "assigned_rate": 0.188,
     "avg_return": 0.0178,
-    "touched_rate": 0.333,
+    "touched_rate": 0.338,
     "open_below_strike": 1
    },
    {
@@ -127,155 +127,155 @@
    },
    {
     "key": "自选",
-    "n": 199,
+    "n": 206,
     "closed": 103,
     "win_rate": 0.845,
     "assigned_rate": 0.204,
     "avg_return": 0.0181,
-    "touched_rate": 0.302,
-    "open_below_strike": 7
+    "touched_rate": 0.33,
+    "open_below_strike": 15
    }
   ],
   "IV": [
    {
     "key": "60–80%",
-    "n": 349,
+    "n": 356,
     "closed": 200,
     "win_rate": 0.8,
     "assigned_rate": 0.265,
     "avg_return": 0.0078,
-    "touched_rate": 0.341,
-    "open_below_strike": 4
+    "touched_rate": 0.346,
+    "open_below_strike": 7
    },
    {
     "key": "80–100%",
-    "n": 207,
+    "n": 209,
     "closed": 159,
     "win_rate": 0.887,
     "assigned_rate": 0.17,
     "avg_return": 0.0192,
-    "touched_rate": 0.415,
-    "open_below_strike": 5
+    "touched_rate": 0.416,
+    "open_below_strike": 6
    },
    {
     "key": "<60%",
-    "n": 34,
+    "n": 36,
     "closed": 4,
     "win_rate": 0.75,
     "assigned_rate": 0.25,
     "avg_return": -0.0022,
-    "touched_rate": 0.088,
-    "open_below_strike": 0
+    "touched_rate": 0.222,
+    "open_below_strike": 5
    },
    {
     "key": "≥100%",
-    "n": 134,
+    "n": 135,
     "closed": 115,
     "win_rate": 0.826,
     "assigned_rate": 0.2,
     "avg_return": 0.0189,
-    "touched_rate": 0.388,
-    "open_below_strike": 1
+    "touched_rate": 0.393,
+    "open_below_strike": 2
    }
   ],
   "DTE": [
    {
     "key": "15–28 天",
-    "n": 158,
+    "n": 162,
     "closed": 63,
     "win_rate": 0.889,
     "assigned_rate": 0.159,
     "avg_return": 0.0197,
-    "touched_rate": 0.323,
-    "open_below_strike": 4
+    "touched_rate": 0.352,
+    "open_below_strike": 10
    },
    {
     "key": "29–42 天",
-    "n": 104,
+    "n": 107,
     "closed": 15,
     "win_rate": 1.0,
     "assigned_rate": 0.0,
     "avg_return": 0.0478,
-    "touched_rate": 0.125,
+    "touched_rate": 0.121,
     "open_below_strike": 1
    },
    {
     "key": "≤14 天",
-    "n": 462,
+    "n": 467,
     "closed": 400,
     "win_rate": 0.82,
     "assigned_rate": 0.235,
     "avg_return": 0.0121,
-    "touched_rate": 0.424,
-    "open_below_strike": 5
+    "touched_rate": 0.43,
+    "open_below_strike": 9
    }
   ],
   "|Delta|": [
    {
     "key": ">0.25",
-    "n": 550,
+    "n": 561,
     "closed": 369,
     "win_rate": 0.821,
     "assigned_rate": 0.23,
     "avg_return": 0.0143,
-    "touched_rate": 0.389,
-    "open_below_strike": 9
+    "touched_rate": 0.394,
+    "open_below_strike": 15
    },
    {
     "key": "≤0.25",
-    "n": 174,
+    "n": 175,
     "closed": 109,
     "win_rate": 0.881,
     "assigned_rate": 0.174,
     "avg_return": 0.0138,
-    "touched_rate": 0.264,
-    "open_below_strike": 1
+    "touched_rate": 0.286,
+    "open_below_strike": 5
    }
   ],
   "缓冲 σ": [
    {
     "key": "<0.6σ",
-    "n": 605,
+    "n": 616,
     "closed": 390,
     "win_rate": 0.828,
     "assigned_rate": 0.226,
     "avg_return": 0.0147,
-    "touched_rate": 0.372,
-    "open_below_strike": 10
+    "touched_rate": 0.377,
+    "open_below_strike": 16
    },
    {
     "key": "≥0.6σ",
-    "n": 119,
+    "n": 120,
     "closed": 88,
     "win_rate": 0.864,
     "assigned_rate": 0.182,
     "avg_return": 0.0121,
-    "touched_rate": 0.294,
-    "open_below_strike": 0
+    "touched_rate": 0.325,
+    "open_below_strike": 4
    }
   ],
   "跨财报": [
    {
     "key": "否",
-    "n": 724,
+    "n": 736,
     "closed": 478,
     "win_rate": 0.835,
     "assigned_rate": 0.218,
     "avg_return": 0.0142,
-    "touched_rate": 0.359,
-    "open_below_strike": 10
+    "touched_rate": 0.368,
+    "open_below_strike": 20
    }
   ],
   "盘前跳空": [
    {
     "key": "±3% 内",
-    "n": 722,
+    "n": 734,
     "closed": 476,
     "win_rate": 0.834,
     "assigned_rate": 0.218,
     "avg_return": 0.0141,
-    "touched_rate": 0.359,
-    "open_below_strike": 10
+    "touched_rate": 0.368,
+    "open_below_strike": 20
    },
    {
     "key": "跌 ≥3%",
@@ -291,25 +291,531 @@
  },
  "vs_alt": {
   "全部": {
-   "n": 509,
+   "n": 516,
    "closed": 344,
-   "touched": 195,
+   "touched": 202,
    "alt_touched": 137,
-   "pnl": 97387.24,
-   "alt_pnl": 79303.28,
-   "alt_better": 128
+   "pnl": 92554.15,
+   "alt_pnl": 76051.04,
+   "alt_better": 152
   },
   "高风险且缓冲薄": {
-   "n": 408,
+   "n": 415,
    "closed": 275,
-   "touched": 160,
+   "touched": 166,
    "alt_touched": 112,
-   "pnl": 65577.99,
-   "alt_pnl": 53808.15,
-   "alt_better": 114
+   "pnl": 60818.76,
+   "alt_pnl": 50540.99,
+   "alt_better": 137
   }
  },
  "recs": [
+  {
+   "date": "2026-12-29",
+   "ticker": "TQQQ",
+   "industry": null,
+   "not_equity": true,
+   "contract": "TQQQ270108P00051000",
+   "expiry": "2027-01-08",
+   "dte": 10,
+   "strike": 51.0,
+   "premium": 0.807,
+   "breakeven": 50.19,
+   "collateral": 5100,
+   "iv": 0.5505,
+   "delta": -0.2671,
+   "annualized": 0.5779,
+   "crosses_earnings": false,
+   "price_at_rec": 54.0099983215332,
+   "gap": 0.0,
+   "source": "自选",
+   "ai_risk": "高",
+   "ai_grade": "C",
+   "ai_deep": true,
+   "buffer_sd": 0.55,
+   "thin": true,
+   "alt": {
+    "contract": "TQQQ270108P00050000",
+    "expiry": "2027-01-08",
+    "strike": 50.0,
+    "premium": 0.577,
+    "breakeven": 49.42,
+    "collateral": 5000,
+    "iv": 0.5552,
+    "delta": -0.2025,
+    "annualized": 0.4216,
+    "buffer_sd": 0.75,
+    "status": "otm",
+    "touched_strike": false,
+    "pnl": -15.96
+   },
+   "sessions": 1,
+   "last_close": 53.01,
+   "min_close": 53.01,
+   "touched_strike": false,
+   "move": -0.0185,
+   "worst_move": -0.0185,
+   "status": "otm",
+   "pnl_est": -22.56
+  },
+  {
+   "date": "2026-12-29",
+   "ticker": "SOXL",
+   "industry": null,
+   "not_equity": true,
+   "contract": "SOXL270108P00034000",
+   "expiry": "2027-01-08",
+   "dte": 10,
+   "strike": 34.0,
+   "premium": 1.417,
+   "breakeven": 32.58,
+   "collateral": 3400,
+   "iv": 1.2964,
+   "delta": -0.2626,
+   "annualized": 1.5217,
+   "crosses_earnings": false,
+   "price_at_rec": 39.63999938964844,
+   "gap": 0.0,
+   "source": "自选",
+   "ai_risk": "高",
+   "ai_grade": "C",
+   "ai_deep": true,
+   "buffer_sd": 0.49,
+   "thin": true,
+   "alt": {
+    "contract": "SOXL270108P00033500",
+    "expiry": "2027-01-08",
+    "strike": 33.5,
+    "premium": 1.28,
+    "breakeven": 32.22,
+    "collateral": 3350,
+    "iv": 1.3152,
+    "delta": -0.2427,
+    "annualized": 1.3946,
+    "buffer_sd": 0.55,
+    "status": "otm",
+    "touched_strike": false,
+    "pnl": -26.74
+   },
+   "sessions": 1,
+   "last_close": 37.2,
+   "min_close": 37.2,
+   "touched_strike": false,
+   "move": -0.0616,
+   "worst_move": -0.0616,
+   "status": "otm",
+   "pnl_est": -27.29
+  },
+  {
+   "date": "2026-12-29",
+   "ticker": "SNDK",
+   "industry": "Computer Hardware",
+   "not_equity": false,
+   "contract": "SNDK270108P00080000",
+   "expiry": "2027-01-08",
+   "dte": 10,
+   "strike": 80.0,
+   "premium": 1.613,
+   "breakeven": 78.39,
+   "collateral": 8000,
+   "iv": 0.7322,
+   "delta": -0.2523,
+   "annualized": 0.7357,
+   "crosses_earnings": false,
+   "price_at_rec": 87.69999694824219,
+   "gap": 0.0,
+   "source": "Reddit",
+   "ai_risk": "高",
+   "ai_grade": "B",
+   "ai_deep": false,
+   "buffer_sd": 0.58,
+   "thin": true,
+   "alt": {
+    "contract": "SNDK270108P00078000",
+    "expiry": "2027-01-08",
+    "strike": 78.0,
+    "premium": 1.225,
+    "breakeven": 76.78,
+    "collateral": 7800,
+    "iv": 0.7555,
+    "delta": -0.1969,
+    "annualized": 0.5732,
+    "buffer_sd": 0.74,
+    "status": "otm",
+    "touched_strike": false,
+    "pnl": 7.22
+   },
+   "sessions": 1,
+   "last_close": 86.52,
+   "min_close": 86.52,
+   "touched_strike": false,
+   "move": -0.0135,
+   "worst_move": -0.0135,
+   "status": "otm",
+   "pnl_est": 6.31
+  },
+  {
+   "date": "2026-12-29",
+   "ticker": "SMCI",
+   "industry": "Computer Hardware",
+   "not_equity": false,
+   "contract": "SMCI270108P00025000",
+   "expiry": "2027-01-08",
+   "dte": 10,
+   "strike": 25.0,
+   "premium": 0.415,
+   "breakeven": 24.59,
+   "collateral": 2500,
+   "iv": 0.6601,
+   "delta": -0.2366,
+   "annualized": 0.6059,
+   "crosses_earnings": false,
+   "price_at_rec": 26.729999542236328,
+   "gap": 0.0,
+   "source": "Yahoo 榜单",
+   "ai_risk": "高",
+   "ai_grade": "C",
+   "ai_deep": false,
+   "buffer_sd": 0.63,
+   "thin": false,
+   "alt": null,
+   "sessions": 1,
+   "last_close": 26.34,
+   "min_close": 26.34,
+   "touched_strike": false,
+   "move": -0.0146,
+   "worst_move": -0.0146,
+   "status": "otm",
+   "pnl_est": -14.94
+  },
+  {
+   "date": "2026-12-29",
+   "ticker": "RKLB",
+   "industry": "Aerospace & Defense",
+   "not_equity": false,
+   "contract": "RKLB270115P00052000",
+   "expiry": "2027-01-15",
+   "dte": 17,
+   "strike": 52.0,
+   "premium": 1.472,
+   "breakeven": 50.53,
+   "collateral": 5200,
+   "iv": 0.7306,
+   "delta": -0.2613,
+   "annualized": 0.608,
+   "crosses_earnings": false,
+   "price_at_rec": 54.20500183105469,
+   "gap": 0.0,
+   "source": "自选",
+   "ai_risk": "高",
+   "ai_grade": "B",
+   "ai_deep": true,
+   "buffer_sd": 0.52,
+   "thin": true,
+   "alt": {
+    "contract": "RKLB270115P00050000",
+    "expiry": "2027-01-15",
+    "strike": 50.0,
+    "premium": 0.992,
+    "breakeven": 49.01,
+    "collateral": 5000,
+    "iv": 0.7412,
+    "delta": -0.1901,
+    "annualized": 0.4262,
+    "buffer_sd": 0.74,
+    "status": "otm",
+    "touched_strike": false,
+    "pnl": -76.21
+   },
+   "sessions": 1,
+   "last_close": 53.67,
+   "min_close": 53.67,
+   "touched_strike": false,
+   "move": -0.0099,
+   "worst_move": -0.0099,
+   "status": "otm",
+   "pnl_est": -103.59
+  },
+  {
+   "date": "2026-12-29",
+   "ticker": "NBIS",
+   "industry": "Internet Content & Information",
+   "not_equity": false,
+   "contract": "NBIS270122P00085000",
+   "expiry": "2027-01-22",
+   "dte": 24,
+   "strike": 85.0,
+   "premium": 3.775,
+   "breakeven": 81.22,
+   "collateral": 8500,
+   "iv": 0.8702,
+   "delta": -0.2679,
+   "annualized": 0.6754,
+   "crosses_earnings": false,
+   "price_at_rec": 93.86000061035156,
+   "gap": 0.0,
+   "source": "自选",
+   "ai_risk": "高",
+   "ai_grade": "C",
+   "ai_deep": true,
+   "buffer_sd": 0.47,
+   "thin": true,
+   "alt": null,
+   "sessions": 1,
+   "last_close": 91.11,
+   "min_close": 91.11,
+   "touched_strike": false,
+   "move": -0.0293,
+   "worst_move": -0.0293,
+   "status": "otm",
+   "pnl_est": -127.27
+  },
+  {
+   "date": "2026-12-29",
+   "ticker": "MRNA",
+   "industry": "Biotechnology",
+   "not_equity": false,
+   "contract": "MRNA270129P00220000",
+   "expiry": "2027-01-29",
+   "dte": 31,
+   "strike": 220.0,
+   "premium": 13.175,
+   "breakeven": 206.82,
+   "collateral": 22000,
+   "iv": 0.9039,
+   "delta": -0.2944,
+   "annualized": 0.7051,
+   "crosses_earnings": false,
+   "price_at_rec": 234.82000732421875,
+   "gap": 0.0,
+   "source": "Yahoo 榜单",
+   "ai_risk": "高",
+   "ai_grade": "C",
+   "ai_deep": false,
+   "buffer_sd": 0.37,
+   "thin": true,
+   "alt": null,
+   "sessions": 1,
+   "last_close": 251.0,
+   "min_close": 251.0,
+   "touched_strike": false,
+   "move": 0.0689,
+   "worst_move": 0.0689,
+   "status": "otm",
+   "pnl_est": 125.72
+  },
+  {
+   "date": "2026-12-29",
+   "ticker": "HOOD",
+   "industry": "Capital Markets",
+   "not_equity": false,
+   "contract": "HOOD270115P00069000",
+   "expiry": "2027-01-15",
+   "dte": 17,
+   "strike": 69.0,
+   "premium": 1.493,
+   "breakeven": 67.51,
+   "collateral": 6900,
+   "iv": 0.5584,
+   "delta": -0.2665,
+   "annualized": 0.4644,
+   "crosses_earnings": false,
+   "price_at_rec": 73.83000183105469,
+   "gap": 0.0,
+   "source": "自选",
+   "ai_risk": "高",
+   "ai_grade": "B",
+   "ai_deep": false,
+   "buffer_sd": 0.53,
+   "thin": true,
+   "alt": {
+    "contract": "HOOD270115P00068000",
+    "expiry": "2027-01-15",
+    "strike": 68.0,
+    "premium": 1.237,
+    "breakeven": 66.76,
+    "collateral": 6800,
+    "iv": 0.5659,
+    "delta": -0.2307,
+    "annualized": 0.3907,
+    "buffer_sd": 0.63,
+    "status": "otm",
+    "touched_strike": false,
+    "pnl": -47.41
+   },
+   "sessions": 1,
+   "last_close": 72.07,
+   "min_close": 72.07,
+   "touched_strike": false,
+   "move": -0.0238,
+   "worst_move": -0.0238,
+   "status": "otm",
+   "pnl_est": -53.08
+  },
+  {
+   "date": "2026-12-29",
+   "ticker": "DELL",
+   "industry": "Computer Hardware",
+   "not_equity": false,
+   "contract": "DELL270129P00330000",
+   "expiry": "2027-01-29",
+   "dte": 31,
+   "strike": 330.0,
+   "premium": 12.025,
+   "breakeven": 317.98,
+   "collateral": 33000,
+   "iv": 0.6235,
+   "delta": -0.2775,
+   "annualized": 0.429,
+   "crosses_earnings": false,
+   "price_at_rec": 357.6300048828125,
+   "gap": 0.0,
+   "source": "S&P 500 / 额外名单",
+   "ai_risk": "高",
+   "ai_grade": "B",
+   "ai_deep": false,
+   "buffer_sd": 0.46,
+   "thin": true,
+   "alt": null,
+   "sessions": 1,
+   "last_close": 357.18,
+   "min_close": 357.18,
+   "touched_strike": false,
+   "move": -0.0013,
+   "worst_move": -0.0013,
+   "status": "otm",
+   "pnl_est": -116.8
+  },
+  {
+   "date": "2026-12-29",
+   "ticker": "CRDO",
+   "industry": "Semiconductors",
+   "not_equity": false,
+   "contract": "CRDO270129P00080000",
+   "expiry": "2027-01-29",
+   "dte": 31,
+   "strike": 80.0,
+   "premium": 3.375,
+   "breakeven": 76.62,
+   "collateral": 8000,
+   "iv": 0.7775,
+   "delta": -0.2504,
+   "annualized": 0.4967,
+   "crosses_earnings": false,
+   "price_at_rec": 93.33999633789062,
+   "gap": 0.0,
+   "source": "自选",
+   "ai_risk": "高",
+   "ai_grade": "B",
+   "ai_deep": false,
+   "buffer_sd": 0.51,
+   "thin": true,
+   "alt": null,
+   "sessions": 1,
+   "last_close": 89.53,
+   "min_close": 89.53,
+   "touched_strike": false,
+   "move": -0.0408,
+   "worst_move": -0.0408,
+   "status": "otm",
+   "pnl_est": -33.07
+  },
+  {
+   "date": "2026-12-29",
+   "ticker": "BE",
+   "industry": "Electrical Equipment & Parts",
+   "not_equity": false,
+   "contract": "BE270115P00200000",
+   "expiry": "2027-01-15",
+   "dte": 17,
+   "strike": 200.0,
+   "premium": 6.4,
+   "breakeven": 193.6,
+   "collateral": 20000,
+   "iv": 0.7532,
+   "delta": -0.2729,
+   "annualized": 0.6871,
+   "crosses_earnings": false,
+   "price_at_rec": 214.13999938964844,
+   "gap": 0.0,
+   "source": "S&P 500 / 额外名单",
+   "ai_risk": "高",
+   "ai_grade": "B",
+   "ai_deep": false,
+   "buffer_sd": 0.49,
+   "thin": true,
+   "alt": {
+    "contract": "BE270115P00195000",
+    "expiry": "2027-01-15",
+    "strike": 195.0,
+    "premium": 5.088,
+    "breakeven": 189.91,
+    "collateral": 19500,
+    "iv": 0.7662,
+    "delta": -0.2267,
+    "annualized": 0.5602,
+    "buffer_sd": 0.62,
+    "status": "otm",
+    "touched_strike": false,
+    "pnl": -238.96
+   },
+   "sessions": 1,
+   "last_close": 208.51,
+   "min_close": 208.51,
+   "touched_strike": false,
+   "move": -0.0263,
+   "worst_move": -0.0263,
+   "status": "otm",
+   "pnl_est": -284.79
+  },
+  {
+   "date": "2026-12-29",
+   "ticker": "ANT",
+   "industry": "Software - Application",
+   "not_equity": false,
+   "contract": "ANT270108P00148000",
+   "expiry": "2027-01-08",
+   "dte": 10,
+   "strike": 148.0,
+   "premium": 3.725,
+   "breakeven": 144.28,
+   "collateral": 14800,
+   "iv": 0.761,
+   "delta": -0.2899,
+   "annualized": 0.9187,
+   "crosses_earnings": false,
+   "price_at_rec": 154.16000366210938,
+   "gap": 0.0,
+   "source": "自选",
+   "ai_risk": "高",
+   "ai_grade": "B",
+   "ai_deep": true,
+   "buffer_sd": 0.47,
+   "thin": true,
+   "alt": {
+    "contract": "ANT270108P00145000",
+    "expiry": "2027-01-08",
+    "strike": 145.0,
+    "premium": 2.837,
+    "breakeven": 142.16,
+    "collateral": 14500,
+    "iv": 0.7536,
+    "delta": -0.2351,
+    "annualized": 0.7143,
+    "buffer_sd": 0.62,
+    "status": "otm",
+    "touched_strike": false,
+    "pnl": -207.79
+   },
+   "sessions": 1,
+   "last_close": 150.34,
+   "min_close": 150.34,
+   "touched_strike": false,
+   "move": -0.0248,
+   "worst_move": -0.0248,
+   "status": "otm",
+   "pnl_est": -257.72
+  },
   {
    "date": "2026-12-28",
    "ticker": "TQQQ",
@@ -335,14 +841,14 @@
    "buffer_sd": 0.52,
    "thin": true,
    "alt": null,
-   "sessions": 1,
-   "last_close": 54.01,
-   "min_close": 54.01,
+   "sessions": 2,
+   "last_close": 53.01,
+   "min_close": 53.01,
    "touched_strike": false,
-   "move": 0.0059,
-   "worst_move": 0.0059,
+   "move": -0.0128,
+   "worst_move": -0.0128,
    "status": "otm",
-   "pnl_est": 5.25
+   "pnl_est": -16.68
   },
   {
    "date": "2026-12-28",
@@ -381,16 +887,16 @@
     "buffer_sd": 0.55,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 17.69
+    "pnl": -28.01
    },
-   "sessions": 1,
-   "last_close": 39.64,
-   "min_close": 39.64,
+   "sessions": 2,
+   "last_close": 37.2,
+   "min_close": 37.2,
    "touched_strike": false,
-   "move": 0.0268,
-   "worst_move": 0.0268,
+   "move": -0.0364,
+   "worst_move": -0.0364,
    "status": "otm",
-   "pnl_est": 22.9
+   "pnl_est": -36.22
   },
   {
    "date": "2026-12-28",
@@ -417,14 +923,14 @@
    "buffer_sd": 0.45,
    "thin": true,
    "alt": null,
-   "sessions": 1,
-   "last_close": 14.98,
-   "min_close": 14.98,
+   "sessions": 2,
+   "last_close": 14.52,
+   "min_close": 14.52,
    "touched_strike": false,
-   "move": 0.0115,
-   "worst_move": 0.0115,
+   "move": -0.0196,
+   "worst_move": -0.0196,
    "status": "otm",
-   "pnl_est": -0.77
+   "pnl_est": -7.92
   },
   {
    "date": "2026-12-28",
@@ -463,16 +969,16 @@
     "buffer_sd": 0.6,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 5.58
+    "pnl": -5.52
    },
-   "sessions": 1,
-   "last_close": 87.7,
-   "min_close": 87.7,
+   "sessions": 2,
+   "last_close": 86.52,
+   "min_close": 86.52,
    "touched_strike": false,
-   "move": 0.0052,
-   "worst_move": 0.0052,
+   "move": -0.0083,
+   "worst_move": -0.0083,
    "status": "otm",
-   "pnl_est": 6.65
+   "pnl_est": -9.53
   },
   {
    "date": "2026-12-28",
@@ -511,16 +1017,16 @@
     "buffer_sd": 0.7,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -4.3
+    "pnl": -7.99
    },
-   "sessions": 1,
-   "last_close": 54.21,
-   "min_close": 54.21,
+   "sessions": 2,
+   "last_close": 53.67,
+   "min_close": 53.67,
    "touched_strike": false,
-   "move": -0.0019,
-   "worst_move": -0.0019,
+   "move": -0.0118,
+   "worst_move": -0.0118,
    "status": "otm",
-   "pnl_est": -6.28
+   "pnl_est": -12.07
   },
   {
    "date": "2026-12-28",
@@ -559,16 +1065,16 @@
     "buffer_sd": 0.62,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 3.12
+    "pnl": -47.66
    },
-   "sessions": 1,
-   "last_close": 117.71,
-   "min_close": 117.71,
+   "sessions": 2,
+   "last_close": 115.26,
+   "min_close": 115.26,
    "touched_strike": false,
-   "move": 0.0023,
-   "worst_move": 0.0023,
+   "move": -0.0186,
+   "worst_move": -0.0186,
    "status": "otm",
-   "pnl_est": 3.63
+   "pnl_est": -54.88
   },
   {
    "date": "2026-12-28",
@@ -607,16 +1113,16 @@
     "buffer_sd": 0.68,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -5.0
+    "pnl": 14.79
    },
-   "sessions": 1,
-   "last_close": 79.62,
+   "sessions": 2,
+   "last_close": 80.25,
    "min_close": 79.62,
    "touched_strike": false,
-   "move": -0.0019,
+   "move": 0.006,
    "worst_move": -0.0019,
    "status": "otm",
-   "pnl_est": -5.39
+   "pnl_est": 20.47
   },
   {
    "date": "2026-12-28",
@@ -655,16 +1161,16 @@
     "buffer_sd": 0.68,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 14.44
+    "pnl": -26.66
    },
-   "sessions": 1,
-   "last_close": 93.86,
-   "min_close": 93.86,
+   "sessions": 2,
+   "last_close": 91.11,
+   "min_close": 91.11,
    "touched_strike": false,
-   "move": 0.0117,
-   "worst_move": 0.0117,
+   "move": -0.0179,
+   "worst_move": -0.0179,
    "status": "otm",
-   "pnl_est": 18.93
+   "pnl_est": -45.03
   },
   {
    "date": "2026-12-28",
@@ -703,16 +1209,16 @@
     "buffer_sd": 0.68,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 52.46
+    "pnl": 309.85
    },
-   "sessions": 1,
-   "last_close": 234.82,
+   "sessions": 2,
+   "last_close": 251.0,
    "min_close": 234.82,
    "touched_strike": false,
-   "move": 0.014,
+   "move": 0.0839,
    "worst_move": 0.014,
    "status": "otm",
-   "pnl_est": 70.67
+   "pnl_est": 429.2
   },
   {
    "date": "2026-12-28",
@@ -751,16 +1257,16 @@
     "buffer_sd": 0.7,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 6.7
+    "pnl": 37.68
    },
-   "sessions": 1,
-   "last_close": 180.11,
+   "sessions": 2,
+   "last_close": 180.67,
    "min_close": 180.11,
    "touched_strike": false,
-   "move": 0.0067,
+   "move": 0.0099,
    "worst_move": 0.0067,
    "status": "otm",
-   "pnl_est": 10.06
+   "pnl_est": 47.61
   },
   {
    "date": "2026-12-28",
@@ -799,16 +1305,16 @@
     "buffer_sd": 0.74,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 24.99
+    "pnl": -48.0
    },
-   "sessions": 1,
-   "last_close": 185.93,
-   "min_close": 185.93,
+   "sessions": 2,
+   "last_close": 181.22,
+   "min_close": 181.22,
    "touched_strike": false,
-   "move": 0.0094,
-   "worst_move": 0.0094,
+   "move": -0.0162,
+   "worst_move": -0.0162,
    "status": "otm",
-   "pnl_est": 33.63
+   "pnl_est": -81.68
   },
   {
    "date": "2026-12-28",
@@ -835,14 +1341,14 @@
    "buffer_sd": 0.5,
    "thin": true,
    "alt": null,
-   "sessions": 1,
-   "last_close": 29.57,
+   "sessions": 2,
+   "last_close": 32.05,
    "min_close": 29.57,
    "touched_strike": false,
-   "move": 0.0027,
+   "move": 0.0868,
    "worst_move": 0.0027,
    "status": "otm",
-   "pnl_est": 0.0
+   "pnl_est": 51.08
   },
   {
    "date": "2026-12-28",
@@ -881,16 +1387,16 @@
     "buffer_sd": 0.62,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 12.46
+    "pnl": -0.48
    },
-   "sessions": 1,
-   "last_close": 58.44,
-   "min_close": 58.44,
+   "sessions": 2,
+   "last_close": 57.5,
+   "min_close": 57.5,
    "touched_strike": false,
-   "move": 0.0112,
-   "worst_move": 0.0112,
+   "move": -0.005,
+   "worst_move": -0.005,
    "status": "otm",
-   "pnl_est": 15.42
+   "pnl_est": -1.8
   },
   {
    "date": "2026-12-28",
@@ -929,16 +1435,16 @@
     "buffer_sd": 0.65,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -0.6
+    "pnl": -15.38
    },
-   "sessions": 1,
-   "last_close": 49.92,
-   "min_close": 49.92,
+   "sessions": 2,
+   "last_close": 49.1,
+   "min_close": 49.1,
    "touched_strike": false,
-   "move": 0.0013,
-   "worst_move": 0.0013,
+   "move": -0.0151,
+   "worst_move": -0.0151,
    "status": "otm",
-   "pnl_est": -0.27
+   "pnl_est": -19.39
   },
   {
    "date": "2026-12-28",
@@ -977,16 +1483,16 @@
     "buffer_sd": 0.8,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -6.63
+    "pnl": -35.63
    },
-   "sessions": 1,
-   "last_close": 73.83,
-   "min_close": 73.83,
+   "sessions": 2,
+   "last_close": 72.07,
+   "min_close": 72.07,
    "touched_strike": false,
-   "move": -0.003,
-   "worst_move": -0.003,
+   "move": -0.0267,
+   "worst_move": -0.0267,
    "status": "otm",
-   "pnl_est": -8.18
+   "pnl_est": -51.91
   },
   {
    "date": "2026-12-28",
@@ -1025,16 +1531,16 @@
     "buffer_sd": 0.7,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 39.86
+    "pnl": 69.39
    },
-   "sessions": 1,
-   "last_close": 357.63,
-   "min_close": 357.63,
+   "sessions": 2,
+   "last_close": 357.18,
+   "min_close": 357.18,
    "touched_strike": false,
-   "move": 0.0062,
-   "worst_move": 0.0062,
+   "move": 0.005,
+   "worst_move": 0.005,
    "status": "otm",
-   "pnl_est": 57.39
+   "pnl_est": 90.59
   },
   {
    "date": "2026-12-28",
@@ -1073,16 +1579,16 @@
     "buffer_sd": 0.75,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -2.85
+    "pnl": -44.11
    },
-   "sessions": 1,
-   "last_close": 252.0,
-   "min_close": 252.0,
+   "sessions": 2,
+   "last_close": 248.2,
+   "min_close": 248.2,
    "touched_strike": false,
-   "move": 0.0006,
-   "worst_move": 0.0006,
+   "move": -0.0145,
+   "worst_move": -0.0145,
    "status": "otm",
-   "pnl_est": -0.94
+   "pnl_est": -66.34
   },
   {
    "date": "2026-12-28",
@@ -1121,16 +1627,16 @@
     "buffer_sd": 0.59,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -1.36
+    "pnl": 2.27
    },
-   "sessions": 1,
-   "last_close": 26.5,
-   "min_close": 26.5,
+   "sessions": 2,
+   "last_close": 26.47,
+   "min_close": 26.47,
    "touched_strike": false,
-   "move": -0.0017,
-   "worst_move": -0.0017,
+   "move": -0.0028,
+   "worst_move": -0.0028,
    "status": "otm",
-   "pnl_est": -2.95
+   "pnl_est": 0.92
   },
   {
    "date": "2026-12-28",
@@ -1169,16 +1675,16 @@
     "buffer_sd": 0.62,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -1.35
+    "pnl": -72.92
    },
-   "sessions": 1,
-   "last_close": 154.16,
-   "min_close": 154.16,
+   "sessions": 2,
+   "last_close": 150.34,
+   "min_close": 150.34,
    "touched_strike": false,
-   "move": 0.0005,
-   "worst_move": 0.0005,
+   "move": -0.0243,
+   "worst_move": -0.0243,
    "status": "otm",
-   "pnl_est": -2.19
+   "pnl_est": -93.09
   },
   {
    "date": "2026-12-24",
@@ -1217,16 +1723,16 @@
     "buffer_sd": 0.62,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 14.3
+    "pnl": -5.33
    },
-   "sessions": 2,
-   "last_close": 54.01,
-   "min_close": 54.01,
+   "sessions": 3,
+   "last_close": 53.01,
+   "min_close": 53.01,
    "touched_strike": false,
-   "move": -0.0086,
-   "worst_move": -0.0086,
+   "move": -0.027,
+   "worst_move": -0.027,
    "status": "otm",
-   "pnl_est": 12.72
+   "pnl_est": -10.21
   },
   {
    "date": "2026-12-24",
@@ -1265,16 +1771,16 @@
     "buffer_sd": 0.56,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 41.28
+    "pnl": 25.44
    },
-   "sessions": 2,
-   "last_close": 87.7,
-   "min_close": 87.46,
+   "sessions": 3,
+   "last_close": 86.52,
+   "min_close": 86.52,
    "touched_strike": false,
-   "move": -0.0067,
-   "worst_move": -0.0094,
+   "move": -0.02,
+   "worst_move": -0.02,
    "status": "otm",
-   "pnl_est": 40.68
+   "pnl_est": 18.92
   },
   {
    "date": "2026-12-24",
@@ -1313,16 +1819,16 @@
     "buffer_sd": 0.61,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -16.04
+    "pnl": -23.85
    },
-   "sessions": 2,
-   "last_close": 26.73,
-   "min_close": 26.73,
+   "sessions": 3,
+   "last_close": 26.34,
+   "min_close": 26.34,
    "touched_strike": false,
-   "move": -0.0366,
-   "worst_move": -0.0366,
+   "move": -0.0506,
+   "worst_move": -0.0506,
    "status": "otm",
-   "pnl_est": -19.94
+   "pnl_est": -30.2
   },
   {
    "date": "2026-12-24",
@@ -1361,16 +1867,16 @@
     "buffer_sd": 0.83,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -15.85
+    "pnl": -15.61
    },
-   "sessions": 2,
-   "last_close": 54.21,
-   "min_close": 54.21,
-   "touched_strike": false,
-   "move": -0.0462,
-   "worst_move": -0.0462,
-   "status": "otm",
-   "pnl_est": -33.12
+   "sessions": 3,
+   "last_close": 53.67,
+   "min_close": 53.67,
+   "touched_strike": true,
+   "move": -0.0556,
+   "worst_move": -0.0556,
+   "status": "below_strike",
+   "pnl_est": -39.76
   },
   {
    "date": "2026-12-24",
@@ -1397,14 +1903,14 @@
    "buffer_sd": 0.62,
    "thin": false,
    "alt": null,
-   "sessions": 2,
-   "last_close": 112.08,
-   "min_close": 112.08,
-   "touched_strike": false,
-   "move": -0.0302,
-   "worst_move": -0.0302,
-   "status": "otm",
-   "pnl_est": -48.32
+   "sessions": 3,
+   "last_close": 107.67,
+   "min_close": 107.67,
+   "touched_strike": true,
+   "move": -0.0684,
+   "worst_move": -0.0684,
+   "status": "below_strike",
+   "pnl_est": -208.54
   },
   {
    "date": "2026-12-24",
@@ -1443,16 +1949,16 @@
     "buffer_sd": 0.72,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 18.14
+    "pnl": -38.65
    },
-   "sessions": 2,
-   "last_close": 117.71,
-   "min_close": 117.71,
-   "touched_strike": false,
-   "move": -0.0195,
-   "worst_move": -0.0195,
-   "status": "otm",
-   "pnl_est": 12.04
+   "sessions": 3,
+   "last_close": 115.26,
+   "min_close": 115.26,
+   "touched_strike": true,
+   "move": -0.0399,
+   "worst_move": -0.0399,
+   "status": "below_strike",
+   "pnl_est": -67.43
   },
   {
    "date": "2026-12-24",
@@ -1479,14 +1985,14 @@
    "buffer_sd": 0.52,
    "thin": true,
    "alt": null,
-   "sessions": 2,
-   "last_close": 79.62,
+   "sessions": 3,
+   "last_close": 80.25,
    "min_close": 79.62,
    "touched_strike": false,
-   "move": -0.0055,
+   "move": 0.0023,
    "worst_move": -0.0055,
    "status": "otm",
-   "pnl_est": 29.58
+   "pnl_est": 54.93
   },
   {
    "date": "2026-12-24",
@@ -1525,16 +2031,16 @@
     "buffer_sd": 0.64,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 48.33
+    "pnl": 0.25
    },
-   "sessions": 2,
-   "last_close": 93.86,
-   "min_close": 93.86,
+   "sessions": 3,
+   "last_close": 91.11,
+   "min_close": 91.11,
    "touched_strike": false,
-   "move": -0.0226,
-   "worst_move": -0.0226,
+   "move": -0.0512,
+   "worst_move": -0.0512,
    "status": "otm",
-   "pnl_est": 47.81
+   "pnl_est": -17.24
   },
   {
    "date": "2026-12-24",
@@ -1561,14 +2067,14 @@
    "buffer_sd": 0.69,
    "thin": false,
    "alt": null,
-   "sessions": 2,
-   "last_close": 161.91,
-   "min_close": 160.61,
+   "sessions": 3,
+   "last_close": 159.62,
+   "min_close": 159.62,
    "touched_strike": false,
-   "move": 0.0006,
-   "worst_move": -0.0074,
+   "move": -0.0135,
+   "worst_move": -0.0135,
    "status": "otm",
-   "pnl_est": 67.35
+   "pnl_est": 39.24
   },
   {
    "date": "2026-12-24",
@@ -1595,14 +2101,14 @@
    "buffer_sd": 0.58,
    "thin": true,
    "alt": null,
-   "sessions": 2,
-   "last_close": 234.82,
+   "sessions": 3,
+   "last_close": 251.0,
    "min_close": 234.82,
    "touched_strike": true,
-   "move": -0.0753,
+   "move": -0.0116,
    "worst_move": -0.0753,
-   "status": "below_breakeven",
-   "pnl_est": -486.25
+   "status": "otm",
+   "pnl_est": 251.05
   },
   {
    "date": "2026-12-24",
@@ -1629,14 +2135,14 @@
    "buffer_sd": 0.71,
    "thin": false,
    "alt": null,
-   "sessions": 2,
-   "last_close": 29.57,
+   "sessions": 3,
+   "last_close": 32.05,
    "min_close": 29.57,
    "touched_strike": false,
-   "move": -0.0495,
+   "move": 0.0302,
    "worst_move": -0.0495,
    "status": "otm",
-   "pnl_est": -18.84
+   "pnl_est": 33.06
   },
   {
    "date": "2026-12-24",
@@ -1675,16 +2181,16 @@
     "buffer_sd": 0.63,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -13.31
+    "pnl": -32.33
    },
-   "sessions": 2,
-   "last_close": 49.92,
-   "min_close": 49.92,
+   "sessions": 3,
+   "last_close": 49.1,
+   "min_close": 49.1,
    "touched_strike": false,
-   "move": -0.0242,
-   "worst_move": -0.0242,
+   "move": -0.0402,
+   "worst_move": -0.0402,
    "status": "otm",
-   "pnl_est": -19.52
+   "pnl_est": -43.6
   },
   {
    "date": "2026-12-24",
@@ -1723,16 +2229,16 @@
     "buffer_sd": 0.64,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -31.5
+    "pnl": -83.62
    },
-   "sessions": 2,
-   "last_close": 73.83,
-   "min_close": 73.83,
+   "sessions": 3,
+   "last_close": 72.07,
+   "min_close": 72.07,
    "touched_strike": false,
-   "move": -0.033,
-   "worst_move": -0.033,
+   "move": -0.0561,
+   "worst_move": -0.0561,
    "status": "otm",
-   "pnl_est": -39.63
+   "pnl_est": -101.74
   },
   {
    "date": "2026-12-24",
@@ -1759,14 +2265,14 @@
    "buffer_sd": 0.62,
    "thin": false,
    "alt": null,
-   "sessions": 2,
-   "last_close": 93.34,
-   "min_close": 93.34,
-   "touched_strike": false,
-   "move": -0.0177,
-   "worst_move": -0.0177,
-   "status": "otm",
-   "pnl_est": 44.92
+   "sessions": 3,
+   "last_close": 89.53,
+   "min_close": 89.53,
+   "touched_strike": true,
+   "move": -0.0578,
+   "worst_move": -0.0578,
+   "status": "below_strike",
+   "pnl_est": -63.28
   },
   {
    "date": "2026-12-24",
@@ -1793,14 +2299,14 @@
    "buffer_sd": 0.69,
    "thin": false,
    "alt": null,
-   "sessions": 2,
-   "last_close": 46.28,
-   "min_close": 46.28,
+   "sessions": 3,
+   "last_close": 45.03,
+   "min_close": 45.03,
    "touched_strike": false,
-   "move": -0.0346,
-   "worst_move": -0.0346,
+   "move": -0.0607,
+   "worst_move": -0.0607,
    "status": "otm",
-   "pnl_est": 1.97
+   "pnl_est": -28.08
   },
   {
    "date": "2026-12-24",
@@ -1827,14 +2333,14 @@
    "buffer_sd": 0.66,
    "thin": false,
    "alt": null,
-   "sessions": 2,
-   "last_close": 98.08,
-   "min_close": 98.08,
+   "sessions": 3,
+   "last_close": 96.4,
+   "min_close": 96.4,
    "touched_strike": false,
-   "move": -0.0364,
-   "worst_move": -0.0364,
+   "move": -0.0529,
+   "worst_move": -0.0529,
    "status": "otm",
-   "pnl_est": -2.93
+   "pnl_est": -31.68
   },
   {
    "date": "2026-12-24",
@@ -1873,16 +2379,16 @@
     "buffer_sd": 0.68,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 94.77
+    "pnl": 4.05
    },
-   "sessions": 2,
-   "last_close": 214.14,
-   "min_close": 212.42,
+   "sessions": 3,
+   "last_close": 208.51,
+   "min_close": 208.51,
    "touched_strike": false,
-   "move": -0.006,
-   "worst_move": -0.0139,
+   "move": -0.0321,
+   "worst_move": -0.0321,
    "status": "otm",
-   "pnl_est": 111.31
+   "pnl_est": -13.53
   },
   {
    "date": "2026-12-24",
@@ -1921,16 +2427,16 @@
     "buffer_sd": 0.66,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -19.86
+    "pnl": -14.85
    },
-   "sessions": 2,
-   "last_close": 26.5,
-   "min_close": 26.5,
+   "sessions": 3,
+   "last_close": 26.47,
+   "min_close": 26.47,
    "touched_strike": false,
-   "move": -0.0529,
-   "worst_move": -0.0529,
+   "move": -0.054,
+   "worst_move": -0.054,
    "status": "otm",
-   "pnl_est": -31.78
+   "pnl_est": -26.54
   },
   {
    "date": "2026-12-24",
@@ -1969,16 +2475,16 @@
     "buffer_sd": 0.61,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 86.59
+    "pnl": 31.3
    },
-   "sessions": 2,
-   "last_close": 154.16,
-   "min_close": 154.16,
+   "sessions": 3,
+   "last_close": 150.34,
+   "min_close": 150.34,
    "touched_strike": false,
-   "move": -0.0175,
-   "worst_move": -0.0175,
+   "move": -0.0419,
+   "worst_move": -0.0419,
    "status": "otm",
-   "pnl_est": 86.04
+   "pnl_est": 2.25
   },
   {
    "date": "2026-12-23",
@@ -2017,16 +2523,16 @@
     "buffer_sd": 0.69,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 46.32
+    "pnl": 38.17
    },
-   "sessions": 3,
-   "last_close": 54.01,
-   "min_close": 53.72,
+   "sessions": 4,
+   "last_close": 53.01,
+   "min_close": 53.01,
    "touched_strike": false,
-   "move": 0.0192,
-   "worst_move": 0.0138,
+   "move": 0.0004,
+   "worst_move": 0.0004,
    "status": "otm",
-   "pnl_est": 61.63
+   "pnl_est": 46.2
   },
   {
    "date": "2026-12-23",
@@ -2065,16 +2571,16 @@
     "buffer_sd": 0.56,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 95.48
+    "pnl": 82.55
    },
-   "sessions": 3,
-   "last_close": 39.64,
-   "min_close": 38.77,
+   "sessions": 4,
+   "last_close": 37.2,
+   "min_close": 37.2,
    "touched_strike": false,
-   "move": 0.0357,
-   "worst_move": 0.013,
+   "move": -0.028,
+   "worst_move": -0.028,
    "status": "otm",
-   "pnl_est": 111.22
+   "pnl_est": 88.73
   },
   {
    "date": "2026-12-23",
@@ -2113,16 +2619,16 @@
     "buffer_sd": 0.61,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 8.94
+    "pnl": 3.43
    },
-   "sessions": 3,
-   "last_close": 26.73,
-   "min_close": 26.73,
+   "sessions": 4,
+   "last_close": 26.34,
+   "min_close": 26.34,
    "touched_strike": false,
-   "move": -0.0107,
-   "worst_move": -0.0107,
+   "move": -0.0252,
+   "worst_move": -0.0252,
    "status": "otm",
-   "pnl_est": 9.03
+   "pnl_est": 0.73
   },
   {
    "date": "2026-12-23",
@@ -2149,14 +2655,14 @@
    "buffer_sd": 0.44,
    "thin": true,
    "alt": null,
-   "sessions": 3,
-   "last_close": 54.21,
-   "min_close": 54.21,
+   "sessions": 4,
+   "last_close": 53.67,
+   "min_close": 53.67,
    "touched_strike": false,
-   "move": -0.046,
-   "worst_move": -0.046,
+   "move": -0.0554,
+   "worst_move": -0.0554,
    "status": "otm",
-   "pnl_est": -44.33
+   "pnl_est": -54.7
   },
   {
    "date": "2026-12-23",
@@ -2183,14 +2689,14 @@
    "buffer_sd": 0.68,
    "thin": false,
    "alt": null,
-   "sessions": 3,
-   "last_close": 112.08,
-   "min_close": 112.08,
-   "touched_strike": false,
-   "move": -0.031,
-   "worst_move": -0.031,
-   "status": "otm",
-   "pnl_est": 2.81
+   "sessions": 4,
+   "last_close": 107.67,
+   "min_close": 107.67,
+   "touched_strike": true,
+   "move": -0.0692,
+   "worst_move": -0.0692,
+   "status": "below_breakeven",
+   "pnl_est": -187.64
   },
   {
    "date": "2026-12-23",
@@ -2229,16 +2735,16 @@
     "buffer_sd": 0.68,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 81.28
+    "pnl": 65.69
    },
-   "sessions": 3,
-   "last_close": 117.71,
-   "min_close": 117.71,
+   "sessions": 4,
+   "last_close": 115.26,
+   "min_close": 115.26,
    "touched_strike": false,
-   "move": 0.0029,
-   "worst_move": 0.0029,
+   "move": -0.018,
+   "worst_move": -0.018,
    "status": "otm",
-   "pnl_est": 92.23
+   "pnl_est": 66.69
   },
   {
    "date": "2026-12-23",
@@ -2277,16 +2783,16 @@
     "buffer_sd": 0.79,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 91.46
+    "pnl": 85.92
    },
-   "sessions": 3,
-   "last_close": 93.86,
-   "min_close": 93.86,
+   "sessions": 4,
+   "last_close": 91.11,
+   "min_close": 91.11,
    "touched_strike": false,
-   "move": -0.0024,
-   "worst_move": -0.0024,
+   "move": -0.0317,
+   "worst_move": -0.0317,
    "status": "otm",
-   "pnl_est": 121.55
+   "pnl_est": 97.7
   },
   {
    "date": "2026-12-23",
@@ -2325,16 +2831,16 @@
     "buffer_sd": 0.6,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 100.08
+    "pnl": 70.69
    },
-   "sessions": 3,
-   "last_close": 161.91,
-   "min_close": 160.61,
+   "sessions": 4,
+   "last_close": 159.62,
+   "min_close": 159.62,
    "touched_strike": false,
-   "move": 0.0076,
-   "worst_move": -0.0005,
+   "move": -0.0066,
+   "worst_move": -0.0066,
    "status": "otm",
-   "pnl_est": 122.91
+   "pnl_est": 79.74
   },
   {
    "date": "2026-12-23",
@@ -2361,14 +2867,14 @@
    "buffer_sd": 0.62,
    "thin": false,
    "alt": null,
-   "sessions": 3,
-   "last_close": 234.82,
+   "sessions": 4,
+   "last_close": 251.0,
    "min_close": 234.82,
    "touched_strike": false,
-   "move": -0.0446,
+   "move": 0.0213,
    "worst_move": -0.0446,
    "status": "otm",
-   "pnl_est": -14.01
+   "pnl_est": 341.97
   },
   {
    "date": "2026-12-23",
@@ -2407,16 +2913,16 @@
     "buffer_sd": 0.61,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -3.24
+    "pnl": 47.71
    },
-   "sessions": 3,
-   "last_close": 29.57,
+   "sessions": 4,
+   "last_close": 32.05,
    "min_close": 29.57,
    "touched_strike": false,
-   "move": -0.0492,
+   "move": 0.0306,
    "worst_move": -0.0492,
    "status": "otm",
-   "pnl_est": -10.59
+   "pnl_est": 59.03
   },
   {
    "date": "2026-12-23",
@@ -2443,14 +2949,14 @@
    "buffer_sd": 0.45,
    "thin": true,
    "alt": null,
-   "sessions": 3,
-   "last_close": 58.44,
+   "sessions": 4,
+   "last_close": 57.5,
    "min_close": 57.07,
    "touched_strike": false,
-   "move": 0.0349,
+   "move": 0.0182,
    "worst_move": 0.0106,
    "status": "otm",
-   "pnl_est": 77.47
+   "pnl_est": 64.21
   },
   {
    "date": "2026-12-23",
@@ -2489,16 +2995,16 @@
     "buffer_sd": 0.69,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 20.17
+    "pnl": 8.61
    },
-   "sessions": 3,
-   "last_close": 49.92,
-   "min_close": 49.92,
+   "sessions": 4,
+   "last_close": 49.1,
+   "min_close": 49.1,
    "touched_strike": false,
-   "move": -0.001,
-   "worst_move": -0.001,
+   "move": -0.0174,
+   "worst_move": -0.0174,
    "status": "otm",
-   "pnl_est": 22.01
+   "pnl_est": 6.76
   },
   {
    "date": "2026-12-23",
@@ -2537,16 +3043,16 @@
     "buffer_sd": 0.61,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -0.92
+    "pnl": -44.7
    },
-   "sessions": 3,
-   "last_close": 73.83,
-   "min_close": 73.83,
+   "sessions": 4,
+   "last_close": 72.07,
+   "min_close": 72.07,
    "touched_strike": false,
-   "move": -0.0246,
-   "worst_move": -0.0246,
+   "move": -0.0478,
+   "worst_move": -0.0478,
    "status": "otm",
-   "pnl_est": -5.09
+   "pnl_est": -57.5
   },
   {
    "date": "2026-12-23",
@@ -2585,16 +3091,16 @@
     "buffer_sd": 0.62,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 199.24
+    "pnl": 230.19
    },
-   "sessions": 3,
-   "last_close": 357.63,
-   "min_close": 357.63,
+   "sessions": 4,
+   "last_close": 357.18,
+   "min_close": 357.18,
    "touched_strike": false,
-   "move": 0.0048,
-   "worst_move": 0.0048,
+   "move": 0.0036,
+   "worst_move": 0.0036,
    "status": "otm",
-   "pnl_est": 236.48
+   "pnl_est": 270.71
   },
   {
    "date": "2026-12-23",
@@ -2633,16 +3139,16 @@
     "buffer_sd": 0.71,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 46.08
+    "pnl": -16.61
    },
-   "sessions": 3,
-   "last_close": 93.34,
-   "min_close": 93.34,
+   "sessions": 4,
+   "last_close": 89.53,
+   "min_close": 89.53,
    "touched_strike": false,
-   "move": -0.0016,
-   "worst_move": -0.0016,
+   "move": -0.0424,
+   "worst_move": -0.0424,
    "status": "otm",
-   "pnl_est": 48.93
+   "pnl_est": -51.91
   },
   {
    "date": "2026-12-23",
@@ -2669,14 +3175,14 @@
    "buffer_sd": 0.68,
    "thin": false,
    "alt": null,
-   "sessions": 3,
-   "last_close": 46.28,
-   "min_close": 46.28,
+   "sessions": 4,
+   "last_close": 45.03,
+   "min_close": 45.03,
    "touched_strike": false,
-   "move": 0.0006,
-   "worst_move": 0.0006,
+   "move": -0.0264,
+   "worst_move": -0.0264,
    "status": "otm",
-   "pnl_est": 45.83
+   "pnl_est": 39.91
   },
   {
    "date": "2026-12-23",
@@ -2715,16 +3221,16 @@
     "buffer_sd": 0.71,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 56.48
+    "pnl": 38.39
    },
-   "sessions": 3,
-   "last_close": 98.08,
-   "min_close": 98.08,
+   "sessions": 4,
+   "last_close": 96.4,
+   "min_close": 96.4,
    "touched_strike": false,
-   "move": 0.004,
-   "worst_move": 0.004,
+   "move": -0.0132,
+   "worst_move": -0.0132,
    "status": "otm",
-   "pnl_est": 74.62
+   "pnl_est": 41.95
   },
   {
    "date": "2026-12-23",
@@ -2751,14 +3257,14 @@
    "buffer_sd": 0.52,
    "thin": true,
    "alt": null,
-   "sessions": 3,
-   "last_close": 252.0,
-   "min_close": 252.0,
+   "sessions": 4,
+   "last_close": 248.2,
+   "min_close": 248.2,
    "touched_strike": false,
-   "move": -0.0034,
-   "worst_move": -0.0034,
+   "move": -0.0184,
+   "worst_move": -0.0184,
    "status": "otm",
-   "pnl_est": 257.7
+   "pnl_est": 256.79
   },
   {
    "date": "2026-12-23",
@@ -2797,16 +3303,16 @@
     "buffer_sd": 0.64,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 57.13
+    "pnl": 60.78
    },
-   "sessions": 3,
-   "last_close": 266.31,
-   "min_close": 266.31,
+   "sessions": 4,
+   "last_close": 264.99,
+   "min_close": 264.99,
    "touched_strike": false,
-   "move": -0.011,
-   "worst_move": -0.011,
+   "move": -0.0159,
+   "worst_move": -0.0159,
    "status": "otm",
-   "pnl_est": 41.86
+   "pnl_est": 39.04
   },
   {
    "date": "2026-12-23",
@@ -2845,16 +3351,16 @@
     "buffer_sd": 0.8,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 187.89
+    "pnl": 179.55
    },
-   "sessions": 3,
-   "last_close": 214.14,
-   "min_close": 212.42,
+   "sessions": 4,
+   "last_close": 208.51,
+   "min_close": 208.51,
    "touched_strike": false,
-   "move": 0.0048,
-   "worst_move": -0.0033,
+   "move": -0.0217,
+   "worst_move": -0.0217,
    "status": "otm",
-   "pnl_est": 251.15
+   "pnl_est": 219.01
   },
   {
    "date": "2026-12-23",
@@ -2881,14 +3387,14 @@
    "buffer_sd": 0.51,
    "thin": true,
    "alt": null,
-   "sessions": 3,
-   "last_close": 26.5,
-   "min_close": 26.5,
+   "sessions": 4,
+   "last_close": 26.47,
+   "min_close": 26.47,
    "touched_strike": true,
-   "move": -0.0808,
-   "worst_move": -0.0808,
+   "move": -0.0819,
+   "worst_move": -0.0819,
    "status": "below_strike",
-   "pnl_est": -45.5
+   "pnl_est": -33.3
   },
   {
    "date": "2026-12-23",
@@ -2927,16 +3433,16 @@
     "buffer_sd": 0.64,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 200.67
+    "pnl": 195.57
    },
-   "sessions": 3,
-   "last_close": 154.16,
-   "min_close": 152.91,
+   "sessions": 4,
+   "last_close": 150.34,
+   "min_close": 150.34,
    "touched_strike": false,
-   "move": 0.0112,
-   "worst_move": 0.003,
+   "move": -0.0139,
+   "worst_move": -0.0139,
    "status": "otm",
-   "pnl_est": 234.26
+   "pnl_est": 221.42
   },
   {
    "date": "2026-12-22",
@@ -2975,16 +3481,16 @@
     "buffer_sd": 0.72,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 184.87
+    "pnl": 149.66
    },
-   "sessions": 4,
-   "last_close": 187.58,
+   "sessions": 5,
+   "last_close": 183.45,
    "min_close": 181.71,
    "touched_strike": false,
-   "move": 0.0415,
+   "move": 0.0186,
    "worst_move": 0.0089,
    "status": "otm",
-   "pnl_est": 239.6
+   "pnl_est": 187.31
   },
   {
    "date": "2026-12-22",
@@ -3023,16 +3529,16 @@
     "buffer_sd": 0.66,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 73.6
+    "pnl": 69.31
    },
-   "sessions": 4,
-   "last_close": 54.01,
+   "sessions": 5,
+   "last_close": 53.01,
    "min_close": 52.08,
    "touched_strike": false,
-   "move": 0.0536,
+   "move": 0.0341,
    "worst_move": 0.016,
    "status": "otm",
-   "pnl_est": 98.4
+   "pnl_est": 89.87
   },
   {
    "date": "2026-12-22",
@@ -3071,16 +3577,16 @@
     "buffer_sd": 0.55,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 124.28
+    "pnl": 120.64
    },
-   "sessions": 4,
-   "last_close": 39.64,
-   "min_close": 38.15,
+   "sessions": 5,
+   "last_close": 37.2,
+   "min_close": 37.2,
    "touched_strike": false,
-   "move": 0.0762,
-   "worst_move": 0.0357,
+   "move": 0.0099,
+   "worst_move": 0.0099,
    "status": "otm",
-   "pnl_est": 145.13
+   "pnl_est": 137.3
   },
   {
    "date": "2026-12-22",
@@ -3119,16 +3625,16 @@
     "buffer_sd": 0.65,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 127.59
+    "pnl": 133.14
    },
-   "sessions": 4,
-   "last_close": 87.7,
+   "sessions": 5,
+   "last_close": 86.52,
    "min_close": 86.34,
    "touched_strike": false,
-   "move": 0.0227,
+   "move": 0.0089,
    "worst_move": 0.0068,
    "status": "otm",
-   "pnl_est": 149.26
+   "pnl_est": 155.92
   },
   {
    "date": "2026-12-22",
@@ -3155,14 +3661,14 @@
    "buffer_sd": 0.41,
    "thin": true,
    "alt": null,
-   "sessions": 4,
-   "last_close": 109.57,
-   "min_close": 109.57,
+   "sessions": 5,
+   "last_close": 107.05,
+   "min_close": 107.05,
    "touched_strike": false,
-   "move": -0.0409,
-   "worst_move": -0.0409,
+   "move": -0.0629,
+   "worst_move": -0.0629,
    "status": "otm",
-   "pnl_est": -66.76
+   "pnl_est": -145.57
   },
   {
    "date": "2026-12-22",
@@ -3189,14 +3695,14 @@
    "buffer_sd": 0.45,
    "thin": true,
    "alt": null,
-   "sessions": 4,
-   "last_close": 26.73,
+   "sessions": 5,
+   "last_close": 26.34,
    "min_close": 25.98,
    "touched_strike": false,
-   "move": 0.0397,
+   "move": 0.0245,
    "worst_move": 0.0105,
    "status": "otm",
-   "pnl_est": 43.66
+   "pnl_est": 40.6
   },
   {
    "date": "2026-12-22",
@@ -3235,16 +3741,16 @@
     "buffer_sd": 0.73,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 22.15
+    "pnl": 28.45
    },
-   "sessions": 4,
-   "last_close": 54.21,
-   "min_close": 54.21,
+   "sessions": 5,
+   "last_close": 53.67,
+   "min_close": 53.67,
    "touched_strike": false,
-   "move": -0.0399,
-   "worst_move": -0.0399,
+   "move": -0.0494,
+   "worst_move": -0.0494,
    "status": "otm",
-   "pnl_est": 16.01
+   "pnl_est": 19.47
   },
   {
    "date": "2026-12-22",
@@ -3283,16 +3789,16 @@
     "buffer_sd": 0.76,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 124.15
+    "pnl": 111.56
    },
-   "sessions": 4,
-   "last_close": 137.76,
-   "min_close": 136.57,
+   "sessions": 5,
+   "last_close": 135.64,
+   "min_close": 135.64,
    "touched_strike": false,
-   "move": 0.0353,
-   "worst_move": 0.0264,
+   "move": 0.0194,
+   "worst_move": 0.0194,
    "status": "otm",
-   "pnl_est": 163.69
+   "pnl_est": 142.18
   },
   {
    "date": "2026-12-22",
@@ -3331,16 +3837,16 @@
     "buffer_sd": 0.73,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 97.31
+    "pnl": 92.0
    },
-   "sessions": 4,
-   "last_close": 117.71,
-   "min_close": 117.71,
+   "sessions": 5,
+   "last_close": 115.26,
+   "min_close": 115.26,
    "touched_strike": false,
-   "move": 0.0083,
-   "worst_move": 0.0083,
+   "move": -0.0127,
+   "worst_move": -0.0127,
    "status": "otm",
-   "pnl_est": 122.54
+   "pnl_est": 105.88
   },
   {
    "date": "2026-12-22",
@@ -3367,14 +3873,14 @@
    "buffer_sd": 0.52,
    "thin": true,
    "alt": null,
-   "sessions": 4,
-   "last_close": 79.62,
+   "sessions": 5,
+   "last_close": 80.25,
    "min_close": 78.08,
    "touched_strike": false,
-   "move": 0.0217,
+   "move": 0.0298,
    "worst_move": 0.0019,
    "status": "otm",
-   "pnl_est": 88.12
+   "pnl_est": 96.55
   },
   {
    "date": "2026-12-22",
@@ -3413,16 +3919,16 @@
     "buffer_sd": 0.71,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 95.62
+    "pnl": 69.73
    },
-   "sessions": 4,
-   "last_close": 93.86,
-   "min_close": 93.03,
+   "sessions": 5,
+   "last_close": 91.11,
+   "min_close": 91.11,
    "touched_strike": false,
-   "move": 0.0118,
-   "worst_move": 0.0029,
+   "move": -0.0178,
+   "worst_move": -0.0178,
    "status": "otm",
-   "pnl_est": 127.94
+   "pnl_est": 77.84
   },
   {
    "date": "2026-12-22",
@@ -3461,16 +3967,16 @@
     "buffer_sd": 0.73,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -68.03
+    "pnl": 12.74
    },
-   "sessions": 4,
-   "last_close": 29.57,
+   "sessions": 5,
+   "last_close": 32.05,
    "min_close": 29.57,
    "touched_strike": true,
-   "move": -0.105,
+   "move": -0.03,
    "worst_move": -0.105,
-   "status": "below_strike",
-   "pnl_est": -93.47
+   "status": "otm",
+   "pnl_est": 10.6
   },
   {
    "date": "2026-12-22",
@@ -3509,16 +4015,16 @@
     "buffer_sd": 0.7,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 66.89
+    "pnl": 67.68
    },
-   "sessions": 4,
-   "last_close": 58.44,
+   "sessions": 5,
+   "last_close": 57.5,
    "min_close": 56.87,
    "touched_strike": false,
-   "move": 0.048,
+   "move": 0.0311,
    "worst_move": 0.0198,
    "status": "otm",
-   "pnl_est": 89.29
+   "pnl_est": 90.47
   },
   {
    "date": "2026-12-22",
@@ -3545,14 +4051,14 @@
    "buffer_sd": 0.68,
    "thin": false,
    "alt": null,
-   "sessions": 4,
-   "last_close": 49.92,
+   "sessions": 5,
+   "last_close": 49.1,
    "min_close": 48.53,
    "touched_strike": false,
-   "move": 0.0449,
+   "move": 0.0277,
    "worst_move": 0.0158,
    "status": "otm",
-   "pnl_est": 50.28
+   "pnl_est": 50.67
   },
   {
    "date": "2026-12-22",
@@ -3591,16 +4097,16 @@
     "buffer_sd": 0.83,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 68.4
+    "pnl": 91.68
    },
-   "sessions": 4,
-   "last_close": 85.35,
+   "sessions": 5,
+   "last_close": 87.39,
    "min_close": 84.53,
    "touched_strike": false,
-   "move": 0.0266,
+   "move": 0.0511,
    "worst_move": 0.0167,
    "status": "otm",
-   "pnl_est": 108.75
+   "pnl_est": 153.11
   },
   {
    "date": "2026-12-22",
@@ -3627,14 +4133,14 @@
    "buffer_sd": 0.55,
    "thin": true,
    "alt": null,
-   "sessions": 4,
-   "last_close": 147.53,
-   "min_close": 143.93,
+   "sessions": 5,
+   "last_close": 143.66,
+   "min_close": 143.66,
    "touched_strike": false,
-   "move": 0.024,
-   "worst_move": -0.001,
+   "move": -0.0028,
+   "worst_move": -0.0028,
    "status": "otm",
-   "pnl_est": 152.9
+   "pnl_est": 92.5
   },
   {
    "date": "2026-12-22",
@@ -3673,16 +4179,16 @@
     "buffer_sd": 0.7,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 403.86
+    "pnl": 415.19
    },
-   "sessions": 4,
-   "last_close": 357.63,
+   "sessions": 5,
+   "last_close": 357.18,
    "min_close": 348.72,
    "touched_strike": false,
-   "move": 0.0444,
+   "move": 0.0431,
    "worst_move": 0.0184,
    "status": "otm",
-   "pnl_est": 539.79
+   "pnl_est": 564.85
   },
   {
    "date": "2026-12-22",
@@ -3709,14 +4215,14 @@
    "buffer_sd": 0.47,
    "thin": true,
    "alt": null,
-   "sessions": 4,
-   "last_close": 93.34,
-   "min_close": 93.31,
+   "sessions": 5,
+   "last_close": 89.53,
+   "min_close": 89.53,
    "touched_strike": false,
-   "move": 0.0127,
-   "worst_move": 0.0124,
+   "move": -0.0286,
+   "worst_move": -0.0286,
    "status": "otm",
-   "pnl_est": 111.19
+   "pnl_est": 28.81
   },
   {
    "date": "2026-12-22",
@@ -3743,14 +4249,14 @@
    "buffer_sd": 0.63,
    "thin": false,
    "alt": null,
-   "sessions": 4,
-   "last_close": 46.28,
-   "min_close": 46.28,
+   "sessions": 5,
+   "last_close": 45.03,
+   "min_close": 45.03,
    "touched_strike": false,
-   "move": 0.0282,
-   "worst_move": 0.0282,
+   "move": 0.0004,
+   "worst_move": 0.0004,
    "status": "otm",
-   "pnl_est": 60.42
+   "pnl_est": 58.83
   },
   {
    "date": "2026-12-22",
@@ -3789,16 +4295,16 @@
     "buffer_sd": 0.77,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 103.44
+    "pnl": 94.96
    },
-   "sessions": 4,
-   "last_close": 98.08,
-   "min_close": 97.08,
+   "sessions": 5,
+   "last_close": 96.4,
+   "min_close": 96.4,
    "touched_strike": false,
-   "move": 0.0501,
-   "worst_move": 0.0394,
+   "move": 0.0321,
+   "worst_move": 0.0321,
    "status": "otm",
-   "pnl_est": 157.39
+   "pnl_est": 139.73
   },
   {
    "date": "2026-12-22",
@@ -3837,16 +4343,16 @@
     "buffer_sd": 0.72,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 257.64
+    "pnl": 233.87
    },
-   "sessions": 4,
-   "last_close": 252.0,
-   "min_close": 248.63,
+   "sessions": 5,
+   "last_close": 248.2,
+   "min_close": 248.2,
    "touched_strike": false,
-   "move": 0.0313,
-   "worst_move": 0.0176,
+   "move": 0.0158,
+   "worst_move": 0.0158,
    "status": "otm",
-   "pnl_est": 341.45
+   "pnl_est": 299.93
   },
   {
    "date": "2026-12-22",
@@ -3885,16 +4391,16 @@
     "buffer_sd": 0.7,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 157.19
+    "pnl": 172.05
    },
-   "sessions": 4,
-   "last_close": 266.31,
-   "min_close": 266.31,
+   "sessions": 5,
+   "last_close": 264.99,
+   "min_close": 264.99,
    "touched_strike": false,
-   "move": -0.0056,
-   "worst_move": -0.0056,
+   "move": -0.0105,
+   "worst_move": -0.0105,
    "status": "otm",
-   "pnl_est": 179.46
+   "pnl_est": 191.25
   },
   {
    "date": "2026-12-22",
@@ -3933,16 +4439,16 @@
     "buffer_sd": 0.64,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 302.03
+    "pnl": 302.74
    },
-   "sessions": 4,
-   "last_close": 214.14,
+   "sessions": 5,
+   "last_close": 208.51,
    "min_close": 207.01,
    "touched_strike": false,
-   "move": 0.0621,
+   "move": 0.0342,
    "worst_move": 0.0267,
    "status": "otm",
-   "pnl_est": 363.34
+   "pnl_est": 363.01
   },
   {
    "date": "2026-12-22",
@@ -3969,14 +4475,14 @@
    "buffer_sd": 0.56,
    "thin": true,
    "alt": null,
-   "sessions": 4,
-   "last_close": 26.5,
-   "min_close": 26.5,
+   "sessions": 5,
+   "last_close": 26.47,
+   "min_close": 26.47,
    "touched_strike": true,
-   "move": -0.1281,
-   "worst_move": -0.1281,
+   "move": -0.1291,
+   "worst_move": -0.1291,
    "status": "below_breakeven",
-   "pnl_est": -114.68
+   "pnl_est": -105.44
   },
   {
    "date": "2026-12-22",
@@ -4015,16 +4521,16 @@
     "buffer_sd": 0.6,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 242.96
+    "pnl": 243.36
    },
-   "sessions": 4,
-   "last_close": 154.16,
+   "sessions": 5,
+   "last_close": 150.34,
    "min_close": 137.85,
    "touched_strike": false,
-   "move": 0.1217,
+   "move": 0.0939,
    "worst_move": 0.003,
    "status": "otm",
-   "pnl_est": 287.51
+   "pnl_est": 288.04
   },
   {
    "date": "2026-12-22",
@@ -4063,16 +4569,16 @@
     "buffer_sd": 0.81,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 224.57
+    "pnl": 179.67
    },
-   "sessions": 4,
-   "last_close": 208.85,
-   "min_close": 207.05,
+   "sessions": 5,
+   "last_close": 197.75,
+   "min_close": 197.75,
    "touched_strike": false,
-   "move": 0.0145,
-   "worst_move": 0.0057,
+   "move": -0.0395,
+   "worst_move": -0.0395,
    "status": "otm",
-   "pnl_est": 291.11
+   "pnl_est": 189.94
   },
   {
    "date": "2026-12-22",
@@ -4099,14 +4605,14 @@
    "buffer_sd": 0.58,
    "thin": true,
    "alt": null,
-   "sessions": 4,
-   "last_close": 31.85,
-   "min_close": 31.65,
+   "sessions": 5,
+   "last_close": 30.82,
+   "min_close": 30.82,
    "touched_strike": false,
-   "move": 0.0314,
-   "worst_move": 0.0249,
+   "move": -0.0019,
+   "worst_move": -0.0019,
    "status": "otm",
-   "pnl_est": 51.61
+   "pnl_est": 40.7
   },
   {
    "date": "2026-12-21",
@@ -4145,16 +4651,16 @@
     "buffer_sd": 0.7,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 117.71
+    "pnl": -2.08
    },
-   "sessions": 5,
-   "last_close": 358.47,
-   "min_close": 351.5,
+   "sessions": 6,
+   "last_close": 350.88,
+   "min_close": 350.88,
    "touched_strike": false,
-   "move": -0.0158,
-   "worst_move": -0.035,
+   "move": -0.0367,
+   "worst_move": -0.0367,
    "status": "otm",
-   "pnl_est": 127.98
+   "pnl_est": -35.85
   },
   {
    "date": "2026-12-21",
@@ -4193,16 +4699,16 @@
     "buffer_sd": 0.67,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 64.85
+    "pnl": 65.09
    },
-   "sessions": 5,
-   "last_close": 54.01,
+   "sessions": 6,
+   "last_close": 53.01,
    "min_close": 52.08,
    "touched_strike": false,
-   "move": 0.0003,
+   "move": -0.0182,
    "worst_move": -0.0355,
    "status": "otm",
-   "pnl_est": 75.8
+   "pnl_est": 72.9
   },
   {
    "date": "2026-12-21",
@@ -4241,16 +4747,16 @@
     "buffer_sd": 0.68,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -123.47
+    "pnl": -327.09
    },
-   "sessions": 5,
-   "last_close": 228.06,
-   "min_close": 220.35,
+   "sessions": 6,
+   "last_close": 220.31,
+   "min_close": 220.31,
    "touched_strike": false,
-   "move": -0.0542,
-   "worst_move": -0.0862,
+   "move": -0.0863,
+   "worst_move": -0.0863,
    "status": "otm",
-   "pnl_est": -211.77
+   "pnl_est": -497.31
   },
   {
    "date": "2026-12-21",
@@ -4289,16 +4795,16 @@
     "buffer_sd": 0.56,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 59.75
+    "pnl": 6.48
    },
-   "sessions": 5,
-   "last_close": 39.64,
-   "min_close": 38.15,
-   "touched_strike": false,
-   "move": -0.0723,
-   "worst_move": -0.1072,
-   "status": "otm",
-   "pnl_est": 51.92
+   "sessions": 6,
+   "last_close": 37.2,
+   "min_close": 37.2,
+   "touched_strike": true,
+   "move": -0.1294,
+   "worst_move": -0.1294,
+   "status": "below_strike",
+   "pnl_est": -21.81
   },
   {
    "date": "2026-12-21",
@@ -4337,16 +4843,16 @@
     "buffer_sd": 0.64,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 116.61
+    "pnl": 126.27
    },
-   "sessions": 5,
-   "last_close": 87.7,
+   "sessions": 6,
+   "last_close": 86.52,
    "min_close": 86.34,
    "touched_strike": false,
-   "move": -0.0122,
+   "move": -0.0255,
    "worst_move": -0.0275,
    "status": "otm",
-   "pnl_est": 136.5
+   "pnl_est": 143.04
   },
   {
    "date": "2026-12-21",
@@ -4373,14 +4879,14 @@
    "buffer_sd": 0.53,
    "thin": true,
    "alt": null,
-   "sessions": 5,
-   "last_close": 26.73,
+   "sessions": 6,
+   "last_close": 26.34,
    "min_close": 25.98,
    "touched_strike": false,
-   "move": 0.0083,
+   "move": -0.0064,
    "worst_move": -0.02,
    "status": "otm",
-   "pnl_est": 39.99
+   "pnl_est": 41.2
   },
   {
    "date": "2026-12-21",
@@ -4419,16 +4925,16 @@
     "buffer_sd": 0.63,
     "status": "below_breakeven",
     "touched_strike": true,
-    "pnl": -221.57
+    "pnl": -245.2
    },
-   "sessions": 5,
-   "last_close": 54.21,
-   "min_close": 54.21,
+   "sessions": 6,
+   "last_close": 53.67,
+   "min_close": 53.67,
    "touched_strike": true,
-   "move": -0.1273,
-   "worst_move": -0.1273,
+   "move": -0.136,
+   "worst_move": -0.136,
    "status": "below_breakeven",
-   "pnl_est": -271.96
+   "pnl_est": -303.79
   },
   {
    "date": "2026-12-21",
@@ -4467,16 +4973,16 @@
     "buffer_sd": 0.81,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 35.51
+    "pnl": -41.97
    },
-   "sessions": 5,
-   "last_close": 112.08,
-   "min_close": 112.08,
+   "sessions": 6,
+   "last_close": 107.67,
+   "min_close": 107.67,
    "touched_strike": false,
-   "move": -0.0153,
-   "worst_move": -0.0153,
+   "move": -0.054,
+   "worst_move": -0.054,
    "status": "otm",
-   "pnl_est": 35.68
+   "pnl_est": -94.56
   },
   {
    "date": "2026-12-21",
@@ -4515,16 +5021,16 @@
     "buffer_sd": 0.66,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 112.21
+    "pnl": 91.0
    },
-   "sessions": 5,
-   "last_close": 137.76,
-   "min_close": 136.57,
+   "sessions": 6,
+   "last_close": 135.64,
+   "min_close": 135.64,
    "touched_strike": false,
-   "move": 0.0131,
-   "worst_move": 0.0043,
+   "move": -0.0025,
+   "worst_move": -0.0025,
    "status": "otm",
-   "pnl_est": 143.96
+   "pnl_est": 110.04
   },
   {
    "date": "2026-12-21",
@@ -4563,16 +5069,16 @@
     "buffer_sd": 0.58,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -5.24
+    "pnl": -72.35
    },
-   "sessions": 5,
-   "last_close": 117.71,
-   "min_close": 117.71,
+   "sessions": 6,
+   "last_close": 115.26,
+   "min_close": 115.26,
    "touched_strike": false,
-   "move": -0.0297,
-   "worst_move": -0.0297,
+   "move": -0.0499,
+   "worst_move": -0.0499,
    "status": "otm",
-   "pnl_est": -15.78
+   "pnl_est": -100.08
   },
   {
    "date": "2026-12-21",
@@ -4611,16 +5117,16 @@
     "buffer_sd": 0.73,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 235.85
+    "pnl": 323.7
    },
-   "sessions": 5,
-   "last_close": 230.97,
+   "sessions": 6,
+   "last_close": 242.5,
    "min_close": 224.23,
    "touched_strike": false,
-   "move": 0.0438,
+   "move": 0.0959,
    "worst_move": 0.0134,
    "status": "otm",
-   "pnl_est": 289.95
+   "pnl_est": 410.34
   },
   {
    "date": "2026-12-21",
@@ -4659,16 +5165,16 @@
     "buffer_sd": 0.73,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 39.83
+    "pnl": 54.52
    },
-   "sessions": 5,
-   "last_close": 79.62,
+   "sessions": 6,
+   "last_close": 80.25,
    "min_close": 78.08,
    "touched_strike": false,
-   "move": 0.0014,
+   "move": 0.0093,
    "worst_move": -0.018,
    "status": "otm",
-   "pnl_est": 52.95
+   "pnl_est": 76.01
   },
   {
    "date": "2026-12-21",
@@ -4707,16 +5213,16 @@
     "buffer_sd": 0.55,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -117.91
+    "pnl": -163.03
    },
-   "sessions": 5,
-   "last_close": 46.41,
-   "min_close": 46.41,
+   "sessions": 6,
+   "last_close": 45.1,
+   "min_close": 45.1,
    "touched_strike": true,
-   "move": -0.111,
-   "worst_move": -0.111,
+   "move": -0.1361,
+   "worst_move": -0.1361,
    "status": "below_strike",
-   "pnl_est": -160.32
+   "pnl_est": -216.76
   },
   {
    "date": "2026-12-21",
@@ -4755,16 +5261,16 @@
     "buffer_sd": 0.71,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -104.73
+    "pnl": -153.75
    },
-   "sessions": 5,
-   "last_close": 161.91,
-   "min_close": 160.61,
-   "touched_strike": false,
-   "move": -0.0589,
-   "worst_move": -0.0665,
-   "status": "otm",
-   "pnl_est": -189.03
+   "sessions": 6,
+   "last_close": 159.62,
+   "min_close": 159.62,
+   "touched_strike": true,
+   "move": -0.0722,
+   "worst_move": -0.0722,
+   "status": "below_strike",
+   "pnl_est": -261.93
   },
   {
    "date": "2026-12-21",
@@ -4803,16 +5309,16 @@
     "buffer_sd": 0.57,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 50.18
+    "pnl": 409.41
    },
-   "sessions": 5,
-   "last_close": 234.82,
+   "sessions": 6,
+   "last_close": 251.0,
    "min_close": 234.82,
    "touched_strike": false,
-   "move": -0.0318,
+   "move": 0.0349,
    "worst_move": -0.0318,
    "status": "otm",
-   "pnl_est": 31.87
+   "pnl_est": 511.64
   },
   {
    "date": "2026-12-21",
@@ -4851,16 +5357,16 @@
     "buffer_sd": 0.63,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 157.32
+    "pnl": 99.63
    },
-   "sessions": 5,
-   "last_close": 185.93,
+   "sessions": 6,
+   "last_close": 181.22,
    "min_close": 179.05,
    "touched_strike": true,
-   "move": -0.0198,
+   "move": -0.0446,
    "worst_move": -0.056,
    "status": "otm",
-   "pnl_est": 168.85
+   "pnl_est": 75.27
   },
   {
    "date": "2026-12-21",
@@ -4899,16 +5405,16 @@
     "buffer_sd": 0.66,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 12.77
+    "pnl": -29.26
    },
-   "sessions": 5,
-   "last_close": 141.76,
+   "sessions": 6,
+   "last_close": 139.43,
    "min_close": 138.4,
    "touched_strike": false,
-   "move": -0.0248,
+   "move": -0.0408,
    "worst_move": -0.0479,
    "status": "otm",
-   "pnl_est": -9.59
+   "pnl_est": -71.92
   },
   {
    "date": "2026-12-21",
@@ -4947,16 +5453,16 @@
     "buffer_sd": 0.79,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 58.56
+    "pnl": 59.8
    },
-   "sessions": 5,
-   "last_close": 58.44,
+   "sessions": 6,
+   "last_close": 57.5,
    "min_close": 56.87,
    "touched_strike": false,
-   "move": 0.0146,
+   "move": -0.0017,
    "worst_move": -0.0127,
    "status": "otm",
-   "pnl_est": 79.67
+   "pnl_est": 81.09
   },
   {
    "date": "2026-12-21",
@@ -4983,14 +5489,14 @@
    "buffer_sd": 0.62,
    "thin": false,
    "alt": null,
-   "sessions": 5,
-   "last_close": 49.92,
+   "sessions": 6,
+   "last_close": 49.1,
    "min_close": 48.46,
    "touched_strike": false,
-   "move": 0.0275,
+   "move": 0.0106,
    "worst_move": -0.0026,
    "status": "otm",
-   "pnl_est": 58.37
+   "pnl_est": 58.74
   },
   {
    "date": "2026-12-21",
@@ -5029,16 +5535,16 @@
     "buffer_sd": 0.77,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 62.31
+    "pnl": 54.68
    },
-   "sessions": 5,
-   "last_close": 73.83,
-   "min_close": 73.83,
+   "sessions": 6,
+   "last_close": 72.07,
+   "min_close": 72.07,
    "touched_strike": false,
-   "move": -0.0207,
-   "worst_move": -0.0207,
+   "move": -0.044,
+   "worst_move": -0.044,
    "status": "otm",
-   "pnl_est": 68.58
+   "pnl_est": 53.68
   },
   {
    "date": "2026-12-21",
@@ -5065,14 +5571,14 @@
    "buffer_sd": 0.46,
    "thin": true,
    "alt": null,
-   "sessions": 5,
-   "last_close": 85.35,
+   "sessions": 6,
+   "last_close": 87.39,
    "min_close": 84.53,
    "touched_strike": false,
-   "move": -0.0179,
+   "move": 0.0055,
    "worst_move": -0.0274,
    "status": "otm",
-   "pnl_est": 21.03
+   "pnl_est": 87.86
   },
   {
    "date": "2026-12-21",
@@ -5111,16 +5617,16 @@
     "buffer_sd": 0.59,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 483.58
+    "pnl": 526.2
    },
-   "sessions": 5,
-   "last_close": 357.63,
+   "sessions": 6,
+   "last_close": 357.18,
    "min_close": 348.72,
    "touched_strike": false,
-   "move": 0.016,
+   "move": 0.0147,
    "worst_move": -0.0093,
    "status": "otm",
-   "pnl_est": 554.17
+   "pnl_est": 612.28
   },
   {
    "date": "2026-12-21",
@@ -5159,16 +5665,16 @@
     "buffer_sd": 0.77,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -86.79
+    "pnl": -51.88
    },
-   "sessions": 5,
-   "last_close": 194.53,
+   "sessions": 6,
+   "last_close": 195.04,
    "min_close": 194.53,
    "touched_strike": false,
-   "move": -0.048,
+   "move": -0.0455,
    "worst_move": -0.048,
    "status": "otm",
-   "pnl_est": -195.98
+   "pnl_est": -148.51
   },
   {
    "date": "2026-12-21",
@@ -5195,14 +5701,14 @@
    "buffer_sd": 0.5,
    "thin": true,
    "alt": null,
-   "sessions": 5,
-   "last_close": 93.34,
-   "min_close": 93.31,
-   "touched_strike": false,
-   "move": -0.0547,
-   "worst_move": -0.055,
-   "status": "otm",
-   "pnl_est": -49.6
+   "sessions": 6,
+   "last_close": 89.53,
+   "min_close": 89.53,
+   "touched_strike": true,
+   "move": -0.0933,
+   "worst_move": -0.0933,
+   "status": "below_strike",
+   "pnl_est": -188.85
   },
   {
    "date": "2026-12-21",
@@ -5229,14 +5735,14 @@
    "buffer_sd": 0.47,
    "thin": true,
    "alt": null,
-   "sessions": 5,
-   "last_close": 98.08,
-   "min_close": 96.83,
+   "sessions": 6,
+   "last_close": 96.4,
+   "min_close": 96.4,
    "touched_strike": false,
-   "move": 0.0046,
-   "worst_move": -0.0082,
+   "move": -0.0126,
+   "worst_move": -0.0126,
    "status": "otm",
-   "pnl_est": 113.33
+   "pnl_est": 90.06
   },
   {
    "date": "2026-12-21",
@@ -5273,18 +5779,18 @@
     "delta": -0.2287,
     "annualized": 0.4716,
     "buffer_sd": 0.59,
-    "status": "otm",
+    "status": "below_strike",
     "touched_strike": true,
-    "pnl": -769.5
+    "pnl": -898.66
    },
-   "sessions": 5,
-   "last_close": 252.0,
-   "min_close": 248.63,
+   "sessions": 6,
+   "last_close": 248.2,
+   "min_close": 248.2,
    "touched_strike": true,
-   "move": -0.1112,
-   "worst_move": -0.1231,
-   "status": "below_strike",
-   "pnl_est": -1012.08
+   "move": -0.1246,
+   "worst_move": -0.1246,
+   "status": "below_breakeven",
+   "pnl_est": -1179.0
   },
   {
    "date": "2026-12-21",
@@ -5323,16 +5829,16 @@
     "buffer_sd": 0.73,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 272.9
+    "pnl": 272.91
    },
-   "sessions": 5,
-   "last_close": 214.14,
+   "sessions": 6,
+   "last_close": 208.51,
    "min_close": 207.01,
    "touched_strike": false,
-   "move": 0.0269,
+   "move": -0.0001,
    "worst_move": -0.0073,
    "status": "otm",
-   "pnl_est": 384.99
+   "pnl_est": 376.56
   },
   {
    "date": "2026-12-21",
@@ -5359,14 +5865,14 @@
    "buffer_sd": 0.46,
    "thin": true,
    "alt": null,
-   "sessions": 5,
-   "last_close": 26.5,
-   "min_close": 26.5,
+   "sessions": 6,
+   "last_close": 26.47,
+   "min_close": 26.47,
    "touched_strike": true,
-   "move": -0.2177,
-   "worst_move": -0.2177,
+   "move": -0.2186,
+   "worst_move": -0.2186,
    "status": "below_breakeven",
-   "pnl_est": -294.32
+   "pnl_est": -291.1
   },
   {
    "date": "2026-12-21",
@@ -5405,16 +5911,16 @@
     "buffer_sd": 0.58,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -47.37
+    "pnl": -270.2
    },
-   "sessions": 5,
-   "last_close": 187.12,
-   "min_close": 184.79,
-   "touched_strike": false,
-   "move": -0.0377,
-   "worst_move": -0.0496,
-   "status": "otm",
-   "pnl_est": -93.83
+   "sessions": 6,
+   "last_close": 179.79,
+   "min_close": 179.79,
+   "touched_strike": true,
+   "move": -0.0754,
+   "worst_move": -0.0754,
+   "status": "below_strike",
+   "pnl_est": -369.13
   },
   {
    "date": "2026-12-21",
@@ -5453,16 +5959,16 @@
     "buffer_sd": 0.59,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 318.6
+    "pnl": 321.25
    },
-   "sessions": 5,
-   "last_close": 154.16,
+   "sessions": 6,
+   "last_close": 150.34,
    "min_close": 137.85,
    "touched_strike": false,
-   "move": 0.0919,
+   "move": 0.0649,
    "worst_move": -0.0236,
    "status": "otm",
-   "pnl_est": 414.67
+   "pnl_est": 419.08
   },
   {
    "date": "2026-12-21",
@@ -5501,16 +6007,16 @@
     "buffer_sd": 0.54,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -139.89
+    "pnl": -513.58
    },
-   "sessions": 5,
-   "last_close": 208.85,
-   "min_close": 207.05,
-   "touched_strike": false,
-   "move": -0.0596,
-   "worst_move": -0.0677,
-   "status": "otm",
-   "pnl_est": -184.2
+   "sessions": 6,
+   "last_close": 197.75,
+   "min_close": 197.75,
+   "touched_strike": true,
+   "move": -0.1096,
+   "worst_move": -0.1096,
+   "status": "below_strike",
+   "pnl_est": -615.67
   },
   {
    "date": "2026-12-21",
@@ -5549,16 +6055,16 @@
     "buffer_sd": 0.82,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 12.19
+    "pnl": 0.08
    },
-   "sessions": 5,
-   "last_close": 31.85,
-   "min_close": 31.65,
+   "sessions": 6,
+   "last_close": 30.82,
+   "min_close": 30.82,
    "touched_strike": true,
-   "move": -0.0768,
-   "worst_move": -0.0826,
-   "status": "below_strike",
-   "pnl_est": -12.41
+   "move": -0.1067,
+   "worst_move": -0.1067,
+   "status": "below_breakeven",
+   "pnl_est": -52.86
   },
   {
    "date": "2026-12-18",
@@ -5585,14 +6091,14 @@
    "buffer_sd": 0.66,
    "thin": false,
    "alt": null,
-   "sessions": 6,
-   "last_close": 358.47,
-   "min_close": 351.5,
+   "sessions": 7,
+   "last_close": 350.88,
+   "min_close": 350.88,
    "touched_strike": false,
-   "move": -0.0078,
-   "worst_move": -0.0271,
+   "move": -0.0288,
+   "worst_move": -0.0288,
    "status": "otm",
-   "pnl_est": 270.79
+   "pnl_est": 158.17
   },
   {
    "date": "2026-12-18",
@@ -5631,16 +6137,16 @@
     "buffer_sd": 0.7,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 155.87
+    "pnl": 101.75
    },
-   "sessions": 6,
-   "last_close": 187.58,
+   "sessions": 7,
+   "last_close": 183.45,
    "min_close": 181.71,
    "touched_strike": false,
-   "move": -0.0089,
+   "move": -0.0307,
    "worst_move": -0.0399,
    "status": "otm",
-   "pnl_est": 163.4
+   "pnl_est": 86.79
   },
   {
    "date": "2026-12-18",
@@ -5679,16 +6185,16 @@
     "buffer_sd": 0.69,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 86.06
+    "pnl": 86.58
    },
-   "sessions": 6,
-   "last_close": 54.01,
+   "sessions": 7,
+   "last_close": 53.01,
    "min_close": 52.08,
    "touched_strike": false,
-   "move": 0.0567,
+   "move": 0.0371,
    "worst_move": 0.0189,
    "status": "otm",
-   "pnl_est": 125.4
+   "pnl_est": 126.49
   },
   {
    "date": "2026-12-18",
@@ -5727,16 +6233,16 @@
     "buffer_sd": 0.56,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 117.34
+    "pnl": 94.29
    },
-   "sessions": 6,
-   "last_close": 39.64,
-   "min_close": 38.15,
+   "sessions": 7,
+   "last_close": 37.2,
+   "min_close": 37.2,
    "touched_strike": false,
-   "move": -0.049,
-   "worst_move": -0.0848,
+   "move": -0.1075,
+   "worst_move": -0.1075,
    "status": "otm",
-   "pnl_est": 121.93
+   "pnl_est": 85.33
   },
   {
    "date": "2026-12-18",
@@ -5775,16 +6281,16 @@
     "buffer_sd": 0.65,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 147.85
+    "pnl": 152.51
    },
-   "sessions": 6,
-   "last_close": 87.7,
+   "sessions": 7,
+   "last_close": 86.52,
    "min_close": 86.34,
    "touched_strike": false,
-   "move": 0.0031,
+   "move": -0.0104,
    "worst_move": -0.0125,
    "status": "otm",
-   "pnl_est": 190.96
+   "pnl_est": 197.34
   },
   {
    "date": "2026-12-18",
@@ -5823,16 +6329,16 @@
     "buffer_sd": 0.62,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 46.23
+    "pnl": 44.41
    },
-   "sessions": 6,
-   "last_close": 26.73,
+   "sessions": 7,
+   "last_close": 26.34,
    "min_close": 25.98,
    "touched_strike": false,
-   "move": 0.0628,
+   "move": 0.0473,
    "worst_move": 0.033,
    "status": "otm",
-   "pnl_est": 60.61
+   "pnl_est": 57.25
   },
   {
    "date": "2026-12-18",
@@ -5859,14 +6365,14 @@
    "buffer_sd": 0.58,
    "thin": true,
    "alt": null,
-   "sessions": 6,
-   "last_close": 117.71,
-   "min_close": 117.71,
+   "sessions": 7,
+   "last_close": 115.26,
+   "min_close": 115.26,
    "touched_strike": false,
-   "move": -0.0093,
-   "worst_move": -0.0093,
+   "move": -0.03,
+   "worst_move": -0.03,
    "status": "otm",
-   "pnl_est": 90.64
+   "pnl_est": 45.21
   },
   {
    "date": "2026-12-18",
@@ -5893,14 +6399,14 @@
    "buffer_sd": 0.5,
    "thin": true,
    "alt": null,
-   "sessions": 6,
-   "last_close": 79.62,
+   "sessions": 7,
+   "last_close": 80.25,
    "min_close": 78.08,
    "touched_strike": false,
-   "move": 0.002,
+   "move": 0.0099,
    "worst_move": -0.0174,
    "status": "otm",
-   "pnl_est": 78.49
+   "pnl_est": 97.27
   },
   {
    "date": "2026-12-18",
@@ -5939,16 +6445,16 @@
     "buffer_sd": 0.65,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -70.11
+    "pnl": -134.7
    },
-   "sessions": 6,
-   "last_close": 93.86,
-   "min_close": 93.03,
+   "sessions": 7,
+   "last_close": 91.11,
+   "min_close": 91.11,
    "touched_strike": false,
-   "move": -0.1038,
-   "worst_move": -0.1117,
+   "move": -0.13,
+   "worst_move": -0.13,
    "status": "otm",
-   "pnl_est": -122.57
+   "pnl_est": -213.12
   },
   {
    "date": "2026-12-18",
@@ -5987,16 +6493,16 @@
     "buffer_sd": 0.69,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -47.61
+    "pnl": -91.0
    },
-   "sessions": 6,
-   "last_close": 161.91,
-   "min_close": 160.61,
+   "sessions": 7,
+   "last_close": 159.62,
+   "min_close": 159.62,
    "touched_strike": false,
-   "move": -0.0607,
-   "worst_move": -0.0683,
+   "move": -0.074,
+   "worst_move": -0.074,
    "status": "otm",
-   "pnl_est": -88.84
+   "pnl_est": -149.14
   },
   {
    "date": "2026-12-18",
@@ -6035,16 +6541,16 @@
     "buffer_sd": 0.59,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 409.02
+    "pnl": 614.24
    },
-   "sessions": 6,
-   "last_close": 234.82,
+   "sessions": 7,
+   "last_close": 251.0,
    "min_close": 234.82,
    "touched_strike": false,
-   "move": 0.0308,
+   "move": 0.1018,
    "worst_move": 0.0308,
    "status": "otm",
-   "pnl_est": 451.34
+   "pnl_est": 700.75
   },
   {
    "date": "2026-12-18",
@@ -6083,16 +6589,16 @@
     "buffer_sd": 0.78,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 67.75
+    "pnl": 68.16
    },
-   "sessions": 6,
-   "last_close": 58.44,
+   "sessions": 7,
+   "last_close": 57.5,
    "min_close": 56.87,
    "touched_strike": false,
-   "move": 0.0318,
+   "move": 0.0152,
    "worst_move": 0.0041,
    "status": "otm",
-   "pnl_est": 85.12
+   "pnl_est": 85.82
   },
   {
    "date": "2026-12-18",
@@ -6119,14 +6625,14 @@
    "buffer_sd": 0.45,
    "thin": true,
    "alt": null,
-   "sessions": 6,
-   "last_close": 49.92,
+   "sessions": 7,
+   "last_close": 49.1,
    "min_close": 48.32,
    "touched_strike": false,
-   "move": 0.0528,
+   "move": 0.0355,
    "worst_move": 0.0191,
    "status": "otm",
-   "pnl_est": 91.06
+   "pnl_est": 82.85
   },
   {
    "date": "2026-12-18",
@@ -6153,14 +6659,14 @@
    "buffer_sd": 0.54,
    "thin": true,
    "alt": null,
-   "sessions": 6,
-   "last_close": 73.83,
-   "min_close": 73.14,
+   "sessions": 7,
+   "last_close": 72.07,
+   "min_close": 72.07,
    "touched_strike": false,
-   "move": 0.0286,
-   "worst_move": 0.0189,
+   "move": 0.004,
+   "worst_move": 0.004,
    "status": "otm",
-   "pnl_est": 106.87
+   "pnl_est": 82.17
   },
   {
    "date": "2026-12-18",
@@ -6199,16 +6705,16 @@
     "buffer_sd": 0.6,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 498.71
+    "pnl": 522.99
    },
-   "sessions": 6,
-   "last_close": 357.63,
+   "sessions": 7,
+   "last_close": 357.18,
    "min_close": 348.72,
    "touched_strike": false,
-   "move": 0.0246,
+   "move": 0.0234,
    "worst_move": -0.0009,
    "status": "otm",
-   "pnl_est": 628.98
+   "pnl_est": 658.83
   },
   {
    "date": "2026-12-18",
@@ -6247,16 +6753,16 @@
     "buffer_sd": 0.69,
     "status": "otm",
     "touched_strike": false,
-    "pnl": -44.71
+    "pnl": -144.99
    },
-   "sessions": 6,
-   "last_close": 93.34,
-   "min_close": 93.31,
-   "touched_strike": false,
-   "move": -0.0749,
-   "worst_move": -0.0752,
-   "status": "otm",
-   "pnl_est": -92.72
+   "sessions": 7,
+   "last_close": 89.53,
+   "min_close": 89.53,
+   "touched_strike": true,
+   "move": -0.1127,
+   "worst_move": -0.1127,
+   "status": "below_strike",
+   "pnl_est": -238.33
   },
   {
    "date": "2026-12-18",
@@ -6283,14 +6789,14 @@
    "buffer_sd": 0.59,
    "thin": true,
    "alt": null,
-   "sessions": 6,
-   "last_close": 98.08,
+   "sessions": 7,
+   "last_close": 96.4,
    "min_close": 93.67,
    "touched_strike": false,
-   "move": 0.0686,
+   "move": 0.0503,
    "worst_move": 0.0206,
    "status": "otm",
-   "pnl_est": 182.65
+   "pnl_est": 183.96
   },
   {
    "date": "2026-12-18",
@@ -6317,14 +6823,14 @@
    "buffer_sd": 0.56,
    "thin": true,
    "alt": null,
-   "sessions": 6,
-   "last_close": 252.0,
-   "min_close": 248.63,
+   "sessions": 7,
+   "last_close": 248.2,
+   "min_close": 248.2,
    "touched_strike": true,
-   "move": -0.1173,
-   "worst_move": -0.1291,
-   "status": "otm",
-   "pnl_est": -668.72
+   "move": -0.1306,
+   "worst_move": -0.1306,
+   "status": "below_strike",
+   "pnl_est": -798.84
   },
   {
    "date": "2026-12-18",
@@ -6363,16 +6869,16 @@
     "buffer_sd": 0.57,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 310.03
+    "pnl": 230.78
    },
-   "sessions": 6,
-   "last_close": 214.14,
+   "sessions": 7,
+   "last_close": 208.51,
    "min_close": 207.01,
    "touched_strike": false,
-   "move": 0.0118,
+   "move": -0.0148,
    "worst_move": -0.0219,
    "status": "otm",
-   "pnl_est": 345.03
+   "pnl_est": 244.58
   },
   {
    "date": "2026-12-18",
@@ -6411,16 +6917,16 @@
     "buffer_sd": 0.62,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 187.64
+    "pnl": 50.46
    },
-   "sessions": 6,
-   "last_close": 187.12,
-   "min_close": 184.79,
+   "sessions": 7,
+   "last_close": 179.79,
+   "min_close": 179.79,
    "touched_strike": false,
-   "move": 0.0011,
-   "worst_move": -0.0114,
+   "move": -0.0381,
+   "worst_move": -0.0381,
    "status": "otm",
-   "pnl_est": 207.6
+   "pnl_est": 29.84
   },
   {
    "date": "2026-12-18",
@@ -6459,16 +6965,16 @@
     "buffer_sd": 0.6,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 327.93
+    "pnl": 329.02
    },
-   "sessions": 6,
-   "last_close": 154.16,
+   "sessions": 7,
+   "last_close": 150.34,
    "min_close": 137.85,
    "touched_strike": false,
-   "move": 0.1131,
+   "move": 0.0855,
    "worst_move": -0.0047,
    "status": "otm",
-   "pnl_est": 405.71
+   "pnl_est": 407.26
   },
   {
    "date": "2026-12-17",
@@ -6507,16 +7013,16 @@
     "buffer_sd": 0.75,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 164.2
+    "pnl": 67.09
    },
-   "sessions": 7,
-   "last_close": 358.47,
-   "min_close": 351.5,
+   "sessions": 8,
+   "last_close": 350.88,
+   "min_close": 350.88,
    "touched_strike": false,
-   "move": -0.0358,
-   "worst_move": -0.0546,
+   "move": -0.0562,
+   "worst_move": -0.0562,
    "status": "otm",
-   "pnl_est": 97.89
+   "pnl_est": -116.47
   },
   {
    "date": "2026-12-17",
@@ -6555,16 +7061,16 @@
     "buffer_sd": 0.83,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 98.04
+    "pnl": 54.55
    },
-   "sessions": 7,
-   "last_close": 187.58,
+   "sessions": 8,
+   "last_close": 183.45,
    "min_close": 181.71,
    "touched_strike": false,
-   "move": -0.0278,
+   "move": -0.0492,
    "worst_move": -0.0582,
    "status": "otm",
-   "pnl_est": 85.22
+   "pnl_est": -18.02
   },
   {
    "date": "2026-12-17",
@@ -6799,16 +7305,16 @@
     "buffer_sd": 0.69,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 19.6
+    "pnl": 17.0
    },
-   "sessions": 7,
-   "last_close": 54.21,
-   "min_close": 54.21,
+   "sessions": 8,
+   "last_close": 53.67,
+   "min_close": 53.67,
    "touched_strike": false,
-   "move": -0.0454,
-   "worst_move": -0.0454,
+   "move": -0.0548,
+   "worst_move": -0.0548,
    "status": "otm",
-   "pnl_est": 10.19
+   "pnl_est": 4.05
   },
   {
    "date": "2026-12-17",
@@ -7043,16 +7549,16 @@
     "buffer_sd": 0.78,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 239.12
+    "pnl": 256.37
    },
-   "sessions": 7,
-   "last_close": 161.91,
-   "min_close": 160.61,
+   "sessions": 8,
+   "last_close": 159.62,
+   "min_close": 159.62,
    "touched_strike": false,
-   "move": -0.0294,
-   "worst_move": -0.0372,
+   "move": -0.0431,
+   "worst_move": -0.0431,
    "status": "otm",
-   "pnl_est": 245.95
+   "pnl_est": 262.86
   },
   {
    "date": "2026-12-17",
@@ -7140,16 +7646,16 @@
     "buffer_sd": 0.64,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 11.86
+    "pnl": -93.49
    },
-   "sessions": 7,
-   "last_close": 185.93,
+   "sessions": 8,
+   "last_close": 181.22,
    "min_close": 179.05,
    "touched_strike": true,
-   "move": -0.047,
+   "move": -0.0711,
    "worst_move": -0.0822,
    "status": "otm",
-   "pnl_est": -72.59
+   "pnl_est": -237.71
   },
   {
    "date": "2026-12-17",
@@ -7237,16 +7743,16 @@
     "buffer_sd": 0.61,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 91.89
+    "pnl": 87.84
    },
-   "sessions": 7,
-   "last_close": 49.92,
+   "sessions": 8,
+   "last_close": 49.1,
    "min_close": 47.15,
    "touched_strike": false,
-   "move": 0.0768,
+   "move": 0.0591,
    "worst_move": 0.017,
    "status": "otm",
-   "pnl_est": 122.29
+   "pnl_est": 114.84
   },
   {
    "date": "2026-12-17",
@@ -7273,14 +7779,14 @@
    "buffer_sd": 0.66,
    "thin": false,
    "alt": null,
-   "sessions": 7,
-   "last_close": 73.83,
-   "min_close": 72.43,
+   "sessions": 8,
+   "last_close": 72.07,
+   "min_close": 72.07,
    "touched_strike": false,
-   "move": 0.0826,
-   "worst_move": 0.062,
+   "move": 0.0567,
+   "worst_move": 0.0567,
    "status": "otm",
-   "pnl_est": 138.95
+   "pnl_est": 133.89
   },
   {
    "date": "2026-12-17",
@@ -7319,16 +7825,16 @@
     "buffer_sd": 0.73,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 40.09
+    "pnl": 29.55
    },
-   "sessions": 7,
-   "last_close": 107.07,
-   "min_close": 106.99,
+   "sessions": 8,
+   "last_close": 105.91,
+   "min_close": 105.91,
    "touched_strike": false,
-   "move": -0.0295,
-   "worst_move": -0.0302,
+   "move": -0.04,
+   "worst_move": -0.04,
    "status": "otm",
-   "pnl_est": 28.76
+   "pnl_est": 8.9
   },
   {
    "date": "2026-12-17",
@@ -7402,16 +7908,16 @@
     "buffer_sd": 0.77,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 361.07
+    "pnl": 389.4
    },
-   "sessions": 7,
-   "last_close": 259.28,
+   "sessions": 8,
+   "last_close": 263.13,
    "min_close": 241.1,
    "touched_strike": false,
-   "move": 0.0823,
+   "move": 0.0983,
    "worst_move": 0.0064,
    "status": "otm",
-   "pnl_est": 427.81
+   "pnl_est": 463.54
   },
   {
    "date": "2026-12-17",
@@ -7606,14 +8112,14 @@
    "buffer_sd": 0.73,
    "thin": false,
    "alt": null,
-   "sessions": 7,
-   "last_close": 404.12,
+   "sessions": 8,
+   "last_close": 397.98,
    "min_close": 388.94,
    "touched_strike": false,
-   "move": 0.0795,
+   "move": 0.0631,
    "worst_move": 0.0389,
    "status": "otm",
-   "pnl_est": 524.68
+   "pnl_est": 525.77
   },
   {
    "date": "2026-12-17",
@@ -7640,14 +8146,14 @@
    "buffer_sd": 0.63,
    "thin": false,
    "alt": null,
-   "sessions": 7,
-   "last_close": 187.12,
-   "min_close": 184.79,
+   "sessions": 8,
+   "last_close": 179.79,
+   "min_close": 179.79,
    "touched_strike": false,
-   "move": -0.0138,
-   "worst_move": -0.0261,
+   "move": -0.0525,
+   "worst_move": -0.0525,
    "status": "otm",
-   "pnl_est": 196.52
+   "pnl_est": 73.99
   },
   {
    "date": "2026-12-17",
@@ -7735,16 +8241,16 @@
     "buffer_sd": 0.72,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 377.06
+    "pnl": 377.1
    },
-   "sessions": 7,
-   "last_close": 234.69,
+   "sessions": 8,
+   "last_close": 232.72,
    "min_close": 219.67,
    "touched_strike": false,
-   "move": 0.1176,
+   "move": 0.1082,
    "worst_move": 0.0461,
    "status": "otm",
-   "pnl_est": 577.02
+   "pnl_est": 574.64
   },
   {
    "date": "2026-12-17",
@@ -7818,16 +8324,16 @@
     "buffer_sd": 0.58,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 806.98
+    "pnl": 782.28
    },
-   "sessions": 8,
-   "last_close": 358.47,
+   "sessions": 9,
+   "last_close": 350.88,
    "min_close": 347.8,
    "touched_strike": false,
-   "move": 0.075,
+   "move": 0.0522,
    "worst_move": 0.043,
    "status": "otm",
-   "pnl_est": 903.04
+   "pnl_est": 870.24
   },
   {
    "date": "2026-12-16",
@@ -7903,14 +8409,14 @@
    "buffer_sd": 0.61,
    "thin": false,
    "alt": null,
-   "sessions": 8,
-   "last_close": 109.57,
-   "min_close": 109.57,
+   "sessions": 9,
+   "last_close": 107.05,
+   "min_close": 107.05,
    "touched_strike": false,
-   "move": -0.0349,
-   "worst_move": -0.0349,
+   "move": -0.0571,
+   "worst_move": -0.0571,
    "status": "otm",
-   "pnl_est": 240.0
+   "pnl_est": 243.04
   },
   {
    "date": "2026-12-16",
@@ -8047,16 +8553,16 @@
     "buffer_sd": 0.62,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 326.63
+    "pnl": 324.82
    },
-   "sessions": 8,
-   "last_close": 137.76,
+   "sessions": 9,
+   "last_close": 135.64,
    "min_close": 121.16,
    "touched_strike": false,
-   "move": 0.1726,
+   "move": 0.1546,
    "worst_move": 0.0313,
    "status": "otm",
-   "pnl_est": 442.73
+   "pnl_est": 438.74
   },
   {
    "date": "2026-12-16",
@@ -8265,14 +8771,14 @@
    "buffer_sd": 0.44,
    "thin": true,
    "alt": null,
-   "sessions": 8,
-   "last_close": 46.41,
-   "min_close": 46.41,
+   "sessions": 9,
+   "last_close": 45.1,
+   "min_close": 45.1,
    "touched_strike": false,
-   "move": 0.0095,
-   "worst_move": 0.0095,
+   "move": -0.019,
+   "worst_move": -0.019,
    "status": "otm",
-   "pnl_est": 96.34
+   "pnl_est": 74.11
   },
   {
    "date": "2026-12-16",
@@ -8346,16 +8852,16 @@
     "buffer_sd": 0.57,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 217.63
+    "pnl": 194.69
    },
-   "sessions": 8,
-   "last_close": 141.76,
+   "sessions": 9,
+   "last_close": 139.43,
    "min_close": 138.4,
    "touched_strike": false,
-   "move": 0.0219,
+   "move": 0.0051,
    "worst_move": -0.0023,
    "status": "otm",
-   "pnl_est": 253.77
+   "pnl_est": 221.36
   },
   {
    "date": "2026-12-16",
@@ -8478,16 +8984,16 @@
     "buffer_sd": 0.53,
     "status": "otm",
     "touched_strike": false,
-    "pnl": 570.11
+    "pnl": 456.03
    },
-   "sessions": 8,
-   "last_close": 348.72,
-   "min_close": 348.47,
+   "sessions": 9,
+   "last_close": 340.45,
+   "min_close": 340.45,
    "touched_strike": false,
-   "move": 0.0221,
-   "worst_move": 0.0214,
+   "move": -0.0021,
+   "worst_move": -0.0021,
    "status": "otm",
-   "pnl_est": 655.16
+   "pnl_est": 504.42
   },
   {
    "date": "2026-12-16",
@@ -8514,14 +9020,14 @@
    "buffer_sd": 0.55,
    "thin": false,
    "alt": null,
-   "sessions": 8,
-   "last_close": 85.35,
+   "sessions": 9,
+   "last_close": 87.39,
    "min_close": 81.51,
    "touched_strike": false,
-   "move": 0.0678,
+   "move": 0.0933,
    "worst_move": 0.0198,
    "status": "otm",
-   "pnl_est": 191.57
+   "pnl_est": 218.64
   },
   {
    "date": "2026-12-16",
@@ -8606,547 +9112,6 @@
    "status": "expired_worthless",
    "pnl": 182.5,
    "return": 0.0228
-  },
-  {
-   "date": "2026-12-16",
-   "ticker": "CRCL",
-   "industry": "Capital Markets",
-   "not_equity": false,
-   "contract": "CRCL270115P00035000",
-   "expiry": "2027-01-15",
-   "dte": 30,
-   "strike": 35.0,
-   "premium": 1.727,
-   "breakeven": 33.27,
-   "collateral": 3500,
-   "iv": 0.9001,
-   "delta": -0.2506,
-   "annualized": 0.6005,
-   "crosses_earnings": false,
-   "price_at_rec": 40.0546989440918,
-   "gap": 0.0,
-   "source": "自选",
-   "ai_risk": "高",
-   "ai_grade": "C",
-   "ai_deep": false,
-   "buffer_sd": 0.5,
-   "thin": true,
-   "alt": null,
-   "sessions": 8,
-   "last_close": 46.28,
-   "min_close": 40.71,
-   "touched_strike": false,
-   "move": 0.1554,
-   "worst_move": 0.0164,
-   "status": "otm",
-   "pnl_est": 143.82
-  },
-  {
-   "date": "2026-12-16",
-   "ticker": "COIN",
-   "industry": "Financial Data & Stock Exchanges",
-   "not_equity": false,
-   "contract": "COIN261224P00080000",
-   "expiry": "2026-12-24",
-   "dte": 8,
-   "strike": 80.0,
-   "premium": 2.123,
-   "breakeven": 77.88,
-   "collateral": 8000,
-   "iv": 0.8764,
-   "delta": -0.2891,
-   "annualized": 1.2105,
-   "crosses_earnings": false,
-   "price_at_rec": 85.08519744873047,
-   "gap": 0.0,
-   "source": "自选",
-   "ai_risk": "高",
-   "ai_grade": "B",
-   "ai_deep": false,
-   "buffer_sd": 0.47,
-   "thin": true,
-   "alt": {
-    "contract": "COIN261224P00075000",
-    "expiry": "2026-12-24",
-    "strike": 75.0,
-    "premium": 0.918,
-    "breakeven": 74.08,
-    "collateral": 7500,
-    "iv": 0.9048,
-    "delta": -0.1528,
-    "annualized": 0.5581,
-    "buffer_sd": 0.89,
-    "status": "expired_worthless",
-    "touched_strike": false,
-    "pnl": 91.8
-   },
-   "sessions": 7,
-   "last_close": 101.72,
-   "min_close": 86.57,
-   "touched_strike": false,
-   "move": 0.1955,
-   "worst_move": 0.0175,
-   "status": "expired_worthless",
-   "pnl": 212.3,
-   "return": 0.0265
-  },
-  {
-   "date": "2026-12-16",
-   "ticker": "COHR",
-   "industry": "Scientific & Technical Instruments",
-   "not_equity": false,
-   "contract": "COHR261224P00230000",
-   "expiry": "2026-12-24",
-   "dte": 8,
-   "strike": 230.0,
-   "premium": 5.625,
-   "breakeven": 224.38,
-   "collateral": 23000,
-   "iv": 1.0457,
-   "delta": -0.2351,
-   "annualized": 1.1158,
-   "crosses_earnings": false,
-   "price_at_rec": 253.02000427246094,
-   "gap": 0.0,
-   "source": "低PE高IV",
-   "ai_risk": "高",
-   "ai_grade": "B",
-   "ai_deep": false,
-   "buffer_sd": 0.61,
-   "thin": false,
-   "alt": null,
-   "sessions": 7,
-   "last_close": 257.4,
-   "min_close": 248.63,
-   "touched_strike": false,
-   "move": 0.0173,
-   "worst_move": -0.0174,
-   "status": "expired_worthless",
-   "pnl": 562.5,
-   "return": 0.0245
-  },
-  {
-   "date": "2026-12-16",
-   "ticker": "CLS",
-   "industry": "Electronic Components",
-   "not_equity": false,
-   "contract": "CLS270115P00200000",
-   "expiry": "2027-01-15",
-   "dte": 30,
-   "strike": 200.0,
-   "premium": 11.375,
-   "breakeven": 188.62,
-   "collateral": 20000,
-   "iv": 0.876,
-   "delta": -0.2863,
-   "annualized": 0.692,
-   "crosses_earnings": false,
-   "price_at_rec": 221.22999572753906,
-   "gap": 0.0,
-   "source": "低PE高IV",
-   "ai_risk": "高",
-   "ai_grade": "B",
-   "ai_deep": false,
-   "buffer_sd": 0.4,
-   "thin": true,
-   "alt": {
-    "contract": "CLS270115P00190000",
-    "expiry": "2027-01-15",
-    "strike": 190.0,
-    "premium": 8.35,
-    "breakeven": 181.65,
-    "collateral": 19000,
-    "iv": 0.8935,
-    "delta": -0.2241,
-    "annualized": 0.5347,
-    "buffer_sd": 0.57,
-    "status": "otm",
-    "touched_strike": false,
-    "pnl": 445.85
-   },
-   "sessions": 8,
-   "last_close": 228.17,
-   "min_close": 226.54,
-   "touched_strike": false,
-   "move": 0.0314,
-   "worst_move": 0.024,
-   "status": "otm",
-   "pnl_est": 533.3
-  },
-  {
-   "date": "2026-12-16",
-   "ticker": "CIEN",
-   "industry": "Communication Equipment",
-   "not_equity": false,
-   "contract": "CIEN261224P00250000",
-   "expiry": "2026-12-24",
-   "dte": 8,
-   "strike": 250.0,
-   "premium": 6.775,
-   "breakeven": 243.22,
-   "collateral": 25000,
-   "iv": 0.9405,
-   "delta": -0.2824,
-   "annualized": 1.2364,
-   "crosses_earnings": false,
-   "price_at_rec": 265.864990234375,
-   "gap": 0.0,
-   "source": "S&P 500 / 额外名单",
-   "ai_risk": "高",
-   "ai_grade": "B",
-   "ai_deep": false,
-   "buffer_sd": 0.48,
-   "thin": true,
-   "alt": {
-    "contract": "CIEN261224P00240000",
-    "expiry": "2026-12-24",
-    "strike": 240.0,
-    "premium": 4.2,
-    "breakeven": 235.8,
-    "collateral": 24000,
-    "iv": 0.9549,
-    "delta": -0.1955,
-    "annualized": 0.7984,
-    "buffer_sd": 0.74,
-    "status": "expired_worthless",
-    "touched_strike": false,
-    "pnl": 420.0
-   },
-   "sessions": 7,
-   "last_close": 267.35,
-   "min_close": 267.35,
-   "touched_strike": false,
-   "move": 0.0056,
-   "worst_move": 0.0056,
-   "status": "expired_worthless",
-   "pnl": 677.5,
-   "return": 0.0271
-  },
-  {
-   "date": "2026-12-16",
-   "ticker": "BE",
-   "industry": "Electrical Equipment & Parts",
-   "not_equity": false,
-   "contract": "BE261224P00175000",
-   "expiry": "2026-12-24",
-   "dte": 8,
-   "strike": 175.0,
-   "premium": 5.037,
-   "breakeven": 169.96,
-   "collateral": 17500,
-   "iv": 0.9788,
-   "delta": -0.2807,
-   "annualized": 1.3133,
-   "crosses_earnings": false,
-   "price_at_rec": 188.09500122070312,
-   "gap": 0.0,
-   "source": "S&P 500 / 额外名单",
-   "ai_risk": "高",
-   "ai_grade": "B",
-   "ai_deep": false,
-   "buffer_sd": 0.48,
-   "thin": true,
-   "alt": {
-    "contract": "BE261224P00170000",
-    "expiry": "2026-12-24",
-    "strike": 170.0,
-    "premium": 3.7,
-    "breakeven": 166.3,
-    "collateral": 17000,
-    "iv": 0.9977,
-    "delta": -0.221,
-    "annualized": 0.993,
-    "buffer_sd": 0.65,
-    "status": "expired_worthless",
-    "touched_strike": false,
-    "pnl": 370.0
-   },
-   "sessions": 7,
-   "last_close": 212.42,
-   "min_close": 192.02,
-   "touched_strike": false,
-   "move": 0.1293,
-   "worst_move": 0.0209,
-   "status": "expired_worthless",
-   "pnl": 503.7,
-   "return": 0.0288
-  },
-  {
-   "date": "2026-12-16",
-   "ticker": "AVGO",
-   "industry": "Semiconductors",
-   "not_equity": false,
-   "contract": "AVGO261224P00340000",
-   "expiry": "2026-12-24",
-   "dte": 8,
-   "strike": 340.0,
-   "premium": 5.888,
-   "breakeven": 334.11,
-   "collateral": 34000,
-   "iv": 0.6299,
-   "delta": -0.2822,
-   "annualized": 0.7901,
-   "crosses_earnings": false,
-   "price_at_rec": 356.9800109863281,
-   "gap": 0.0,
-   "source": "Reddit",
-   "ai_risk": null,
-   "ai_grade": null,
-   "ai_deep": false,
-   "buffer_sd": 0.51,
-   "thin": false,
-   "alt": {
-    "contract": "AVGO261224P00335000",
-    "expiry": "2026-12-24",
-    "strike": 335.0,
-    "premium": 4.45,
-    "breakeven": 330.55,
-    "collateral": 33500,
-    "iv": 0.6211,
-    "delta": -0.2283,
-    "annualized": 0.6061,
-    "buffer_sd": 0.67,
-    "status": "expired_worthless",
-    "touched_strike": false,
-    "pnl": 445.0
-   },
-   "sessions": 7,
-   "last_close": 398.38,
-   "min_close": 360.68,
-   "touched_strike": false,
-   "move": 0.116,
-   "worst_move": 0.0104,
-   "status": "expired_worthless",
-   "pnl": 588.8,
-   "return": 0.0173
-  },
-  {
-   "date": "2026-12-16",
-   "ticker": "ASTS",
-   "industry": "Communication Equipment",
-   "not_equity": false,
-   "contract": "ASTS261231P00020000",
-   "expiry": "2026-12-31",
-   "dte": 15,
-   "strike": 20.0,
-   "premium": 0.893,
-   "breakeven": 19.11,
-   "collateral": 2000,
-   "iv": 1.0651,
-   "delta": -0.2786,
-   "annualized": 1.0859,
-   "crosses_earnings": false,
-   "price_at_rec": 22.15999984741211,
-   "gap": 0.0,
-   "source": "自选",
-   "ai_risk": "高",
-   "ai_grade": "C",
-   "ai_deep": true,
-   "buffer_sd": 0.45,
-   "thin": true,
-   "alt": null,
-   "sessions": 8,
-   "last_close": 26.5,
-   "min_close": 23.02,
-   "touched_strike": false,
-   "move": 0.1958,
-   "worst_move": 0.0388,
-   "status": "otm",
-   "pnl_est": 89.19
-  },
-  {
-   "date": "2026-12-16",
-   "ticker": "ARM",
-   "industry": "Semiconductors",
-   "not_equity": false,
-   "contract": "ARM261224P00155000",
-   "expiry": "2026-12-24",
-   "dte": 8,
-   "strike": 155.0,
-   "premium": 4.363,
-   "breakeven": 150.64,
-   "collateral": 15500,
-   "iv": 0.929,
-   "delta": -0.2962,
-   "annualized": 1.2841,
-   "crosses_earnings": false,
-   "price_at_rec": 165.1199951171875,
-   "gap": 0.0,
-   "source": "S&P 500 / 额外名单",
-   "ai_risk": "高",
-   "ai_grade": "B",
-   "ai_deep": false,
-   "buffer_sd": 0.45,
-   "thin": true,
-   "alt": {
-    "contract": "ARM261224P00150000",
-    "expiry": "2026-12-24",
-    "strike": 150.0,
-    "premium": 2.932,
-    "breakeven": 147.07,
-    "collateral": 15000,
-    "iv": 0.9282,
-    "delta": -0.2194,
-    "annualized": 0.892,
-    "buffer_sd": 0.67,
-    "status": "expired_worthless",
-    "touched_strike": false,
-    "pnl": 293.2
-   },
-   "sessions": 7,
-   "last_close": 184.79,
-   "min_close": 170.79,
-   "touched_strike": false,
-   "move": 0.1191,
-   "worst_move": 0.0343,
-   "status": "expired_worthless",
-   "pnl": 436.3,
-   "return": 0.0281
-  },
-  {
-   "date": "2026-12-16",
-   "ticker": "ANT",
-   "industry": "Software - Application",
-   "not_equity": false,
-   "contract": "ANT261224P00123000",
-   "expiry": "2026-12-24",
-   "dte": 8,
-   "strike": 123.0,
-   "premium": 3.475,
-   "breakeven": 119.53,
-   "collateral": 12300,
-   "iv": 0.9556,
-   "delta": -0.2836,
-   "annualized": 1.289,
-   "crosses_earnings": false,
-   "price_at_rec": 132.0,
-   "gap": 0.0,
-   "source": "自选",
-   "ai_risk": "高",
-   "ai_grade": "C",
-   "ai_deep": true,
-   "buffer_sd": 0.48,
-   "thin": true,
-   "alt": {
-    "contract": "ANT261224P00121000",
-    "expiry": "2026-12-24",
-    "strike": 121.0,
-    "premium": 2.975,
-    "breakeven": 118.03,
-    "collateral": 12100,
-    "iv": 0.9758,
-    "delta": -0.2493,
-    "annualized": 1.1218,
-    "buffer_sd": 0.57,
-    "status": "expired_worthless",
-    "touched_strike": false,
-    "pnl": 297.5
-   },
-   "sessions": 7,
-   "last_close": 157.05,
-   "min_close": 131.4,
-   "touched_strike": false,
-   "move": 0.1898,
-   "worst_move": -0.0045,
-   "status": "expired_worthless",
-   "pnl": 347.5,
-   "return": 0.0283
-  },
-  {
-   "date": "2026-12-16",
-   "ticker": "ANET",
-   "industry": "Computer Hardware",
-   "not_equity": false,
-   "contract": "ANET270115P00185000",
-   "expiry": "2027-01-15",
-   "dte": 30,
-   "strike": 185.0,
-   "premium": 7.287,
-   "breakeven": 177.71,
-   "collateral": 18500,
-   "iv": 0.6276,
-   "delta": -0.2982,
-   "annualized": 0.4793,
-   "crosses_earnings": false,
-   "price_at_rec": 199.5749969482422,
-   "gap": 0.0,
-   "source": "S&P 500 / 额外名单",
-   "ai_risk": null,
-   "ai_grade": null,
-   "ai_deep": false,
-   "buffer_sd": 0.4,
-   "thin": false,
-   "alt": {
-    "contract": "ANET270115P00180000",
-    "expiry": "2027-01-15",
-    "strike": 180.0,
-    "premium": 5.712,
-    "breakeven": 174.29,
-    "collateral": 18000,
-    "iv": 0.6288,
-    "delta": -0.2479,
-    "annualized": 0.3861,
-    "buffer_sd": 0.54,
-    "status": "otm",
-    "touched_strike": false,
-    "pnl": 540.71
-   },
-   "sessions": 8,
-   "last_close": 234.69,
-   "min_close": 204.11,
-   "touched_strike": false,
-   "move": 0.1759,
-   "worst_move": 0.0227,
-   "status": "otm",
-   "pnl_est": 678.41
-  },
-  {
-   "date": "2026-12-16",
-   "ticker": "AAOI",
-   "industry": "Communication Equipment",
-   "not_equity": false,
-   "contract": "AAOI270115P00027000",
-   "expiry": "2027-01-15",
-   "dte": 30,
-   "strike": 27.0,
-   "premium": 2.025,
-   "breakeven": 24.98,
-   "collateral": 2700,
-   "iv": 1.2013,
-   "delta": -0.2585,
-   "annualized": 0.9125,
-   "crosses_earnings": false,
-   "price_at_rec": 31.700000762939453,
-   "gap": 0.0,
-   "source": "自选",
-   "ai_risk": "高",
-   "ai_grade": "C",
-   "ai_deep": true,
-   "buffer_sd": 0.43,
-   "thin": true,
-   "alt": {
-    "contract": "AAOI270115P00025000",
-    "expiry": "2027-01-15",
-    "strike": 25.0,
-    "premium": 1.35,
-    "breakeven": 23.65,
-    "collateral": 2500,
-    "iv": 1.2122,
-    "delta": -0.193,
-    "annualized": 0.657,
-    "buffer_sd": 0.61,
-    "status": "otm",
-    "touched_strike": false,
-    "pnl": 60.17
-   },
-   "sessions": 8,
-   "last_close": 31.85,
-   "min_close": 31.65,
-   "touched_strike": false,
-   "move": 0.0047,
-   "worst_move": -0.0016,
-   "status": "otm",
-   "pnl_est": 76.91
   }
  ]
 }
